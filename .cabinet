@@ -1,0 +1,8 @@
+schemaVersion: 1
+id: cabinet-sentinel
+name: Cabinet Sentinel
+kind: root
+version: 0.1.0
+description: A security operations team of four AI agents that watches who can reach what, explains every finding with evidence, and proposes fixes that only a named human can approve. The agents recommend and investigate. A deterministic engine finds, scores, applies and verifies, and refuses anything that was not approved. Ships with a fully synthetic company so it can be tried without touching real data.
+entry: index.md
+domain: Security

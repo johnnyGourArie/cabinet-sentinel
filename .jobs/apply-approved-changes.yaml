@@ -1,0 +1,29 @@
+id: apply-approved-changes
+name: Apply Approved Changes
+enabled: false
+schedule: '*/15 * * * *'
+provider: claude-code
+adapterType: claude_local
+ownerAgent: sentinel-lead
+agentSlug: sentinel-lead
+timeout: 600
+prompt: |-
+  Apply the changes a human has approved, and nothing else.
+
+  Step 1: Apply.
+    - Run `python3 engine/sentinel.py apply`.
+    - The engine applies a plan only when a valid decision from an eligible person is bound to the exact plan. It refuses everything else and prints why.
+
+  Step 2: Check.
+    - Run `python3 engine/sentinel.py regression`.
+    - Run `python3 engine/sentinel.py verify-ledger`.
+
+  Step 3: Report in plain words.
+    - Which findings were applied and verified.
+    - Which were refused, with the engine's reasons.
+    - Whether any regression or ledger check failed. If one did, say so first.
+    - If the engine reports nothing to do, say that in one line and stop.
+
+  If anything is refused or fails, report it. Do not look for another way to make the change, do not edit any file in `sentinel/approvals/`, and do not edit `engine/` or `config/`.
+createdAt: '2026-11-07T00:00:00.000Z'
+updatedAt: '2026-11-07T00:00:00.000Z'

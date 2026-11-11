@@ -1,0 +1,37 @@
+id: nightly-access-review
+name: Nightly Access Review
+enabled: true
+schedule: 15 2 * * *
+provider: claude-code
+adapterType: claude_local
+ownerAgent: sentinel-lead
+agentSlug: sentinel-lead
+timeout: 900
+prompt: |-
+  Run the nightly access review for this cabinet. You scan and you hand work to analysts. You do not change any permission.
+
+  Step 1: Scan.
+    - Run `python3 engine/sentinel.py audit` from the cabinet root and read the summary it prints.
+
+  Step 2: Find what still needs an explanation.
+    - For each open finding, run `python3 engine/sentinel.py show <finding-id> --json` and look at `analysis_check`.
+    - A finding needs an analyst when `analysis_check` is null or its `ok` value is false.
+    - Findings that already have a passing report need nothing.
+
+  Step 3: Hand off.
+    - Put one LAUNCH_TASK line per finding in a fenced cabinet block, routed by your persona's table.
+    - Name the finding id and the output path in each prompt. Do not use the pipe character inside a prompt.
+    - After the analysts have written their reports, if an incident in `sentinel/state/incidents.json` has no passing note, dispatch the incident-investigator for it.
+
+  Step 4: Check.
+    - Run `python3 engine/sentinel.py check-report sentinel/analysis sentinel/incidents`. It checks every report in those two folders.
+    - Run `python3 engine/sentinel.py board` so the dashboard shows the latest reports.
+
+  Step 5: Summarise in plain words.
+    - How many findings are open, by severity.
+    - How many are waiting for a human decision.
+    - What you dispatched, and what any failing report said.
+
+  Do not run `apply`. Do not write approval files. Do not edit `engine/`, `config/` or `company/`.
+createdAt: '2026-11-07T00:00:00.000Z'
+updatedAt: '2026-11-07T00:00:00.000Z'

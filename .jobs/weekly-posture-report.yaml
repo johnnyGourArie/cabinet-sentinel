@@ -1,0 +1,35 @@
+id: weekly-posture-report
+name: Weekly Posture Report
+enabled: true
+schedule: 40 7 * * 1
+provider: claude-code
+adapterType: claude_local
+ownerAgent: sentinel-lead
+agentSlug: sentinel-lead
+timeout: 900
+prompt: |-
+  Produce the weekly access posture report.
+
+  Step 1: Refresh the facts.
+    - Run `python3 engine/sentinel.py audit`.
+    - Run `python3 engine/sentinel.py regression`.
+    - Run `python3 engine/sentinel.py verify-ledger`.
+
+  Step 2: Write the engine's report.
+    - Run `python3 engine/sentinel.py report`. It writes `sentinel/reports/posture-<snapshot date>.md` with the table of facts. Do not change that table.
+
+  Step 3: Add your note.
+    - Append a section titled "Lead's note" to that file, four to six plain sentences:
+        what changed since the previous posture report in `sentinel/reports/`,
+        which finding has been waiting longest for a human decision,
+        and what you would look at first and why.
+    - Every number and name comes from the engine output you just read. If there is no earlier report, say so.
+    - Any evidence id you cite must come from the report itself or from `python3 engine/sentinel.py show <finding-id>`.
+
+  Step 4: Check and rebuild.
+    - Run `python3 engine/sentinel.py check-report sentinel/reports`. It checks every report in that folder, including the new one.
+    - Run `python3 engine/sentinel.py board`.
+
+  Finish with two sentences for the person: where the report is, and the one thing most worth their attention.
+createdAt: '2026-11-07T00:00:00.000Z'
+updatedAt: '2026-11-07T00:00:00.000Z'
