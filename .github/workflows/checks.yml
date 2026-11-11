@@ -1,0 +1,54 @@
+# Runs the project's own checks on a real Mac and on Linux after every push.
+# The Mac job uses Apple's /usr/bin/python3 (3.9), the Python a fresh Mac with the
+# command line tools has, plus a current Python, plus the browser checks.
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    name: macOS, ${{ matrix.python }}
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["apple-system-python", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.python != 'apple-system-python'
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Choose Python
+        run: |
+          if [ "${{ matrix.python }}" = "apple-system-python" ]; then echo "PY=/usr/bin/python3" >> "$GITHUB_ENV"; else echo "PY=python3" >> "$GITHUB_ENV"; fi
+      - run: $PY --version && make --version | head -1
+      - run: make doctor PY="$PY"
+      - run: make check PY="$PY"
+      - run: make scripted-demo PY="$PY"
+      - run: make reset PY="$PY"
+
+  mac-browser:
+    name: macOS, dashboard in a real browser
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd tests/ui && npm install && npx playwright install chromium
+      - run: make ui-test
+
+  linux:
+    name: Linux, Python 3.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make check
+      - run: make scripted-demo
