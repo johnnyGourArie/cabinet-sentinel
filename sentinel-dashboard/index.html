@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jc68LCIfZ6C9NskkO/bngEFxrgpAzJaAq4RePakQ2I8='; style-src 'sha256-/FlT6MbGGy8WQ9F5PClGBuN2LGvQBiFcqGKSdu2oU5U='; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Cabinet Sentinel</title>
+<style>
+/* Cabinet Sentinel dashboard. Visual language follows Cabinet's own "paper" theme: parchment sheets,
+   rust accent, Instrument Serif wordmark, Source Serif headings, Inter for everything you read twice.
+   Fonts ship next to this file (fonts/, SIL Open Font License) because the policy allows nothing remote. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2")}
+
+:root{
+  color-scheme:light;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --display:"Instrument Serif","Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --page:#faf6f1; --surface:#ffffff; --sunk:#f3ede4; --manila:#f0e5d3; --tint:#f5e6d3; --tint-2:#faf2ea;
+  --ink:#3b2f2f; --ink-2:#665649; --ink-3:#7a6a5d;
+  --line:#e8ddd0; --line-2:#f0e8de; --wash:rgba(139,94,60,.06); --wash-2:rgba(139,94,60,.11);
+  --brand:#8b5e3c; --brand-hover:#7a5133; --on-brand:#ffffff; --brand-ink:#7a5133; --focus:#6b4a2d;
+  --grid:#efe6da; --axis:#d9ccbc;
+  --s1:#2a78d6; --ok-ink:#006300;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b; --neutral:#898781;
+  --on-fill:#ffffff; --on-warn:#0b0b0b;
+  --crit-wash:rgba(208,59,59,.08); --warn-wash:rgba(250,178,25,.15); --good-wash:rgba(12,163,12,.09); --info-wash:rgba(42,120,214,.08);
+  --crit-line:rgba(208,59,59,.22); --warn-line:rgba(214,146,0,.30); --good-line:rgba(12,163,12,.22);
+  --shadow-sm:0 1px 2px rgba(59,47,47,.06);
+  --shadow:0 1px 2px rgba(59,47,47,.04),0 6px 18px -10px rgba(59,47,47,.16);
+  --shadow-lg:0 30px 70px -16px rgba(59,47,47,.32),0 2px 6px rgba(59,47,47,.06);
+  --scrim:rgba(52,38,28,.26);
+  --track:color-mix(in srgb,var(--s1) 16%,var(--surface));
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --page:#171310; --surface:#1f1a16; --sunk:#14110e; --manila:#1b1613; --tint:#3a2c21; --tint-2:#261f19;
+    --ink:#f2e9df; --ink-2:#cdbfb2; --ink-3:#a89a8c;
+    --line:rgba(255,236,214,.11); --line-2:rgba(255,236,214,.07); --wash:rgba(255,236,214,.05); --wash-2:rgba(255,236,214,.09);
+    --brand:#d9a27a; --brand-hover:#e6b38e; --on-brand:#1a1310; --brand-ink:#e0ad85; --focus:#e0ad85;
+    --grid:#2e2721; --axis:#463b31; --s1:#3987e5; --ok-ink:#0ca30c;
+    --crit-wash:rgba(208,59,59,.17); --warn-wash:rgba(250,178,25,.13); --good-wash:rgba(12,163,12,.15); --info-wash:rgba(57,135,229,.14);
+    --crit-line:rgba(230,103,103,.30); --warn-line:rgba(250,178,25,.30); --good-line:rgba(12,163,12,.32);
+    --shadow-sm:none; --shadow:0 1px 0 rgba(255,236,214,.03) inset,0 10px 28px -14px rgba(0,0,0,.7);
+    --shadow-lg:0 30px 80px -10px rgba(0,0,0,.75); --scrim:rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#171310; --surface:#1f1a16; --sunk:#14110e; --manila:#1b1613; --tint:#3a2c21; --tint-2:#261f19;
+  --ink:#f2e9df; --ink-2:#cdbfb2; --ink-3:#a89a8c;
+  --line:rgba(255,236,214,.11); --line-2:rgba(255,236,214,.07); --wash:rgba(255,236,214,.05); --wash-2:rgba(255,236,214,.09);
+  --brand:#d9a27a; --brand-hover:#e6b38e; --on-brand:#1a1310; --brand-ink:#e0ad85; --focus:#e0ad85;
+  --grid:#2e2721; --axis:#463b31; --s1:#3987e5; --ok-ink:#0ca30c;
+  --crit-wash:rgba(208,59,59,.17); --warn-wash:rgba(250,178,25,.13); --good-wash:rgba(12,163,12,.15); --info-wash:rgba(57,135,229,.14);
+  --crit-line:rgba(230,103,103,.30); --warn-line:rgba(250,178,25,.30); --good-line:rgba(12,163,12,.32);
+  --shadow-sm:none; --shadow:0 1px 0 rgba(255,236,214,.03) inset,0 10px 28px -14px rgba(0,0,0,.7);
+  --shadow-lg:0 30px 80px -10px rgba(0,0,0,.75); --scrim:rgba(0,0,0,.5);
+}
+
+/* ---------------------------------------------------------------- base */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5,p,ul,ol,dl,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+::selection{background:var(--tint)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:-.01em}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--surface);padding:8px 12px;border-radius:8px;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+.ic{display:inline-block;vertical-align:-3px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gl{display:inline-block;vertical-align:-2px;flex:none}
+.grow{flex:1;min-width:0}
+.nw{white-space:nowrap}
+.c-good{color:var(--good)}.c-bad{color:var(--crit)}.c-attn{color:var(--serious)}.c-neutral{color:var(--ink-3)}.c-brand{color:var(--brand)}
+
+/* ---------------------------------------------------------------- header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 96%,transparent);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:18px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;box-shadow:inset 0 -1px 0 rgba(0,0,0,.16),0 1px 2px rgba(59,47,47,.2)}
+.brand-txt b{display:block;font:italic 400 26px/1 var(--display);letter-spacing:-.01em}
+.brand-txt span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.2;white-space:nowrap}
+.tabs{display:flex;gap:2px;padding:3px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.tab{appearance:none;border:0;background:none;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:9px;color:var(--ink-2);font-weight:560;font-size:13.5px;white-space:nowrap;transition:background .15s,color .15s}
+.tab:hover{color:var(--ink);background:var(--wash)}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(59,47,47,.10)}
+.tab .ic{opacity:.75}
+.tab[aria-selected="true"] .ic{opacity:1;color:var(--brand)}
+.count{font-size:11px;font-weight:650;min-width:20px;height:18px;line-height:18px;padding:0 6px;text-align:center;border-radius:99px;background:var(--wash-2);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"] .count{background:var(--tint);color:var(--brand-ink)}
+.top-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+.note-bar{background:var(--manila);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.note-bar>div{max-width:1280px;margin:0 auto;padding:7px 32px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note-bar b{color:var(--ink);font-weight:600}
+
+/* ---------------------------------------------------------------- controls */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:580;font-size:13.5px;line-height:1.2;box-shadow:var(--shadow-sm);transition:background .15s,border-color .15s,opacity .15s;white-space:nowrap}
+.btn:hover{background:var(--sunk);border-color:var(--axis)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(59,47,47,.22)}
+.btn.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn[disabled]{cursor:not-allowed;opacity:.45}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px;gap:6px}
+.btn.ghost{border-color:transparent;background:none;box-shadow:none}
+.btn.ghost:hover{background:var(--wash)}
+.btn.icon{padding:7px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px 3px 8px;border-radius:99px;background:var(--sunk);color:var(--ink);white-space:nowrap;border:1px solid transparent;line-height:1.35}
+.pill.good{background:var(--good-wash);border-color:var(--good-line)}
+.pill.bad{background:var(--crit-wash);border-color:var(--crit-line)}
+.pill.attn{background:var(--warn-wash);border-color:var(--warn-line)}
+button.pill{cursor:pointer}
+button.pill:hover{filter:brightness(.97)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:560;padding:2px 8px;border-radius:6px;background:var(--sunk);color:var(--ink-2);white-space:nowrap;border:1px solid var(--line-2)}
+.tag.mono{font-size:11.5px}
+.sev{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.field{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:8px 11px;min-width:0;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field:hover{border-color:var(--axis)}
+.field:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+textarea.field{width:100%;resize:vertical;min-height:72px;line-height:1.45}
+.search{position:relative;display:flex;align-items:center;flex:1;min-width:220px;max-width:420px}
+.search .ic{position:absolute;left:11px;color:var(--ink-3);pointer-events:none}
+.search .field{width:100%;padding-left:34px;padding-right:34px}
+.kbd{position:absolute;right:9px;font:600 11px/1 var(--mono);color:var(--ink-3);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 5px;background:var(--page);pointer-events:none}
+.seg-filter{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--sunk);flex-wrap:wrap}
+.seg-filter button{appearance:none;border:0;background:none;padding:5px 11px;border-radius:8px;font-weight:560;font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.seg-filter button:hover{color:var(--ink);background:var(--wash)}
+.seg-filter button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(59,47,47,.08)}
+.seg-filter b{font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+
+/* ---------------------------------------------------------------- layout */
+.wrap{max-width:1280px;margin:0 auto;padding:30px 32px 96px}
+.view{display:grid;gap:20px}
+.view.enter{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:20px}
+.g-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1020px){.g-hero,.g-2,.g-main,.g-3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;box-shadow:var(--shadow)}
+.card.flush{padding:0;overflow:hidden}
+.card.col{display:flex;flex-direction:column}
+.card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-h h2{font-size:14.5px;font-weight:640;letter-spacing:-.005em;color:var(--ink)}
+.card-h p{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.card-h.pad{padding:20px 22px 0;margin-bottom:14px}
+.page-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 28px;margin:2px 0 4px;flex-wrap:wrap}
+.eyebrow{font-size:11.5px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.eyebrow i{width:4px;height:4px;border-radius:9px;background:var(--axis);display:inline-block}
+.page-h h1{font:600 36px/1.12 var(--serif);letter-spacing:-.018em;color:var(--ink)}
+.page-h p{color:var(--ink-2);margin-top:9px;font-size:15px;line-height:1.55;max-width:66ch}
+.foot{font-size:12.5px;color:var(--ink-2)}
+.keynote{font-size:12.5px;color:var(--ink-2);margin-top:9px}
+.pad{padding:20px 22px}
+.gap{margin-top:20px}.gap-s{margin-top:10px}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.empty{padding:18px;border:1px dashed var(--axis);border-radius:12px;color:var(--ink-2);font-size:13px;background:var(--page)}
+.cell-title{font-weight:600;line-height:1.35}
+.cell-sub{font-size:12.5px;color:var(--ink-2)}
+.linklike{appearance:none;border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--ink);line-height:1.35}
+.linklike:hover{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.mini{font-size:13px;font-weight:500;line-height:1.4}
+
+/* next action */
+.next{background:var(--surface);border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));border-radius:16px;padding:14px 16px 15px;box-shadow:var(--shadow);width:min(470px,100%)}
+.next-l{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.next-row{display:flex;gap:12px;align-items:center}
+
+/* avatars */
+.av{width:30px;height:30px;border-radius:99px;display:grid;place-items:center;flex:none;font-size:11px;font-weight:700;letter-spacing:.03em;background:var(--tint);color:var(--brand-ink)}
+.av.bot{background:var(--sunk);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.av.doc{border-radius:8px;background:var(--sunk);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.av.lg{width:40px;height:40px;font-size:13px}
+.av.lg.doc{border-radius:10px}
+.who-cell{display:flex;align-items:center;gap:12px;min-width:0}
+
+/* flow: where every finding stands */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:0 22px 22px}
+.fstep{appearance:none;font:inherit;color:inherit;text-align:left;border:1px solid var(--line-2);background:var(--page);border-radius:14px;padding:14px 16px 15px;display:flex;flex-direction:column;gap:2px;position:relative;min-width:0;transition:border-color .15s,background .15s,transform .15s}
+.fstep:hover{border-color:var(--axis);background:var(--sunk)}
+.fstep.now{background:var(--tint-2);border-color:color-mix(in srgb,var(--brand) 42%,var(--line))}
+.fstep:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:8px;height:8px;border-top:1.6px solid var(--axis);border-right:1.6px solid var(--axis);transform:translateY(-50%) rotate(45deg)}
+.fs-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:22px}
+.fs-n{width:20px;height:20px;border-radius:99px;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--ink);color:var(--surface);flex:none}
+.fs-who{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink-2);padding:1px 8px 1px 7px;border:1px solid var(--line);border-radius:99px;background:var(--surface);white-space:nowrap}
+.fstep.ai .fs-who{border-style:dashed}
+.fs-now{margin-left:auto;font-size:11px;font-weight:700;color:var(--brand-ink);background:var(--tint);padding:1px 8px;border-radius:99px;white-space:nowrap}
+.fs-val{font-size:32px;font-weight:650;letter-spacing:-.035em;line-height:1.1}
+.fs-lab{font-weight:600;font-size:13px}
+.fs-sub{font-size:12px;color:var(--ink-3);line-height:1.4}
+@media (max-width:1020px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fstep::after{display:none}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:16px}
+.hero-row{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero-num{font-size:80px;line-height:.88;font-weight:650;letter-spacing:-.05em}
+.hero-of{font-size:20px;color:var(--ink-3);font-weight:500;margin-left:6px;letter-spacing:0}
+.hero-meta{display:flex;flex-direction:column;gap:6px;padding-bottom:8px}
+.delta{font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:4px;color:var(--ok-ink)}
+.spark{width:170px;height:56px;margin-left:auto}
+
+/* meter, segmented bar */
+.meter{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.meter i{display:block;height:100%;width:var(--w,0%);border-radius:99px;background:var(--fill,var(--s1))}
+.meter.sm{height:6px}
+.seg{display:flex;gap:2px;height:28px}
+.seg-part{display:flex;align-items:center;padding-left:9px;font-weight:650;font-size:13px;border-radius:4px;min-width:0;white-space:nowrap}
+.seg-part:hover{filter:brightness(1.07)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.stage-sum{display:grid;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+.stage-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stage-row b{font-variant-numeric:tabular-nums;font-weight:650}
+.risk{display:grid;grid-template-columns:1fr 30px;align-items:center;gap:10px;min-width:110px}
+.risk b{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}
+
+/* tables and lists */
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap;background:color-mix(in srgb,var(--sunk) 55%,var(--surface))}
+td{padding:13px 16px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--wash)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.list li:first-child{padding-top:0}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.row-btn{appearance:none;background:none;border:0;width:100%;text-align:left;padding:13px 22px;display:grid;grid-template-columns:minmax(0,1fr) 116px 168px;gap:16px;align-items:center;border-top:1px solid var(--line-2);color:inherit}
+.card.flush>.row-btn:first-child{border-top:0}
+.row-btn:hover{background:var(--wash)}
+.row-btn .pill{justify-self:start}
+.row-btn .t{font-weight:600;line-height:1.35}
+.row-btn .s{font-size:12.5px;color:var(--ink-2);margin-top:1px}
+@media (max-width:760px){.row-btn{grid-template-columns:1fr auto}.row-btn .risk{display:none}}
+.chip-btn{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:560;color:var(--ink);text-align:left}
+.chip-btn:hover{border-color:var(--axis);background:var(--sunk)}
+
+/* ---------------------------------------------------------------- drawer */
+.scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:min(780px,calc(100vw - 20px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);transform:translateX(calc(100% + 30px));transition:transform .3s cubic-bezier(.2,.75,.2,1);overflow-y:auto;z-index:50;overscroll-behavior:contain}
+.drawer.on{transform:none}
+@media (max-width:640px){.drawer{top:0;right:0;bottom:0;width:100vw;border-radius:0}}
+.dr-head{position:sticky;top:0;z-index:3;background:var(--surface);padding:16px 26px 16px;border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px rgba(59,47,47,.25)}
+.dr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dr-head h2{font:600 25px/1.2 var(--serif);letter-spacing:-.012em}
+.dr-sub{margin-top:9px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--ink-2);font-size:13px}
+.dr-sub b{color:var(--ink);font-weight:600}
+.sec{padding:22px 26px;border-bottom:1px solid var(--line);scroll-margin-top:130px}
+.sec:last-child{border-bottom:0}
+.sec h3{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sec h3 .btn,.sec h3 .faint{text-transform:none;letter-spacing:0;font-weight:560}
+.sec p+p{margin-top:8px}
+.lede{font-size:15.5px;line-height:1.6}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:9px 16px;font-size:13.5px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+
+/* lifecycle stepper */
+.steps{list-style:none;margin:0;padding:18px 26px 18px;display:flex;border-bottom:1px solid var(--line);background:var(--tint-2)}
+.stp{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:11.5px;color:var(--ink-3);min-width:0;padding:0 4px}
+.stp::before{content:"";position:absolute;top:12px;left:calc(-50% + 16px);right:calc(50% + 16px);height:2px;border-radius:2px;background:var(--line)}
+.stp:first-child::before{display:none}
+.stp.done::before,.stp.cur::before,.stp.err::before{background:var(--brand)}
+.stp-dot{width:26px;height:26px;border-radius:99px;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface);color:var(--ink-3);font-weight:700;font-size:11.5px;margin-bottom:6px;position:relative;z-index:1}
+.stp.done .stp-dot{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.stp.cur .stp-dot{border-color:var(--brand);color:var(--brand-ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 16%,transparent)}
+.stp.err .stp-dot{border-color:var(--crit);color:var(--crit);background:var(--surface)}
+.stp b{font-weight:650;color:var(--ink);font-size:12.5px}
+.stp-note{color:var(--ink-2);line-height:1.3;margin-top:1px}
+@media (max-width:560px){.stp-note,.stp>span:not(.stp-dot):not(.stp-note){display:none}}
+
+/* risk factor bars */
+.rf{display:grid;grid-template-columns:minmax(120px,190px) 1fr 40px;gap:3px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.rf:last-of-type{border-bottom:0}
+.rf .nm{font-weight:600}
+.rf .dt{grid-column:1 / -1;font-size:12.5px;color:var(--ink-2)}
+.rf-bar{position:relative;height:12px}
+.rf-bar i{position:absolute;top:0;height:12px;left:var(--x,0%);width:var(--w,0%);background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.rf-bar i.neg{background:transparent;box-shadow:inset 0 0 0 1.5px var(--s1);border-radius:4px 0 0 4px}
+.rf-bar.zero i{display:none}
+.rf-bar u{position:absolute;top:-3px;bottom:-3px;left:var(--x0,0%);width:1px;background:var(--axis);text-decoration:none}
+.rf b{text-align:right;font-variant-numeric:tabular-nums}
+.rf-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;margin-top:4px;border-top:1px solid var(--line);font-weight:650}
+.rf-total span:last-child{font-size:18px;letter-spacing:-.02em}
+
+/* evidence, reports */
+.ev{padding:12px 0;border-bottom:1px solid var(--line-2);transition:background .3s}
+.ev:last-child{border-bottom:0}
+.ev.flash{background:var(--warn-wash)}
+.ev-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.ev-id{font-family:var(--mono);font-size:11.5px;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--ink);line-height:1.5}
+button.ev-id:hover{border-color:var(--brand);background:var(--tint)}
+.ev-id.bad{background:var(--crit-wash);border-color:var(--crit-line)}
+.ev details{margin-top:6px}
+.ev summary,.sec details>summary{cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+.ev summary:hover,.sec details>summary:hover{color:var(--ink)}
+pre.json{margin:8px 0 0;padding:11px 13px;background:var(--sunk);border:1px solid var(--line-2);border-radius:10px;font:12px/1.5 var(--mono);overflow:auto;max-height:240px}
+.callout{display:flex;gap:11px;padding:13px 15px;border-radius:12px;background:var(--sunk);font-size:13px;border:1px solid var(--line-2);line-height:1.5}
+.callout.bad{background:var(--crit-wash);border-color:var(--crit-line)}
+.callout.good{background:var(--good-wash);border-color:var(--good-line)}
+.callout.attn{background:var(--warn-wash);border-color:var(--warn-line)}
+.callout ul{margin:6px 0 0 18px;padding:0}
+.callout>div{min-width:0;flex:1}
+.callout b{font-weight:650}
+.byline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-bottom:12px}
+.md{font-family:var(--serif);font-size:15.5px;line-height:1.62;margin-top:16px;color:var(--ink)}
+.md h4{font:650 17px/1.3 var(--serif);margin:18px 0 6px}
+.md h5{font:650 13px/1.3 var(--font);letter-spacing:.02em;margin:16px 0 4px;color:var(--ink-2)}
+.md p{margin:7px 0}
+.md ul,.md ol{margin:7px 0 7px 22px;padding:0}
+.md li{margin:3px 0}
+.md blockquote{margin:10px 0;padding:4px 14px;border-left:3px solid var(--axis);color:var(--ink-2)}
+.md code{font-family:var(--mono);font-size:12.5px;background:var(--sunk);border-radius:5px;padding:1px 5px}
+.md table{font:13px/1.45 var(--font);margin:10px 0}
+.md th,.md td{padding:7px 10px}
+.md .evref{cursor:help;vertical-align:1px}
+.md button.ev-id{cursor:pointer}
+.step{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);align-items:start}
+.step:last-child{border-bottom:0}
+.step .no{width:22px;height:22px;border-radius:7px;background:var(--sunk);border:1px solid var(--line);display:grid;place-items:center;font:600 11.5px/1 var(--mono);color:var(--ink-2)}
+.step .why{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.outcome{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media (max-width:620px){.outcome{grid-template-columns:1fr}}
+.outcome>div{border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;background:var(--page)}
+.outcome h4{font-size:11.5px;color:var(--ink-3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.outcome ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.outcome li{display:flex;gap:8px}
+.fp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--axis);border-radius:11px;background:var(--page)}
+.fp .mono{font-size:12.5px}
+.who{display:grid;gap:7px;margin:4px 0 18px;font-size:13px}
+.who div{display:flex;gap:8px;align-items:flex-start}
+.form{display:grid;gap:14px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--tint-2)}
+.form label{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.form label.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink);font-weight:500}
+.form label.check input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--brand)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:168px 1fr;gap:12px;padding:6px 0;font-size:13px}
+.hist time{color:var(--ink-3);font-size:12.5px;font-variant-numeric:tabular-nums}
+
+/* ---------------------------------------------------------------- agents, audit, how */
+.agent{display:flex;flex-direction:column;gap:14px}
+.agent-h{display:flex;gap:12px;align-items:flex-start}
+.agent-n{font-size:15.5px;font-weight:650;letter-spacing:-.005em;line-height:1.3}
+.purpose{color:var(--ink-2);font-size:13.5px;line-height:1.5}
+.agent-dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:13px;align-items:baseline}
+.agent-dl dt{color:var(--ink-3)}
+.agent-dl dd{margin:0;min-width:0}
+.agent-dl .meter{margin-top:6px}
+.agent-f{margin-top:auto;border-top:1px solid var(--line-2);padding-top:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chain{list-style:none;margin:0;padding:4px 22px 16px}
+.chain li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;padding:11px 0;position:relative;align-items:start}
+.chain li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--line-2)}
+.chain li:first-child::before{top:20px}
+.chain li:last-child::before{bottom:auto;height:20px}
+.node{width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);position:relative;z-index:1;color:var(--ink-2);font-size:10.5px;font-weight:700}
+.node.human{background:var(--tint);color:var(--brand-ink);box-shadow:none}
+.node.good{color:var(--ok-ink)}
+.node.bad{color:var(--crit)}
+.ch-t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ch-t b{font-weight:650}
+.ch-m{font-size:12px;color:var(--ink-3);margin-top:3px}
+.ch-h{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;background:var(--sunk);border:1px solid var(--line-2);color:var(--ink-2);margin-top:2px}
+.how-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.how-step{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:var(--page);position:relative;display:flex;flex-direction:column;gap:6px}
+.how-step.eng{background:var(--sunk)}
+.how-step.ai{border-style:dashed}
+.how-step.human{background:var(--tint-2);border-color:color-mix(in srgb,var(--brand) 38%,var(--line))}
+.how-step:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:9px;height:9px;border-top:1.6px solid var(--axis);border-right:1.6px solid var(--axis);transform:translateY(-50%) rotate(45deg)}
+.how-k{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.how-step h3{font:600 20px/1.25 var(--serif)}
+.how-step ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.how-step li{display:flex;gap:7px}
+.how-by{margin-top:auto;padding-top:12px;font-size:12px;font-weight:650;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.how-ledger{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;background:var(--page)}
+@media (max-width:1020px){.how-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.how-step::after{display:none}}
+@media (max-width:560px){.how-flow{grid-template-columns:1fr}}
+.rule{font:600 22px/1.35 var(--serif);letter-spacing:-.01em;max-width:46ch}
+
+/* ---------------------------------------------------------------- tooltip, toast */
+[data-tipv],[data-tipl]{outline-offset:2px}
+.tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.4;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tip b{display:block;font-size:14px;font-weight:650}
+.tip span{opacity:.82}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;z-index:90;opacity:0;transition:opacity .2s,transform .25s;pointer-events:none;font-weight:600;max-width:min(560px,92vw);display:flex;gap:9px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:760px){.wrap,.top-in,.note-bar>div{padding-left:16px;padding-right:16px}.page-h h1{font-size:29px}.sec,.dr-head,.steps{padding-left:18px;padding-right:18px}.hero-num{font-size:64px}.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}.hist li{grid-template-columns:1fr}
+  .card-h{flex-wrap:wrap}.card-h.pad{padding:18px 18px 0}.flow{padding:0 18px 18px}.card{padding:18px}.card.flush{padding:0}.row-btn{padding:12px 18px}
+  .note-bar .ic,.note-sep{display:none}.note-bar>div{gap:2px 8px}.next-row{flex-wrap:wrap}.next-row .btn{flex:1 0 100%}.dr-go{display:none}.dr-head h2{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.rf-bar i,.meter i,.seg-part{forced-color-adjust:none;background:CanvasText!important;color:Canvas!important}.rf-bar i.neg{background:Canvas!important;box-shadow:inset 0 0 0 2px CanvasText}.seg{gap:3px}}
+@media print{.top,.scrim,.drawer,.toast,.tip{display:none!important}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8l5 1.8v4.1c0 3-2.1 5.2-5 6.5-2.9-1.3-5-3.5-5-6.5V3.6l5-1.8z"/><path d="M5.6 8l1.7 1.7 3.1-3.3"/></svg></div>
+      <div class="brand-txt"><b>Sentinel</b><span>Cabinet &middot; access review for people and AI agents</span></div>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
+    <div class="top-r" id="top-r"></div>
+  </div>
+</header>
+<div class="note-bar" id="note"></div>
+<main class="wrap" id="main" tabindex="-1"><noscript>This dashboard needs JavaScript.</noscript></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dr-title" tabindex="-1"></aside>
+<script>
+'use strict';
+(function () {
+
+/* ================================================================= setup */
+const BOARD_URL = '../sentinel/state/board.json';
+const approvalUrl = (fid) => '../sentinel/approvals/' + encodeURIComponent(fid) + '.json';
+const NS = 'http://www.w3.org/2000/svg';
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const TABS = [['overview', 'Overview', 'grid'], ['findings', 'Findings', 'flag'], ['agents', 'AI agents', 'bot'], ['audit', 'Audit trail', 'ledger'], ['how', 'How it works', 'book']];
+
+/* Severity uses the fixed status colours, always with a distinct shape and a text label. Low is neutral on purpose. */
+const SEV = {
+  Critical: { color: 'var(--crit)', on: 'var(--on-fill)', shape: 'octagon', rank: 4 },
+  High: { color: 'var(--serious)', on: 'var(--on-fill)', shape: 'triangle', rank: 3 },
+  Medium: { color: 'var(--warn)', on: 'var(--on-warn)', shape: 'diamond', rank: 2 },
+  Low: { color: 'var(--neutral)', on: 'var(--on-fill)', shape: 'circle', rank: 1 },
+};
+const STAGES = {
+  awaiting_approval: { label: 'Needs a decision', icon: 'clock', tone: 'attn', rank: 1 },
+  approval_invalid: { label: 'Approval refused by engine', icon: 'alert', tone: 'bad', rank: 0 },
+  verification_failed: { label: 'Verification failed', icon: 'alert', tone: 'bad', rank: 0 },
+  approved: { label: 'Approved, ready to apply', icon: 'check', tone: 'good', rank: 2 },
+  rejected: { label: 'Rejected by approver', icon: 'x', tone: 'neutral', rank: 3 },
+  manual_follow_up: { label: 'Needs a person', icon: 'user', tone: 'neutral', rank: 4 },
+};
+const EVENTS = {
+  'finding.opened': 'Finding opened', 'finding.closed': 'Finding closed', 'proposal.created': 'Plan created', 'proposal.updated': 'Plan changed',
+  'scan.completed': 'Scan completed', 'approval.observed': 'Approval accepted', 'approval.rejected': 'Approval rejected', 'apply.refused': 'Apply refused',
+  'change.applied': 'Change applied', 'verification.passed': 'Verification passed', 'verification.failed': 'Verification failed',
+};
+const EVENT_ICON = {
+  'finding.opened': 'flag', 'finding.closed': 'check', 'proposal.created': 'file', 'proposal.updated': 'file', 'scan.completed': 'search',
+  'approval.observed': 'user', 'approval.rejected': 'x', 'apply.refused': 'alert', 'change.applied': 'cpu', 'verification.passed': 'shield', 'verification.failed': 'alert',
+};
+const TYPE_LABEL = { user: 'Person', agent: 'AI agent', document: 'Document' };
+
+const state = { board: null, error: null, tab: 'overview', open: null, filters: { sev: 'all', stage: 'all', q: '' }, live: {}, me: store('sentinel.me'), renderedTab: null };
+
+/* ================================================================= dom helpers (nothing here ever parses HTML) */
+function append(el, kids) {
+  for (const k of kids) {
+    if (k == null || k === false) continue;
+    if (Array.isArray(k)) append(el, k);
+    else el.append(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+}
+function add(el, ...kids) { append(el, kids); return el; }
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props) {
+    for (const k in props) {
+      const v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  append(el, kids);
+  return el;
+}
+function sv(tag, attrs, ...kids) {
+  const el = document.createElementNS(NS, tag);
+  for (const k in attrs || {}) el.setAttribute(k, attrs[k]);
+  append(el, kids);
+  return el;
+}
+const css = (el, o) => { for (const k in o) el.style.setProperty(k, o[k]); return el; };
+const $ = (sel, root) => (root || document).querySelector(sel);
+function store(key, val) {
+  try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { /* storage can be blocked */ }
+  return null;
+}
+const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+/* ================================================================= icons */
+const IC = {
+  check: 'M3.2 8.6l3 3 6.6-6.8', x: 'M4 4l8 8M12 4l-8 8', minus: 'M4 8h8', plus: 'M8 4v8M4 8h8',
+  alert: 'M8 2.3l6 10.6H2L8 2.3zM8 6.6v2.9M8 11.4v.1',
+  clock: 'M8 2.4a5.6 5.6 0 1 0 0 11.2A5.6 5.6 0 0 0 8 2.4zM8 5v3.2l2.1 1.3',
+  user: 'M8 7.9a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM2.9 13.5c.6-2.4 2.5-3.7 5.1-3.7s4.5 1.3 5.1 3.7',
+  bot: 'M3.5 6h9A1.5 1.5 0 0 1 14 7.5v4a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-4A1.5 1.5 0 0 1 3.5 6zM8 6V3.4M5.9 9.4v.1M10.1 9.4v.1',
+  shield: 'M8 1.8l5 1.8v4.1c0 3-2.1 5.2-5 6.5-2.9-1.3-5-3.5-5-6.5V3.6l5-1.8zM5.6 8l1.7 1.7 3.1-3.3',
+  chevron: 'M6 3.5L10.5 8 6 12.5', copy: 'M5.5 5.5h7v7.5h-7zM3.5 10.5V3h7', refresh: 'M13.2 8a5.2 5.2 0 1 1-1.6-3.7M13.4 2.6v2.9h-2.9',
+  sun: 'M8 10.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM8 1.6v1.3M8 13.1v1.3M1.6 8h1.3M13.1 8h1.3M3.5 3.5l.9.9M11.6 11.6l.9.9M12.5 3.5l-.9.9M4.4 11.6l-.9.9',
+  moon: 'M13 9.6A5.5 5.5 0 0 1 6.4 3 5.5 5.5 0 1 0 13 9.6z', lock: 'M4.5 7.2h7v5.6h-7zM6 7.2V5.6a2 2 0 0 1 4 0v1.6',
+  link: 'M6.9 9.1l2.2-2.2M7.4 4.9l.9-.9a2.3 2.3 0 0 1 3.3 3.3l-.9.9M8.6 11.1l-.9.9a2.3 2.3 0 0 1-3.3-3.3l.9-.9',
+  info: 'M8 2.4a5.6 5.6 0 1 0 0 11.2A5.6 5.6 0 0 0 8 2.4zM8 7.4v3.3M8 5.4v.1', file: 'M4 2.4h5l3 3v8.2H4zM9 2.4v3h3',
+  up: 'M8 13V3M4 7l4-4 4 4',
+  grid: 'M2.6 2.6h4.3v4.3H2.6zM9.1 2.6h4.3v4.3H9.1zM2.6 9.1h4.3v4.3H2.6zM9.1 9.1h4.3v4.3H9.1z',
+  flag: 'M3.6 14V2.6M3.6 3.1h8.6l-1.8 3.1 1.8 3.1H3.6',
+  ledger: 'M4 2.4h8v11.2H4zM6.2 5.4h3.6M6.2 7.9h3.6M6.2 10.4h2.2',
+  book: 'M2.4 3.4c2-.7 4-.4 5.6.9 1.6-1.3 3.6-1.6 5.6-.9v9.4c-2-.7-4-.4-5.6.9-1.6-1.3-3.6-1.6-5.6-.9zM8 4.3v9.4',
+  search: 'M7.2 12a4.8 4.8 0 1 0 0-9.6 4.8 4.8 0 0 0 0 9.6zM10.6 10.6L14 14',
+  arrow: 'M3 8h10M9 4l4 4-4 4',
+  cpu: 'M4.6 4.6h6.8v6.8H4.6zM6.6 6.6h2.8v2.8H6.6zM6.2 2.2v2.4M9.8 2.2v2.4M6.2 11.4v2.4M9.8 11.4v2.4M2.2 6.2h2.4M2.2 9.8h2.4M11.4 6.2h2.4M11.4 9.8h2.4',
+  hash: 'M3 6h10M3 10h10M6.6 2.6l-1.2 10.8M10.6 2.6l-1.2 10.8',
+};
+function icon(name, size, cls) {
+  const s = sv('svg', { viewBox: '0 0 16 16', width: size || 16, height: size || 16, 'aria-hidden': 'true', class: 'ic ' + (cls || '') });
+  s.append(sv('path', { d: IC[name] }));
+  return s;
+}
+const SHAPES = {
+  octagon: 'M5.1 1.7h5.8l3.4 3.4v5.8l-3.4 3.4H5.1L1.7 10.9V5.1z', triangle: 'M8 1.6l6.6 11.8H1.4z',
+  diamond: 'M8 1.5l6.5 6.5L8 14.5 1.5 8z', circle: 'M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z',
+};
+function glyph(sev, size) {
+  const s = sv('svg', { viewBox: '0 0 16 16', width: size || 14, height: size || 14, 'aria-hidden': 'true', class: 'gl' });
+  const p = sv('path', { d: SHAPES[SEV[sev].shape] });
+  p.style.fill = SEV[sev].color;
+  s.append(p);
+  return s;
+}
+const sevChip = (sev) => h('span', { class: 'sev' }, glyph(sev), sev);
+function stagePill(stage) {
+  const st = STAGES[stage] || { label: stage, icon: 'info', tone: 'neutral' };
+  return h('span', { class: 'pill ' + (st.tone === 'neutral' ? '' : st.tone) }, icon(st.icon, 14, 'c-' + st.tone), st.label);
+}
+function initials(name) {
+  const p = String(name || '?').trim().split(/\s+/);
+  return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
+}
+function avatar(subject, big) {
+  const type = (subject && subject.type) || 'user', sz = big ? ' lg' : '';
+  if (type === 'agent') return h('span', { class: 'av bot' + sz, 'aria-hidden': 'true' }, icon('bot', big ? 18 : 15));
+  if (type === 'document') return h('span', { class: 'av doc' + sz, 'aria-hidden': 'true' }, icon('file', big ? 18 : 15));
+  return h('span', { class: 'av' + sz, 'aria-hidden': 'true' }, initials(subject && subject.name));
+}
+
+/* ================================================================= formatting */
+const pad2 = (n) => String(n).padStart(2, '0');
+const dateOf = (v) => (v ? new Date(v.length === 10 ? v + 'T00:00:00Z' : v) : null);
+function fmtDate(v) { const d = dateOf(v); return d ? d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() : 'n/a'; }
+function fmtTs(v) { const d = dateOf(v); return d ? fmtDate(v) + ', ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ' UTC' : 'n/a'; }
+function ago(v) {
+  const d = dateOf(v); if (!d) return '';
+  const m = Math.max(0, (Date.now() - d.getTime()) / 60000);
+  if (m < 2) return 'just now';
+  if (m < 90) return Math.round(m) + ' minutes ago';
+  if (m < 36 * 60) return Math.round(m / 60) + ' hours ago';
+  return Math.round(m / 1440) + ' days ago';
+}
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));
+const nameOf = (id) => (state.board.names && state.board.names[id]) || (state.board.approvers.find((p) => p.id === id) || {}).name || id;
+const resName = (id) => (state.board.resources[id] || state.board.documents[id] || {}).name || id;
+const short = (hash, n) => String(hash || '').slice(0, n || 12);
+const humanize = (s) => String(s || '').replace(/[_.]/g, ' ');
+const isSample = (check) => !!(check && /^reference/.test(check.generated_by || ''));
+
+/* ================================================================= tooltip, toast, clipboard */
+const tipEl = h('div', { class: 'tip', role: 'tooltip', hidden: true });
+let tipFor = null;
+function showTip(t, x, y) {
+  if (tipFor !== t) {
+    tipFor = t;
+    /* replaceChildren turns a null argument into the text "null", so only real nodes go in */
+    tipEl.replaceChildren(...[h('b', null, t.getAttribute('data-tipv')),
+      t.getAttribute('data-tipl') ? h('span', null, t.getAttribute('data-tipl')) : null,
+      t.getAttribute('data-tipd') ? h('div', null, h('span', null, t.getAttribute('data-tipd'))) : null].filter(Boolean));
+  }
+  tipEl.hidden = false;
+  const r = tipEl.getBoundingClientRect();
+  let left = x + 14, top = y + 16;
+  if (left + r.width > innerWidth - 8) left = Math.max(8, x - r.width - 14);
+  if (top + r.height > innerHeight - 8) top = Math.max(8, y - r.height - 12);
+  css(tipEl, { left: left + 'px', top: top + 'px' });
+}
+function hideTip() { tipFor = null; tipEl.hidden = true; }
+document.addEventListener('pointermove', (e) => { const t = e.target.closest && e.target.closest('[data-tipv]'); if (t) showTip(t, e.clientX, e.clientY); else hideTip(); });
+document.addEventListener('focusin', (e) => { const t = e.target.closest && e.target.closest('[data-tipv]'); if (t) { const r = t.getBoundingClientRect(); showTip(t, r.left + Math.min(r.width / 2, 120), r.bottom - 4); } });
+document.addEventListener('focusout', hideTip);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+
+const toastEl = h('div', { class: 'toast', id: 'toast', role: 'status', 'aria-live': 'polite' });
+let toastTimer = 0;
+function toast(msg) { toastEl.replaceChildren(icon('check', 16), h('span', null, msg)); toastEl.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2800); }
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); } catch (e) {
+    const ta = h('textarea', { class: 'sr', 'aria-hidden': 'true' }); ta.value = text; document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e2) { /* nothing else to try */ }
+    ta.remove();
+  }
+  toast(msg || 'Copied');
+}
+const copyBtn = (text, label, msg) => h('button', { class: 'btn sm', type: 'button', onclick: () => copyText(text, msg) }, icon('copy', 14), label || 'Copy');
+
+/* ================================================================= safe markdown (agent text is untrusted: DOM nodes only, no HTML, no links) */
+const INLINE_SRC = '`([^`]+)`|\\*\\*([^*]+)\\*\\*|\\*([^*\\s][^*]*)\\*|\\b(EV-[0-9a-f]{6,})\\b|\\b((?:FND|POL|INC)-[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9])\\b';
+function evChip(id) {
+  const rec = state.board.evidence[id];
+  if (!rec) return h('span', { class: 'ev-id bad evref', tabindex: '0', 'data-tipv': id + ' was not found', 'data-tipl': 'No such evidence exists. The citation guard rejects reports that cite it.' }, icon('alert', 12, 'c-bad'), ' ', id);
+  return h('button', { class: 'ev-id evref', type: 'button', 'data-tipv': id, 'data-tipl': rec.summary, onclick: () => jumpToEvidence(id) }, id);
+}
+function inline(src, depth) {
+  /* "[EV-3d3b56]" becomes a chip on its own: the brackets only crowd it */
+  const text = String(src).replace(/\[(EV-[0-9a-f]{6,})\]/g, '$1');
+  const out = [], re = new RegExp(INLINE_SRC, 'g');
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1] != null) out.push(/^EV-[0-9a-f]{6,}$/.test(m[1]) ? evChip(m[1]) : h('code', null, m[1]));
+    else if (m[2] != null) out.push(h('strong', null, depth > 1 ? m[2] : inline(m[2], (depth || 0) + 1)));
+    else if (m[3] != null) out.push(h('em', null, depth > 1 ? m[3] : inline(m[3], (depth || 0) + 1)));
+    else if (m[4] != null) out.push(evChip(m[4]));
+    else if (m[5] != null) {
+      const id = m[5];
+      const known = state.board.findings.some((f) => f.id === id) || state.board.incidents.some((i) => i.id === id);
+      out.push(known ? h('button', { class: 'linklike mono', type: 'button', onclick: () => openItem(id) }, id) : h('span', { class: 'mono' }, id));
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+function stripFrontmatter(src) {
+  const text = String(src || '').replace(/\r\n?/g, '\n');
+  if (!text.startsWith('---')) return { meta: {}, body: text };
+  const end = text.indexOf('\n---', 3);
+  if (end === -1) return { meta: {}, body: text };
+  const meta = {};
+  for (const line of text.slice(3, end).trim().split('\n')) { const i = line.indexOf(':'); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, ''); }
+  return { meta, body: text.slice(end + 4) };
+}
+const isRow = (s) => /^\s*\|.*\|\s*$/.test(s);
+const cells = (s) => s.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+function renderMarkdown(src) {
+  const root = h('div', { class: 'md' }), lines = String(src).replace(/\r\n?/g, '\n').split('\n');
+  let i = 0, para = [], m;
+  const flush = () => { if (para.length) { root.append(h('p', null, inline(para.join(' ')))); para = []; } };
+  while (i < lines.length) {
+    const ln = lines[i];
+    if (!ln.trim()) { flush(); i++; continue; }
+    if ((m = /^(#{1,4})\s+(.*)$/.exec(ln))) { flush(); root.append(h(m[1].length <= 2 ? 'h4' : 'h5', null, inline(m[2]))); i++; continue; }
+    if (/^\s*>/.test(ln)) { flush(); const buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) { buf.push(lines[i].replace(/^\s*>\s?/, '')); i++; } root.append(h('blockquote', null, inline(buf.join(' ')))); continue; }
+    if (/^\s*(?:[-*]|\d+\.)\s+/.test(ln)) {
+      flush();
+      const list = h(/^\s*\d+\./.test(ln) ? 'ol' : 'ul');
+      while (i < lines.length && (m = /^\s*(?:[-*]|\d+\.)\s+(.*)$/.exec(lines[i]))) { list.append(h('li', null, inline(m[1]))); i++; }
+      root.append(list); continue;
+    }
+    if (isRow(ln) && i + 1 < lines.length && isRow(lines[i + 1]) && /^[\s|:-]+$/.test(lines[i + 1]) && lines[i + 1].includes('-')) {
+      flush();
+      const head = cells(ln); i += 2;
+      const body = h('tbody');
+      while (i < lines.length && isRow(lines[i])) { body.append(h('tr', null, cells(lines[i]).map((c) => h('td', null, inline(c))))); i++; }
+      root.append(h('table', null, h('thead', null, h('tr', null, head.map((c) => h('th', null, inline(c))))), body)); continue;
+    }
+    para.push(ln.trim()); i++;
+  }
+  flush();
+  return root;
+}
+
+/* ================================================================= components */
+const empty = (msg) => h('div', { class: 'empty' }, msg);
+const urgency = (a, b) => ((STAGES[a.stage] || { rank: 9 }).rank - (STAGES[b.stage] || { rank: 9 }).rank) || (b.risk_score - a.risk_score) || a.id.localeCompare(b.id);
+const pageHead = (eyebrow, title, sub, right) => h('div', { class: 'page-h' }, h('div', { class: 'grow' }, h('div', { class: 'eyebrow' }, eyebrow), h('h1', null, title), sub ? h('p', null, sub) : null), right || null);
+
+function meter(frac, o) {
+  const f = Math.max(0, Math.min(1, frac)), fill = o.fill || 'var(--s1)';
+  const m = h('div', { class: 'meter' + (o.sm ? ' sm' : ''), role: 'img', 'aria-label': o.label });
+  css(m, { '--track': 'color-mix(in srgb, ' + fill + ' 18%, var(--surface))' });
+  const bar = h('i'); css(bar, { '--w': (f * 100).toFixed(1) + '%', '--fill': fill });
+  m.append(bar);
+  if (o.tipv) { m.setAttribute('tabindex', '0'); m.setAttribute('data-tipv', o.tipv); if (o.tipl) m.setAttribute('data-tipl', o.tipl); }
+  return m;
+}
+const riskCell = (score) => h('span', { class: 'risk' }, meter(score / 100, { sm: true, label: 'Risk ' + score + ' of 100', tipv: 'Risk ' + score + ' of 100', tipl: 'Higher is worse' }), h('b', null, String(score)));
+
+function chartCard(title, sub, chart, table, cls) {
+  let showTable = false;
+  const body = h('div', null, chart);
+  const btn = h('button', { class: 'btn sm ghost', type: 'button', 'aria-pressed': 'false' }, 'Table view');
+  btn.addEventListener('click', () => {
+    showTable = !showTable;
+    btn.setAttribute('aria-pressed', String(showTable));
+    btn.textContent = showTable ? 'Chart view' : 'Table view';
+    body.replaceChildren(showTable ? table : chart);
+  });
+  return h('section', { class: 'card ' + (cls || '') }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, title), sub ? h('p', null, sub) : null), btn), body);
+}
+
+function sevBar(by, total) {
+  const order = ['Critical', 'High', 'Medium', 'Low'];
+  const bar = h('div', { class: 'seg', role: 'img', 'aria-label': 'Open findings by severity: ' + order.map((s) => by[s] + ' ' + s).join(', ') });
+  for (const s of order) {
+    const n = by[s]; if (!n) continue;
+    const pct = (n / total) * 100;
+    const part = h('div', { class: 'seg-part', tabindex: '0', 'data-tipv': plural(n, 'finding'), 'data-tipl': s, 'data-tipd': Math.round(pct) + '% of open findings' }, pct >= 9 ? String(n) : '');
+    css(part, { 'flex-grow': String(n), background: SEV[s].color, color: SEV[s].on });
+    bar.append(part);
+  }
+  return h('div', null, bar, h('div', { class: 'legend' }, order.map((s) => h('span', null, glyph(s), s))));
+}
+
+function band(idx) {
+  if (idx >= 90) return { label: 'Healthy', fill: 'var(--good)', icon: 'check', tone: 'good' };
+  if (idx >= 70) return { label: 'Watch', fill: 'var(--warn)', icon: 'alert', tone: 'attn' };
+  if (idx >= 50) return { label: 'Needs attention', fill: 'var(--serious)', icon: 'alert', tone: 'attn' };
+  return { label: 'At risk', fill: 'var(--crit)', icon: 'alert', tone: 'bad' };
+}
+
+function spark(hist) {
+  if (hist.length < 2) return h('span');
+  const W = 170, H = 56, px = 10, py = 10;
+  const pts = hist.map((p, i) => [px + (i / (hist.length - 1)) * (W - 2 * px), py + (1 - p.index / 100) * (H - 2 * py)]);
+  const svg = sv('svg', { class: 'spark', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Posture index after each scan: ' + hist.map((p) => p.index).join(', ') });
+  svg.append(sv('line', { x1: px, x2: W - px, y1: H - py, y2: H - py, stroke: 'var(--grid)', 'stroke-width': '1' }));
+  svg.append(sv('path', { d: 'M' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L'), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': '2', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  const last = pts[pts.length - 1];
+  svg.append(sv('circle', { cx: last[0], cy: last[1], r: '6', fill: 'var(--surface)' }), sv('circle', { cx: last[0], cy: last[1], r: '4', fill: 'var(--s1)' }));
+  pts.forEach((p, i) => svg.append(sv('circle', { cx: p[0], cy: p[1], r: '12', fill: 'transparent', tabindex: '0', 'data-tipv': 'Index ' + hist[i].index, 'data-tipl': 'Scan ' + (i + 1) + ' of ' + hist.length, 'data-tipd': fmtTs(hist[i].ts) + ', ' + plural(hist[i].open, 'open finding') })));
+  return svg;
+}
+
+function riskBars(row) {
+  const f = row.risk_factors.slice().sort((a, b) => b.points - a.points);
+  const pos = Math.max(1, ...f.map((x) => x.points)), neg = Math.max(0, ...f.map((x) => -x.points)), span = pos + neg, x0 = (neg / span) * 100;
+  const fmt = (n) => (n > 0 ? '+' + n : n < 0 ? '\u2212' + Math.abs(n) : '0');
+  const rows = f.map((x) => {
+    const w = (Math.abs(x.points) / span) * 100;
+    const mark = h('i', { class: x.points < 0 ? 'neg' : '' });
+    css(mark, { '--w': w.toFixed(1) + '%', '--x': (x.points < 0 ? x0 - w : x0).toFixed(1) + '%' });
+    const base = h('u'); css(base, { '--x0': x0.toFixed(1) + '%' });
+    return h('div', { class: 'rf', tabindex: '0', role: 'group', 'aria-label': x.name + ', ' + fmt(x.points) + ' points. ' + x.detail, 'data-tipv': fmt(x.points) + ' points', 'data-tipl': x.name, 'data-tipd': x.detail },
+      h('span', { class: 'nm' }, x.name), h('div', { class: 'rf-bar' + (x.points === 0 ? ' zero' : ''), 'aria-hidden': 'true' }, base, mark), h('b', null, fmt(x.points)), h('div', { class: 'dt' }, x.detail));
+  });
+  const sum = f.reduce((a, x) => a + x.points, 0);
+  const chart = h('div', null, rows, h('div', { class: 'rf-total' }, h('span', null, 'Risk score'), h('span', null, row.risk_score + ' of 100')),
+    sum !== row.risk_score ? h('p', { class: 'keynote' }, 'The factors add up to ' + sum + '. The score is kept between 0 and 100.') : null,
+    neg ? h('p', { class: 'keynote' }, 'Solid bars add risk. The hollow bar is a mitigation that lowers it.') : null);
+  const table = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Factor'), h('th', { class: 'num' }, 'Points'), h('th', null, 'Why'))),
+    h('tbody', null, f.map((x) => h('tr', null, h('td', null, x.name), h('td', { class: 'num' }, fmt(x.points)), h('td', { class: 'muted' }, x.detail)))));
+  return { chart, table };
+}
+
+function hashLine(hash) {
+  return h('div', { class: 'fp' }, icon('hash', 15, 'c-neutral'), h('span', { class: 'mono', 'data-tipv': 'sha256', 'data-tipl': hash, tabindex: '0' }, short(hash, 24)), h('span', { class: 'grow' }), copyBtn(hash, 'Copy full hash', 'Hash copied'));
+}
+
+/* ================================================================= overview */
+function topFinding() { return state.board.findings.slice().sort(urgency).find((x) => x.stage === 'awaiting_approval' || x.stage === 'approval_invalid'); }
+
+function headline() {
+  const b = state.board, s = b.summary, snap = fmtDate(b.snapshot_date);
+  if (!s.open) return ['Nothing is open', 'Every finding from the ' + snap + ' snapshot is fixed and verified, or was cleared on purpose.'];
+  if (s.awaiting_approval) return [plural(s.awaiting_approval, 'finding needs a decision', 'findings need a decision'), 'The engine found ' + plural(s.open, 'open finding') + ' in the ' + snap + ' snapshot. Nothing changes until a named person approves the exact fix.'];
+  if (s.ready_to_apply) return [plural(s.ready_to_apply, 'approved fix is ready to apply', 'approved fixes are ready to apply'), 'Ask Sentinel Lead to apply them, or run make apply. The engine re-checks every approval before it changes anything.'];
+  return [plural(s.open, 'finding needs a person', 'findings need a person'), 'No automatic change is possible for what is left. Each finding lists the steps.'];
+}
+
+function overviewHead() {
+  const b = state.board, [title, sub] = headline(), r = topFinding();
+  const next = r ? h('div', { class: 'next' }, h('div', { class: 'next-l' }, icon('flag', 13), 'Start here'),
+    h('div', { class: 'next-row' }, avatar(r.subject), h('div', { class: 'grow' }, h('div', { class: 'cell-title' }, r.title), h('div', { class: 'cell-sub' }, glyph(r.severity, 12), ' ' + r.severity + ' \u00b7 ' + r.subject.name + ' \u00b7 risk ' + r.risk_score)),
+      h('button', { class: 'btn primary', type: 'button', onclick: () => openItem(r.id) }, 'Review', icon('arrow', 15)))) : null;
+  return pageHead([h('span', null, 'Access review'), h('i'), h('span', null, b.company)], title, sub, next);
+}
+
+function flowCard() {
+  const b = state.board, s = b.summary;
+  const explained = b.findings.filter((r) => r.analysis && r.analysis_check && r.analysis_check.ok);
+  const samples = explained.filter((r) => isSample(r.analysis_check)).length;
+  const goFind = (stage) => () => { state.filters.sev = 'all'; state.filters.q = ''; state.filters.stage = stage || 'all'; location.hash = '#findings'; };
+  const steps = [
+    { n: 1, who: 'Engine', ic: 'cpu', val: s.open, lab: (s.open === 1 ? 'open finding' : 'open findings') + ' detected', sub: 'Scanned ' + s.principals + ' identities, ' + s.grants_evaluated + ' grants and ' + plural(s.agents_total, 'AI agent'), go: goFind() },
+    { n: 2, who: 'AI agents', ic: 'bot', ai: true, val: explained.length, lab: 'explained, citations verified', sub: samples ? samples + ' of them ' + (samples === 1 ? 'is a hand-written sample' : 'are hand-written samples') : 'Written by the analyst agents', go: goFind() },
+    { n: 3, who: 'People', ic: 'user', val: s.awaiting_approval, lab: 'waiting for a decision', sub: s.ready_to_apply + ' approved, ready to apply', now: s.awaiting_approval > 0, go: goFind('awaiting_approval') },
+    { n: 4, who: 'Engine', ic: 'cpu', val: s.remediated, lab: 'fixed and verified', sub: 'Six checks after every change', go: () => { location.hash = '#audit'; } },
+  ];
+  return h('section', { class: 'card flush' },
+    h('div', { class: 'card-h pad' }, h('div', null, h('h2', null, 'Where every finding stands'), h('p', null, 'The engine detects and applies. Agents explain. A person decides.')),
+      h('span', { class: 'tag' }, icon('lock', 13), 'Agents cannot change access')),
+    h('div', { class: 'flow' }, steps.map((x) => h('button', { class: 'fstep' + (x.now ? ' now' : '') + (x.ai ? ' ai' : ''), type: 'button', onclick: x.go },
+      h('span', { class: 'fs-top' }, h('span', { class: 'fs-n' }, String(x.n)), h('span', { class: 'fs-who' }, icon(x.ic, 13), x.who), x.now ? h('span', { class: 'fs-now' }, 'Your turn') : null),
+      h('span', { class: 'fs-val' }, String(x.val)), h('span', { class: 'fs-lab' }, x.lab), h('span', { class: 'fs-sub' }, x.sub)))));
+}
+
+function heroCard() {
+  const b = state.board, s = b.summary, bd = band(s.posture_index), w = b.model.posture_weights;
+  const fixedPts = b.resolved.reduce((a, r) => a + (w[r.severity] || 0), 0);
+  const hist = b.posture_history || [];
+  return h('section', { class: 'card hero' },
+    h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'Access posture index'), h('p', null, 'An illustrative score. 100 means nothing is open.')),
+      h('span', { class: 'pill ' + bd.tone }, icon(bd.icon, 14, 'c-' + bd.tone), bd.label)),
+    h('div', { class: 'hero-row' },
+      h('div', null, h('span', { class: 'hero-num' }, String(s.posture_index)), h('span', { class: 'hero-of' }, '/ 100')),
+      h('div', { class: 'hero-meta' }, fixedPts ? h('span', { class: 'delta' }, icon('up', 14), '+' + fixedPts + ' from ' + plural(b.resolved.length, 'verified fix', 'verified fixes')) : h('span', { class: 'foot' }, 'No fixes applied yet')),
+      spark(hist)),
+    meter(s.posture_index / 100, { fill: bd.fill, label: 'Posture index ' + s.posture_index + ' of 100', tipv: 'Posture index ' + s.posture_index, tipl: bd.label }),
+    h('p', { class: 'foot' }, 'Each open finding subtracts points: Critical ' + w.Critical + ', High ' + w.High + ', Medium ' + w.Medium + ', Low ' + w.Low + '. This scan covered ' + s.principals + ' identities, ' + s.grants_evaluated + ' access grants and ' + plural(s.agents_total, 'AI agent') + '.'),
+    h('table', { class: 'sr' }, h('caption', null, 'Posture index after each scan'), h('tbody', null, hist.map((p, i) => h('tr', null, h('td', null, 'Scan ' + (i + 1) + ', ' + fmtTs(p.ts)), h('td', null, String(p.index)))))));
+}
+
+function sevCard() {
+  const b = state.board, s = b.summary, order = ['Critical', 'High', 'Medium', 'Low'];
+  const table = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Severity'), h('th', { class: 'num' }, 'Open findings'))),
+    h('tbody', null, order.map((k) => h('tr', null, h('td', null, sevChip(k)), h('td', { class: 'num' }, String(s.by_severity[k]))))));
+  const card = chartCard('Open findings by severity', s.open ? plural(s.open, 'open finding') + ', ' + s.awaiting_approval + ' waiting for a decision' : null,
+    s.open ? sevBar(s.by_severity, s.open) : empty('Nothing is open. The last scan found no policy violations.'), table, 'col');
+  const stages = Object.keys(STAGES).map((k) => [k, b.findings.filter((r) => r.stage === k).length]).filter((x) => x[1]).sort((x, y) => STAGES[x[0]].rank - STAGES[y[0]].rank);
+  if (stages.length) card.append(h('div', { class: 'stage-sum' }, stages.map(([k, n]) => h('div', { class: 'stage-row' }, stagePill(k), h('b', null, String(n))))));
+  return card;
+}
+
+const findingRow = (r) => h('button', { class: 'row-btn', type: 'button', 'data-open': r.id, onclick: () => openItem(r.id) },
+  h('span', { class: 'who-cell' }, avatar(r.subject), h('span', { class: 'grow' }, h('div', { class: 't' }, r.title),
+    h('div', { class: 's' }, glyph(r.severity, 11), ' ' + r.severity + ' \u00b7 ' + r.subject.name + ' \u00b7 ' + r.policy))),
+  riskCell(r.risk_score), stagePill(r.stage));
+function openList() {
+  const rows = state.board.findings.slice().sort(urgency);
+  return h('section', { class: 'card flush' },
+    h('div', { class: 'card-h pad' }, h('div', null, h('h2', null, 'Open findings'), h('p', null, 'Needs-attention items first, then by risk')),
+      h('button', { class: 'btn sm', type: 'button', onclick: () => { location.hash = '#findings'; } }, 'All findings', icon('arrow', 14))),
+    rows.length ? rows.map(findingRow) : h('div', { class: 'pad' }, empty('No open findings.')));
+}
+
+function incidentsCard() {
+  const inc = state.board.incidents;
+  return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'Linked incidents'), h('p', null, 'Findings that share a person or an AI agent'))),
+    inc.length ? h('ul', { class: 'list' }, inc.map((i) => h('li', null, h('div', { class: 'grow stack' },
+      h('div', { class: 'ev-h' }, sevChip(i.severity), h('span', { class: 'mono faint' }, i.id), h('span', { class: 'faint' }, 'risk ' + i.risk_score)),
+      h('div', { class: 'cell-title' }, i.headline),
+      h('div', { class: 'stack' }, i.findings.map((fid) => { const r = state.board.findings.find((x) => x.id === fid); return r ? h('button', { class: 'linklike mini', type: 'button', onclick: () => openItem(fid) }, glyph(r.severity), ' ', r.title) : null; })),
+      h('div', { class: 'btn-row gap-s' }, h('button', { class: 'btn sm', type: 'button', onclick: () => openItem(i.id) }, icon('link', 14), i.note ? 'Read investigation' : 'Open incident')))))) : empty('No findings are linked yet.'));
+}
+
+function agentsMini() {
+  const b = state.board, s = b.summary;
+  return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'AI agents'), h('p', null, s.agents_compliant + ' of ' + s.agents_total + ' compliant. Every agent is an identity.')),
+    h('button', { class: 'btn sm', type: 'button', onclick: () => { location.hash = '#agents'; } }, 'Register', icon('arrow', 14))),
+    h('ul', { class: 'list' }, b.agents.map((a) => h('li', null, avatar({ type: 'agent' }), h('div', { class: 'grow' }, h('div', { class: 'cell-title' }, a.name),
+      h('div', { class: 'cell-sub' }, a.owner && a.owner.name ? 'Owner ' + a.owner.name + (a.owner.status === 'active' ? '' : ' (' + a.owner.status + ')') : 'No owner')),
+      a.compliant ? h('span', { class: 'pill good' }, icon('check', 14, 'c-good'), 'Compliant') : h('span', { class: 'pill attn' }, icon('alert', 14, 'c-attn'), plural(a.findings.length, 'finding'))))));
+}
+
+const REASON = { within_grace_period: 'Within grace period', active_exception: 'Approved exception', compliant: 'Compliant' };
+function clearedCard() {
+  const c = state.board.cleared;
+  return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'Checked and cleared on purpose'), h('p', null, 'Looked at, within policy. Not reported, so nobody has to re-investigate.'))),
+    c.length ? h('ul', { class: 'list' }, c.map((x) => h('li', null, avatar(x.subject), h('div', { class: 'grow' },
+      h('div', { class: 'cell-title' }, x.subject.name, ' ', h('span', { class: 'tag' }, icon('check', 12, 'c-good'), REASON[x.reason] || humanize(x.reason))), h('div', { class: 'cell-sub gap-s' }, x.detail))))) : empty('Nothing was cleared in this scan.'));
+}
+
+function fixedCard() {
+  const r = state.board.resolved;
+  return h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'Fixed and verified'), h('p', null, 'Approved by a person, applied by the engine, then re-checked'))),
+    r.length ? h('ul', { class: 'list' }, r.map((x) => {
+      const ok = x.verification.filter((c) => c.passed).length;
+      return h('li', null, h('span', { class: 'av' }, icon('check', 15, 'c-good')), h('div', { class: 'grow' },
+        h('button', { class: 'linklike', type: 'button', onclick: () => openItem(x.id) }, x.title),
+        h('div', { class: 'cell-sub' }, x.subject.name + ' \u00b7 approved by ' + nameOf(x.approved_by) + ' \u00b7 verified ' + fmtTs(x.verified_at)),
+        h('div', { class: 'cell-sub' }, ok + ' of ' + x.verification.length + ' verification checks passed')));
+    })) : empty('Nothing fixed yet. Approve a plan, then ask Sentinel Lead to apply it. Every fix is checked again against live data.'));
+}
+
+function viewOverview() {
+  return h('div', { class: 'view' },
+    overviewHead(),
+    flowCard(),
+    h('div', { class: 'grid g-hero' }, heroCard(), sevCard()),
+    h('div', { class: 'grid g-main' }, openList(), h('div', { class: 'grid' }, incidentsCard(), agentsMini())),
+    h('div', { class: 'grid g-2' }, clearedCard(), fixedCard()));
+}
+
+/* ================================================================= findings */
+function viewFindings() {
+  const b = state.board, f = state.filters, counts = b.summary.by_severity;
+  const host = h('tbody');
+  const seg = h('div', { class: 'seg-filter', role: 'group', 'aria-label': 'Filter by severity' });
+  const sevOpts = [['all', 'All', b.summary.open]].concat(['Critical', 'High', 'Medium', 'Low'].map((k) => [k, k, counts[k]]));
+  const btns = sevOpts.map(([k, label, n]) => h('button', { type: 'button', 'data-k': k, onclick: () => { f.sev = k; update(); } }, k === 'all' ? null : glyph(k, 12), label, h('b', null, String(n))));
+  add(seg, btns);
+  const sel = h('select', { class: 'field', 'aria-label': 'Filter by stage', onchange: (e) => { f.stage = e.target.value; update(); } },
+    h('option', { value: 'all' }, 'All stages'), Object.keys(STAGES).map((k) => h('option', { value: k }, STAGES[k].label)));
+  sel.value = f.stage;
+  const q = h('input', { class: 'field', id: 'q', type: 'search', placeholder: 'Search findings, people, policies', 'aria-label': 'Search findings', value: f.q, oninput: (e) => { f.q = e.target.value; update(); } });
+  const foot = h('p', { class: 'foot' });
+  function update() {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-k') === f.sev)));
+    const needle = f.q.trim().toLowerCase();
+    const rows = b.findings.filter((r) => (f.sev === 'all' || r.severity === f.sev) && (f.stage === 'all' || r.stage === f.stage)
+      && (!needle || [r.id, r.title, r.subject.name, r.policy, r.summary].join(' ').toLowerCase().includes(needle))).sort(urgency);
+    host.replaceChildren(...(rows.length ? rows.map((r) => h('tr', { class: 'click', 'data-open': r.id, onclick: () => openItem(r.id) },
+      h('td', null, sevChip(r.severity)),
+      h('td', null, h('div', { class: 'who-cell' }, avatar(r.subject), h('div', { class: 'grow' }, h('button', { class: 'linklike', type: 'button', onclick: (e) => { e.stopPropagation(); openItem(r.id); } }, r.title), h('div', { class: 'cell-sub' }, r.subject.name + ' \u00b7 ' + (TYPE_LABEL[r.subject.type] || r.subject.type))))),
+      h('td', null, h('span', { class: 'tag mono', 'data-tipv': r.policy, 'data-tipl': r.policy_title, tabindex: '0' }, r.policy)),
+      h('td', null, riskCell(r.risk_score)),
+      h('td', null, stagePill(r.stage)),
+      h('td', { class: 'muted nw' }, r.violation_since ? fmtDate(r.violation_since) : 'n/a'))) :
+      [h('tr', null, h('td', { colspan: '6' }, empty('No findings match these filters.'), h('div', { class: 'gap-s' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { f.sev = 'all'; f.stage = 'all'; f.q = ''; sel.value = 'all'; q.value = ''; update(); } }, 'Clear filters'))))]));
+    foot.textContent = 'Showing ' + rows.length + ' of ' + b.findings.length + ' open findings';
+  }
+  const view = h('div', { class: 'view' },
+    pageHead('Findings', 'Every open policy violation', 'Each one comes with the evidence behind it, a score you can check by hand, and the smallest fix.'),
+    h('div', null,
+      h('div', { class: 'filters' }, seg, sel, h('label', { class: 'search' }, icon('search', 15), q, h('span', { class: 'kbd', 'aria-hidden': 'true' }, '/'))),
+      h('div', { class: 'card flush' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Severity'), h('th', null, 'Finding'), h('th', null, 'Policy'), h('th', null, 'Risk'), h('th', null, 'Stage'), h('th', null, 'Out of policy since'))), host)),
+      h('div', { class: 'gap-s' }, foot)));
+  update();
+  return view;
+}
+
+/* ================================================================= AI agents */
+function agentCard(a, limit) {
+  const b = state.board, age = a.review_age_days, frac = age == null ? 1 : age / limit;
+  const fill = frac > 1 ? 'var(--crit)' : frac > 0.75 ? 'var(--warn)' : 'var(--s1)';
+  const ownerOk = a.owner && a.owner.name && a.owner.status === 'active';
+  return h('section', { class: 'card agent' },
+    h('div', { class: 'agent-h' }, avatar({ type: 'agent' }, true),
+      h('div', { class: 'grow' }, h('h2', { class: 'agent-n' }, a.name), h('div', { class: 'mono faint' }, a.id)),
+      a.compliant ? h('span', { class: 'pill good' }, icon('check', 14, 'c-good'), 'Compliant') : h('span', { class: 'pill attn' }, icon('alert', 14, 'c-attn'), 'Needs attention')),
+    h('p', { class: 'purpose' }, a.purpose || 'No purpose documented'),
+    h('dl', { class: 'agent-dl' },
+      h('dt', null, 'Owner'), h('dd', null, a.owner && a.owner.name ? [a.owner.name, ' ', h('span', { class: 'cell-sub' }, icon(ownerOk ? 'check' : 'alert', 13, ownerOk ? 'c-good' : 'c-bad'), ' ', ownerOk ? 'active account' : 'account ' + (a.owner.status || 'missing'))]
+        : [icon('alert', 13, 'c-bad'), ' No owner. Nobody is accountable.']),
+      h('dt', null, 'Last review'), h('dd', null, age == null ? [icon('alert', 13, 'c-bad'), ' Never reviewed'] : [fmtDate(a.last_review), h('span', { class: 'cell-sub' }, ' \u00b7 ' + age + ' days, limit ' + limit),
+        meter(frac, { sm: true, fill, label: 'Review is ' + age + ' days old, limit ' + limit, tipv: age + ' days since review', tipl: 'Policy limit is ' + limit + ' days' })]),
+      h('dt', null, 'Reach'), h('dd', null, a.reach ? a.reach + ' data \u00b7 ' + plural(a.resources, 'resource') : 'No access'),
+      h('dt', null, 'Runs on'), h('dd', null, a.platform || 'n/a')),
+    h('div', { class: 'agent-f' }, a.findings.length ? a.findings.map((fid) => { const r = b.findings.find((x) => x.id === fid); return h('button', { class: 'chip-btn', type: 'button', onclick: () => openItem(fid) }, r ? glyph(r.severity, 12) : null, r ? r.title : fid); })
+      : h('span', { class: 'cell-sub' }, icon('check', 13, 'c-good'), ' No open findings')));
+}
+function viewAgents() {
+  const b = state.board, pol = b.policies.find((p) => p.id === 'POL-AI-001'), limit = (pol && pol.params && pol.params.review_days) || 90;
+  return h('div', { class: 'view' },
+    pageHead('AI agent register', 'AI agents', 'Every agent is an identity. It needs an accountable owner, a purpose, a recent review and least privilege.'),
+    h('div', { class: 'grid g-3' }, b.agents.map((a) => agentCard(a, limit))));
+}
+
+/* ================================================================= audit trail */
+function friendly(v) {
+  const parts = String(v).split(':');
+  if (parts.length === 2) { const a = nameOf(parts[0]), r = state.board.resources[parts[1]] ? resName(parts[1]) : parts[1]; return a + ' on ' + r; }
+  return nameOf(v);
+}
+function checkRow(c, kind) {
+  const ok = c.passed, open = kind === 'posture' && !ok;
+  const label = ok ? (kind === 'safety' ? 'Pass' : 'Clean') : (kind === 'safety' ? 'Fail' : 'Open');
+  const tone = ok ? 'good' : (kind === 'safety' ? 'bad' : 'attn');
+  return h('li', null, icon(ok ? 'check' : 'alert', 16, 'c-' + tone), h('div', { class: 'grow' },
+    h('div', { class: 'cell-title' }, h('span', { class: 'mono' }, c.id), ' ', c.name),
+    h('div', { class: 'cell-sub' }, label + (open ? ': ' + plural(c.violations.length, 'item') + ' still open' : '')),
+    c.violations.length ? h('details', null, h('summary', { class: 'cell-sub' }, 'Show items'), h('ul', { class: 'cell-sub' }, c.violations.map((v) => h('li', null, friendly(v), ' ', h('span', { class: 'mono faint' }, v))))) : null));
+}
+const checkList = (list, kind) => (list && list.length ? h('ul', { class: 'list' }, list.map((c) => checkRow(c, kind)))
+  : empty('Not run since the last scan. The engine runs these checks after every change it applies.'));
+function describeEvent(e) {
+  const d = e.data || {};
+  switch (e.event) {
+    case 'finding.opened': return d.severity + ' risk ' + d.risk_score + ': ' + d.title;
+    case 'proposal.created': return 'Plan ' + short(d.plan_hash, 10) + ': ' + plural(d.actions, 'action') + ', ' + plural(d.manual_steps, 'manual step');
+    case 'proposal.updated': return 'Plan changed from ' + short(d.old_plan_hash, 8) + ' to ' + short(d.plan_hash, 8);
+    case 'finding.closed': return d.reason;
+    case 'scan.completed': return plural(d.findings, 'finding') + ' open, snapshot ' + d.snapshot_date;
+    case 'approval.observed': return 'Approval by ' + nameOf(d.approval.approver) + ' for plan ' + short(d.plan_hash, 10);
+    case 'approval.rejected': return 'Rejected by ' + nameOf(d.approval.approver) + (d.approval.comment ? ': ' + d.approval.comment : '');
+    case 'apply.refused': return (d.problems || []).join('; ');
+    case 'change.applied': return plural((d.changes || []).length, 'change') + ' applied, approved by ' + nameOf(d.approved_by);
+    case 'verification.passed': case 'verification.failed': return (d.checks || []).filter((c) => c.passed).length + ' of ' + (d.checks || []).length + ' checks passed';
+    default: return '';
+  }
+}
+function chainItem(e) {
+  const human = /^human:/.test(e.actor), who = human ? nameOf(e.actor.replace('human:', '')) : e.actor;
+  const tone = /failed|refused|rejected/.test(e.event) ? ' bad' : /applied|passed|observed|closed/.test(e.event) ? ' good' : '';
+  return h('li', null,
+    h('span', { class: 'node' + (human ? ' human' : tone), 'aria-hidden': 'true' }, human ? initials(who) : icon(EVENT_ICON[e.event] || 'info', 14)),
+    h('div', { class: 'grow' },
+      h('div', { class: 'ch-t' }, h('b', null, EVENTS[e.event] || e.event), h('span', { class: 'mono faint' }, e.subject)),
+      h('div', { class: 'cell-sub' }, describeEvent(e)),
+      h('div', { class: 'ch-m' }, '#' + e.seq + ' \u00b7 ' + fmtTs(e.ts) + ' \u00b7 by ' + who)),
+    h('span', { class: 'ch-h mono', tabindex: '0', 'data-tipv': e.hash.slice(0, 24), 'data-tipl': 'Previous entry: ' + e.prev_hash.slice(0, 24) }, icon('link', 12), short(e.hash, 10)));
+}
+function viewAudit() {
+  const b = state.board, L = b.ledger, R = b.regression || { safety: [], posture: [] };
+  const ok = L.ok;
+  return h('div', { class: 'view' },
+    pageHead('Ledger and checks', 'Audit trail', 'What happened, who decided, and whether the checks still hold.'),
+    h('section', { class: 'card' }, h('div', { class: 'callout ' + (ok ? 'good' : 'bad') }, icon(ok ? 'shield' : 'alert', 20, ok ? 'c-good' : 'c-bad'), h('div', null,
+      h('b', null, ok ? 'Ledger intact: ' + plural(L.length, 'entry', 'entries') + ', hash chain verified' : 'Ledger broken'),
+      h('div', { class: 'muted' }, ok ? 'Each entry stores the hash of the one before it, so editing or deleting history breaks the chain. This detects tampering. It does not prevent it, so a real deployment should also copy the newest hash somewhere an administrator cannot edit.'
+        : 'The chain does not verify. Treat every record after the first problem as unreliable.'), !ok ? h('ul', null, L.problems.map((p) => h('li', null, p))) : null))),
+    h('div', { class: 'grid g-2' },
+      h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'Safety checks'), h('p', null, 'Must always pass. A failure means something is wrong with the system itself.'))), checkList(R.safety, 'safety')),
+      h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'Posture checks'), h('p', null, 'Written separately from the engine. They are clean once every finding is fixed.'))), checkList(R.posture, 'posture'))),
+    h('section', { class: 'card flush' }, h('div', { class: 'card-h pad' }, h('div', null, h('h2', null, 'Ledger'), h('p', null, 'Newest first, last ' + L.tail.length + ' of ' + L.length + ' entries. Each one carries the hash of the one before it.'))),
+      h('ol', { class: 'chain' }, L.tail.map(chainItem))));
+}
+
+/* ================================================================= how it works */
+const CONTROLS = [
+  ['Plan hash approval', 'A person approves one exact plan. Any change to the plan voids the approval.', 'remediation.py, approvals.py'],
+  ['Plan re-derivation', 'Before applying, the engine rebuilds the plan from live data. A forged or stale approval is refused.', 'core.apply_approved'],
+  ['Eligible approvers', 'Role ceilings by data class, owners approve only their own department, and anyone involved in a finding is excluded.', 'remediation.eligible_approvers'],
+  ['Approval expiry', 'Approvals older than the configured limit are refused.', 'approvals.validate'],
+  ['Action allowlist', 'Only four action types exist. None of them can grant access.', 'remediation.ACTION_TYPES'],
+  ['Simulation first', 'Plans simulate each removal, so the dashboard lists who loses access and who keeps theirs.', 'remediation.grants_after_removals'],
+  ['Post-change verification', 'After applying, six checks confirm the finding is gone and nothing got worse.', 'core.verify'],
+  ['Independent regression', 'A separate, naive implementation re-checks posture and business continuity.', 'regression.py'],
+  ['Hash-chained ledger', 'Every step is a ledger entry that includes the previous entry\u2019s hash.', 'ledger.py'],
+  ['Citation guard', 'Agent reports that cite evidence that does not exist, or belongs to another finding, are rejected.', 'reports.check_report'],
+  ['Safe rendering', 'Agent text is shown with DOM text nodes only, behind a strict content security policy.', 'sentinel-dashboard, seal_dashboard.py'],
+];
+const HOW = [
+  ['eng', '1 \u00b7 Detect', 'Engine finds it', ['Walks groups and ACLs', 'Scores risk and shows the math', 'Builds an exact fix plan'], 'cpu', 'Plain code'],
+  ['ai', '2 \u00b7 Explain', 'Agents explain it', ['Read evidence by ID', 'Write the analysis', 'Citations checked by code'], 'bot', 'AI, cannot change access'],
+  ['human', '3 \u00b7 Approve', 'A person decides', ['Sees evidence and actions', 'Only eligible approvers', 'Signs off one plan hash'], 'user', 'Human in the loop'],
+  ['eng', '4 \u00b7 Apply', 'Engine enforces it', ['Rebuilds the plan from facts', 'Applies allowlisted actions', 'Verifies, then records'], 'cpu', 'Plain code'],
+];
+function viewHow() {
+  const b = state.board;
+  const cols = [
+    ['AI agents explain', 'bot', ['Read evidence by ID and write the analysis', 'Link related findings into an incident', 'Say what the evidence does not show', 'Cannot change a permission, ever']],
+    ['The engine decides', 'cpu', ['Plain code, no language model', 'Finds violations, scores them, builds plans', 'Checks approvals before it touches anything', 'Applies only allowlisted actions, then verifies']],
+    ['People approve', 'user', ['See the evidence and the exact actions', 'Only eligible approvers can sign off', 'Approve or reject one plan hash', 'Everything they decide is recorded']],
+  ];
+  return h('div', { class: 'view' },
+    pageHead('The rule', 'How it works', 'The AI recommends and investigates. Deterministic security controls enforce permissions.'),
+    h('section', { class: 'card' }, h('p', { class: 'rule' }, 'Agents never hold the pen. They explain, a person decides, and plain code makes the change.'),
+      h('div', { class: 'how-flow', role: 'list', 'aria-label': 'How Cabinet Sentinel works, in four steps' }, HOW.map(([k, n, t, items, ic, by]) => h('div', { class: 'how-step ' + k, role: 'listitem' },
+        h('span', { class: 'how-k' }, n), h('h3', null, t), h('ul', null, items.map((x) => h('li', null, icon('check', 14, 'c-neutral'), h('span', null, x)))), h('span', { class: 'how-by' }, icon(ic, 14), by)))),
+      h('div', { class: 'how-ledger' }, h('span', { class: 'av doc' }, icon('ledger', 15)), h('div', { class: 'grow' }, h('div', { class: 'cell-title' }, 'Audit ledger'), h('div', { class: 'cell-sub' }, 'Every step is a hash-chained entry, and a separate set of regression checks re-verifies posture and business continuity.')))),
+    h('div', { class: 'grid g-3' }, cols.map(([t, ic, items]) => h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('h2', null, icon(ic, 15, 'c-brand'), ' ', t)), h('ul', { class: 'list' }, items.map((x) => h('li', null, icon('check', 15, 'c-neutral'), h('span', { class: 'grow' }, x))))))),
+    h('section', { class: 'card flush' }, h('div', { class: 'card-h pad' }, h('div', null, h('h2', null, 'Controls that are implemented and tested'), h('p', null, 'Each one is covered by a unit test in engine/tests'))),
+      h('table', null, h('thead', null, h('tr', null, ['Control', 'What it does', 'Where'].map((x) => h('th', null, x)))), h('tbody', null, CONTROLS.map((c) => h('tr', null, h('td', { class: 'cell-title' }, c[0]), h('td', { class: 'muted' }, c[1]), h('td', { class: 'mono' }, c[2])))))),
+    h('section', { class: 'card flush' }, h('div', { class: 'card-h pad' }, h('div', null, h('h2', null, 'Policies in force'), h('p', null, 'Written in plain language. Thresholds live in company/policies/policies.json'))),
+      h('table', null, h('thead', null, h('tr', null, ['Policy', 'Rule'].map((x) => h('th', null, x)))), h('tbody', null, b.policies.map((p) => h('tr', null, h('td', null, h('div', { class: 'cell-title' }, p.title), h('div', { class: 'mono faint' }, p.id + ' \u00b7 ' + p.category)), h('td', { class: 'muted' }, p.statement)))))),
+    h('section', { class: 'card' }, h('div', { class: 'card-h' }, h('div', null, h('h2', null, 'Honest limits of this prototype'), h('p', null, 'Written down here so nobody has to find them'))), h('ul', { class: 'list' }, [
+      ['The data is synthetic.', 'Nothing here is connected to a real directory. A customer deployment starts with a read-only export of group and ACL data.'],
+      ['Approver identity is selected, not authenticated.', 'Cabinet is a single-user app with one optional shared password and no per-person sign-in. The engine still enforces who is eligible, but anyone who can open this page can pick any eligible name. A real deployment puts Cabinet behind single sign-on, or signs approvals.'],
+      ['The ledger detects tampering, it does not prevent it.', 'Someone who can edit the files can rewrite the whole chain. Anchor the newest hash in storage that administrators cannot edit.'],
+      ['Agent analysis has not been judged for truth.', 'The citation guard proves a report points at real evidence. It cannot prove the reasoning is right, which is why a person still approves.'],
+    ].map(([t, d]) => h('li', null, icon('info', 15, 'c-neutral'), h('div', { class: 'grow' }, h('div', { class: 'cell-title' }, t), h('div', { class: 'cell-sub' }, d)))))));
+}
+
+/* ================================================================= detail drawer */
+const drawer = $('#drawer'), scrim = $('#scrim'), mainEl = $('#main'), headEl = $('#top'), noteEl = $('#note');
+let lastFocus = null;
+
+function jumpToEvidence(id) {
+  const el = drawer.querySelector('[data-ev="' + id + '"]');
+  if (!el) { const r = state.board.evidence[id]; if (r) toast(id + ': ' + r.summary); return; }
+  el.scrollIntoView({ block: 'center', behavior: smooth() });
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400);
+}
+function openItem(id) { location.hash = '#' + state.tab + '/' + encodeURIComponent(id); }
+function closeDrawer() { location.hash = '#' + state.tab; }
+
+function drawerHead(title, pills, sub, action) {
+  return h('header', { class: 'dr-head' },
+    h('div', { class: 'dr-top' }, pills, h('span', { class: 'grow' }), action || null, h('button', { class: 'btn icon ghost dr-x', type: 'button', 'aria-label': 'Close details', onclick: closeDrawer }, icon('x', 18))),
+    h('h2', { id: 'dr-title' }, title), sub ? h('div', { class: 'dr-sub' }, sub) : null);
+}
+const subjectLine = (s, id, extra) => [avatar(s), h('span', null, h('b', null, s.name), ' ', h('span', { class: 'faint' }, TYPE_LABEL[s.type] || s.type)), h('span', { class: 'mono faint' }, id), extra ? h('span', { class: 'tag mono' }, extra) : null];
+function secToggle(title, chart, table) {
+  let t = false;
+  const body = h('div', null, chart);
+  const btn = h('button', { class: 'btn sm ghost', type: 'button', 'aria-pressed': 'false' }, 'Table view');
+  btn.addEventListener('click', () => { t = !t; btn.setAttribute('aria-pressed', String(t)); btn.textContent = t ? 'Chart view' : 'Table view'; body.replaceChildren(t ? table : chart); });
+  return h('section', { class: 'sec' }, h('h3', null, title, btn), body);
+}
+const callout = (tone, ic, title, body) => h('div', { class: 'callout ' + tone }, icon(ic, 18, 'c-' + (tone === 'bad' ? 'bad' : tone === 'good' ? 'good' : tone === 'attn' ? 'attn' : 'neutral')), h('div', null, h('b', null, title), body ? h('div', { class: 'muted' }, body) : null));
+
+/* Where a finding is in its life: detected, explained, decided, applied, verified. */
+function lifecycle(row) {
+  const ck = row.analysis_check, ok = !!(row.analysis && ck && ck.ok), st = row.stage;
+  const live = state.live[row.id] && state.live[row.id].plan_hash === row.plan.plan_hash ? state.live[row.id] : null;
+  const opened = (row.history.find((e) => e.event === 'finding.opened') || {}).ts;
+  let dec = { state: 'cur', note: 'Waiting for you' };
+  if (st === 'approved') dec = { state: 'done', note: 'Approved by ' + nameOf(row.approval.approver) };
+  else if (st === 'rejected') dec = { state: 'done', note: 'Rejected' };
+  else if (st === 'approval_invalid') dec = { state: 'err', note: 'Refused by the engine' };
+  else if (st === 'verification_failed') dec = { state: 'done', note: 'Approved' };
+  else if (st === 'manual_follow_up') dec = { state: 'cur', note: 'Needs a person' };
+  else if (live) dec = { state: 'done', note: (live.decision === 'approve' ? 'Approved' : 'Rejected') + ' by ' + nameOf(live.approver) };
+  const applying = st === 'approved' || (live && live.decision === 'approve' && st === 'awaiting_approval');
+  return [
+    { name: 'Detected', by: 'Engine', state: 'done', note: opened ? fmtDate(opened) : '' },
+    { name: 'Explained', by: 'AI analyst', state: ok ? 'done' : row.analysis ? 'err' : 'todo', note: ok ? (isSample(ck) ? 'Sample report' : 'Citations verified') : row.analysis ? 'Failed citation check' : 'No report yet' },
+    { name: 'Decided', by: 'A person', state: dec.state, note: dec.note },
+    { name: 'Applied', by: 'Engine', state: st === 'verification_failed' ? 'done' : applying ? 'cur' : 'todo', note: applying ? 'Waiting for the engine' : st === 'verification_failed' ? 'Applied' : '' },
+    { name: 'Verified', by: 'Engine', state: st === 'verification_failed' ? 'err' : 'todo', note: st === 'verification_failed' ? 'Checks failed' : 'Six checks' },
+  ];
+}
+function stepper(steps) {
+  return h('ol', { class: 'steps', 'aria-label': 'Progress of this finding' }, steps.map((s, i) => h('li', { class: 'stp ' + s.state, 'aria-current': s.state === 'cur' ? 'step' : null },
+    h('span', { class: 'stp-dot', 'aria-hidden': 'true' }, s.state === 'done' ? icon('check', 13) : s.state === 'err' ? icon('alert', 13) : String(i + 1)),
+    h('b', null, s.name), h('span', null, s.by), s.note ? h('span', { class: 'stp-note' }, s.note) : null)));
+}
+
+function actionText(a) {
+  const mono = (x) => h('span', { class: 'mono' }, x);
+  switch (a.type) {
+    case 'remove_group_member': return ['Remove ', h('b', null, nameOf(a.member)), ' from group ', mono(a.group)];
+    case 'set_agent_owner': return ['Change the owner of ', h('b', null, nameOf(a.agent)), ' from ', nameOf(a.from), ' to ', h('b', null, nameOf(a.to))];
+    case 'set_classification': return ['Relabel ', h('b', null, resName(a.document)), ' from ', a.from, ' to ', h('b', null, a.to)];
+    case 'move_document': return ['Move ', h('b', null, resName(a.document)), ' from ', resName(a.from), ' to ', h('b', null, resName(a.to))];
+    default: return [mono(a.type), ' ', JSON.stringify(a)];
+  }
+}
+
+function evidenceList(row) {
+  const ev = state.board.evidence;
+  const ids = row.evidence.filter((id) => ev[id]).sort((a, b) => ((ev[a].date || '') + a).localeCompare((ev[b].date || '') + b));
+  return h('div', null, ids.map((id) => {
+    const r = ev[id];
+    return h('div', { class: 'ev', 'data-ev': id },
+      h('div', { class: 'ev-h' }, h('span', { class: 'ev-id' }, id), r.date ? h('span', { class: 'faint' }, fmtDate(r.date)) : null, h('span', { class: 'tag' }, humanize(r.kind))),
+      h('div', null, r.summary),
+      h('details', null, h('summary', null, 'Source and raw data'), h('div', { class: 'cell-sub gap-s' }, 'Source: ', h('span', { class: 'mono' }, r.source)), h('pre', { class: 'json' }, JSON.stringify(r.data, null, 2))));
+  }));
+}
+
+function reportBlock(title, text, check, prompt) {
+  const sec = h('section', { class: 'sec' }, h('h3', null, title));
+  if (!text) {
+    add(sec, empty('No report has been written yet. Ask in Cabinet and the analyst will write one that cites evidence IDs.'),
+      h('p', { class: 'keynote' }, prompt), h('div', { class: 'btn-row gap-s' }, copyBtn(prompt, 'Copy request', 'Request copied')));
+    return sec;
+  }
+  const { meta, body } = stripFrontmatter(text), by = (check && check.generated_by) || meta.generated_by || 'unknown';
+  const sample = /^reference/.test(by);
+  add(sec, h('div', { class: 'byline' }, h('span', { class: 'av bot' }, icon(sample ? 'user' : 'bot', 14)), h('span', null, 'Written by ', h('b', null, by)),
+    h('span', { class: 'tag' }, sample ? 'Hand-written sample, not model output' : 'AI-written, cannot change access')),
+    h('p', { class: 'keynote' }, 'Written by ' + by + (sample ? '. This is a hand-written sample that shows the format. It is not model output.' : '.')));
+  const rendered = renderMarkdown(body);
+  if (check && !check.ok) {
+    add(sec, callout('bad', 'alert', 'This report failed the citation check. Do not rely on it.', null), h('ul', { class: 'cell-sub' }, check.problems.map((p) => h('li', null, p))),
+      h('details', null, h('summary', { class: 'cell-sub' }, 'Show the text anyway'), rendered));
+  } else {
+    add(sec, callout('good', 'check', 'Citations verified', 'All ' + plural(check ? check.cited : 0, 'evidence reference') + ' exist and belong to this finding. This proves the report points at real evidence. It does not prove the reasoning is right.'), rendered);
+  }
+  return sec;
+}
+
+function planBlock(row) {
+  const p = row.plan, ex = p.expected, sec = h('section', { class: 'sec' }, h('h3', null, 'Proposed fix', h('span', { class: 'faint' }, plural(p.actions.length, 'action'))));
+  if (p.actions.length) add(sec, p.actions.map((a, i) => h('div', { class: 'step' }, h('span', { class: 'no' }, String(i + 1)), h('div', null, h('div', null, actionText(a)), h('div', { class: 'why' }, a.why)))));
+  else add(sec, h('p', { class: 'muted' }, 'No automatic change is possible for this finding.'));
+  if (p.manual_steps.length) add(sec, h('h3', { class: 'gap' }, 'A person must also'), p.manual_steps.map((m) => h('div', { class: 'step' }, h('span', { class: 'no' }, icon('user', 13)), h('div', null, m))));
+  if (ex.removes_access.length || ex.retains_access.length) {
+    add(sec, h('h3', { class: 'gap' }, 'Predicted result'), h('div', { class: 'outcome' },
+      h('div', null, h('h4', null, 'Loses access'), h('ul', null, ex.removes_access.length ? ex.removes_access.map((x) => h('li', null, icon('minus', 14, 'c-bad'), h('span', null, nameOf(x.principal) + ': ' + resName(x.resource)))) : h('li', { class: 'muted' }, 'Nothing'))),
+      h('div', null, h('h4', null, 'Keeps access'), h('ul', null, ex.retains_access.length ? ex.retains_access.map((x) => h('li', null, icon('check', 14, 'c-good'), h('span', null, resName(x.resource) + ' (at least ' + x.at_least + ')'))) : h('li', { class: 'muted' }, 'Nothing listed')))));
+    add(sec, ex.collateral.length ? h('div', { class: 'gap-s' }, callout('attn', 'alert', 'Other people or resources would be affected', h('ul', null, ex.collateral.map((c) => h('li', null, typeof c === 'string' ? c : (c.principal ? nameOf(c.principal) + ': ' + resName(c.resource) : JSON.stringify(c))))))) :
+      h('p', { class: 'keynote' }, 'Simulated before this page was built: nobody else loses access.'));
+  } else if (p.actions.length) add(sec, h('p', { class: 'keynote' }, 'This plan does not remove anyone\u2019s access.'));
+  return sec;
+}
+
+/* ---- approval ---- */
+async function putDecision(row, decision, approverId, comment) {
+  const person = state.board.approvers.find((x) => x.id === approverId);
+  const body = { finding_id: row.id, plan_hash: row.plan.plan_hash, decision, approver: person.id, approver_role: person.role, comment: comment.trim(), decided_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), submitted_via: 'sentinel-dashboard' };
+  const text = JSON.stringify(body, null, 2) + '\n';
+  try {
+    const res = await fetch(approvalUrl(row.id), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: text });
+    if (!res.ok) throw new Error('The server answered ' + res.status + '.');
+    return { ok: true, body, text };
+  } catch (e) { return { ok: false, text, error: String(e.message || e) }; }
+}
+
+function decisionForm(row) {
+  const elig = row.eligible_approvers;
+  const who = h('select', { class: 'field', 'aria-label': 'Approving as' }, h('option', { value: '' }, 'Choose your name'),
+    elig.map((p) => h('option', { value: p.id }, p.name + ', ' + p.title)), row.excluded_approvers.map((e) => h('option', { value: e.id, disabled: true }, e.name + ' (not eligible)')));
+  if (elig.some((p) => p.id === state.me)) who.value = state.me;
+  const note = h('textarea', { class: 'field', placeholder: 'Comment. Required if you reject.', 'aria-label': 'Comment' });
+  const sure = h('input', { type: 'checkbox' });
+  const yes = h('button', { class: 'btn primary', type: 'button', disabled: true }, icon('check', 15), 'Approve this exact plan');
+  const no = h('button', { class: 'btn', type: 'button' }, 'Reject');
+  const msg = h('div', { class: 'cell-sub', role: 'alert' });
+  const out = h('div');
+  const sync = () => { yes.disabled = !(who.value && sure.checked); };
+  who.addEventListener('change', sync); sure.addEventListener('change', sync);
+  async function go(decision) {
+    if (!who.value) { msg.textContent = 'Choose who you are approving as.'; return; }
+    if (decision === 'reject' && !note.value.trim()) { msg.textContent = 'Say why you are rejecting, so the next person knows.'; return; }
+    state.me = who.value; store('sentinel.me', who.value);
+    yes.disabled = true; no.disabled = true; msg.textContent = 'Saving...';
+    const r = await putDecision(row, decision, who.value, note.value);
+    if (r.ok) { state.live[row.id] = r.body; toast(decision === 'approve' ? 'Approval saved' : 'Rejection saved'); replaceApproval(row); pollBoard(row.id); return; }
+    yes.disabled = false; no.disabled = false; msg.textContent = '';
+    out.replaceChildren(callout('bad', 'alert', 'Could not save automatically', r.error + ' Save the text below as sentinel/approvals/' + row.id + '.json instead.'), h('pre', { class: 'json' }, r.text), h('div', { class: 'btn-row gap-s' }, copyBtn(r.text, 'Copy JSON', 'JSON copied')));
+  }
+  yes.addEventListener('click', () => go('approve')); no.addEventListener('click', () => go('reject'));
+  return h('div', { class: 'form' },
+    h('label', null, 'Approving as', who), h('label', null, 'Comment', note),
+    h('label', { class: 'check' }, sure, h('span', null, 'I reviewed the evidence, the exact actions and the predicted result above.')),
+    h('div', { class: 'btn-row' }, yes, no), msg, out,
+    h('p', { class: 'keynote' }, 'Prototype note: you pick your name here, nothing signs you in. The engine still refuses anyone who is not eligible. A customer deployment puts Cabinet behind single sign-on.'));
+}
+
+function whoBlock(row) {
+  const dir = state.board.approvers;
+  const own = (id) => { const p = dir.find((x) => x.id === id); return p && p.owns ? ', data owner of ' + p.owns.join(' and ') : ''; };
+  return h('div', { class: 'who' },
+    row.eligible_approvers.map((p) => h('div', null, icon('check', 15, 'c-good'), h('span', null, h('b', null, p.name), ', ' + p.title + own(p.id) + ' (' + p.role + ')'))),
+    row.excluded_approvers.map((e) => h('div', { class: 'muted' }, icon('x', 15, 'c-neutral'), h('span', null, h('b', null, e.name), ': ' + e.reason))));
+}
+
+function approvalBlock(row) {
+  const sec = h('section', { class: 'sec', id: 'sec-approval' }, h('h3', null, 'Decision'));
+  const st = row.stage, ap = row.approval, ttl = state.board.approval_ttl_days;
+  const applyHelp = () => h('div', { class: 'stack gap-s' }, h('p', { class: 'keynote' }, 'To apply now, ask Sentinel Lead in Cabinet, or run the command yourself:'),
+    h('div', { class: 'btn-row' }, copyBtn('Sentinel Lead: apply the approved changes and tell me what verification found.', 'Copy request for Cabinet', 'Request copied'), copyBtn('python3 engine/sentinel.py apply', 'Copy command', 'Command copied')));
+  if (st === 'manual_follow_up') { add(sec, callout('info', 'info', 'No automatic change for this finding', 'The steps above need a person. Once the work is recorded, the next scan closes the finding.')); return sec; }
+  if (st === 'verification_failed') { add(sec, callout('bad', 'alert', 'The last change did not pass verification', h('ul', null, row.stage_notes.map((n) => h('li', null, n))))); return sec; }
+  add(sec, h('div', { class: 'cell-sub' }, 'Plan fingerprint'), h('div', { class: 'gap-s' }, hashLine(row.plan.plan_hash)), h('p', { class: 'keynote' }, 'You approve exactly this plan. If the plan or the facts change, the approval stops working.'), h('h3', { class: 'gap' }, 'Who can decide'), whoBlock(row));
+  const live = state.live[row.id];
+  if (st === 'approved') {
+    add(sec, callout('good', 'check', 'Approved by ' + nameOf(ap.approver) + ' on ' + fmtTs(ap.decided_at), (ap.comment ? '\u201c' + ap.comment + '\u201d. ' : '') + 'Approvals expire after ' + plural(ttl, 'day') + '.'), applyHelp());
+    return sec;
+  }
+  if (st === 'rejected') add(sec, callout('neutral', 'x', 'Rejected', row.stage_notes.join(' ')), h('details', { class: 'gap-s' }, h('summary', { class: 'cell-sub' }, 'Change the decision'), decisionForm(row)));
+  else if (st === 'approval_invalid') add(sec, callout('bad', 'alert', 'The engine refused this approval', h('ul', null, row.stage_notes.map((n) => h('li', null, n)))), h('h3', { class: 'gap' }, 'Submit a new decision'), decisionForm(row));
+  else if (live && live.plan_hash === row.plan.plan_hash) {
+    add(sec, callout('attn', 'clock', (live.decision === 'approve' ? 'Approval' : 'Rejection') + ' by ' + nameOf(live.approver) + ' is waiting for the engine', 'It was saved at ' + fmtTs(live.decided_at) + '. Nothing has changed yet. Before it acts, the engine re-checks the plan hash, eligibility and age.'),
+      live.decision === 'approve' ? applyHelp() : null, h('details', { class: 'gap-s' }, h('summary', { class: 'cell-sub' }, 'Submit a different decision'), decisionForm(row)));
+  } else add(sec, decisionForm(row));
+  return sec;
+}
+function replaceApproval(row) {
+  const old = drawer.querySelector('#sec-approval'); if (old) old.replaceWith(approvalBlock(row));
+  const steps = drawer.querySelector('.steps'); if (steps) steps.replaceWith(stepper(lifecycle(row)));
+}
+async function loadLive(row) {
+  try {
+    const res = await fetch(approvalUrl(row.id), { cache: 'no-store' });
+    if (res.ok) state.live[row.id] = await res.json(); else delete state.live[row.id];
+  } catch (e) { /* no approval file yet */ }
+  if (state.open === row.id) replaceApproval(row);
+}
+
+const ANALYST = (policy) => (policy.startsWith('POL-DP') ? 'Data Protection Analyst' : 'Identity Analyst');
+function findingDrawer(row) {
+  const b = state.board, pol = b.policies.find((p) => p.id === row.policy), rf = riskBars(row);
+  const res = row.affected_resources || [];
+  const toDecision = ['awaiting_approval', 'approval_invalid', 'rejected', 'approved'].includes(row.stage)
+    ? h('button', { class: 'btn sm dr-go', type: 'button', onclick: () => { const s = drawer.querySelector('#sec-approval'); if (s) s.scrollIntoView({ block: 'start', behavior: smooth() }); } }, 'Go to decision', icon('arrow', 14)) : null;
+  return h('div', null,
+    drawerHead(row.title, [sevChip(row.severity), stagePill(row.stage)], subjectLine(row.subject, row.id, row.policy), toDecision),
+    stepper(lifecycle(row)),
+    h('section', { class: 'sec' }, h('h3', null, 'What happened'), h('p', { class: 'lede' }, row.summary),
+      h('dl', { class: 'kv' }, pol ? [h('dt', null, 'Policy'), h('dd', null, h('span', { class: 'mono' }, pol.id), ' ' + pol.title), h('dt', null, 'The rule'), h('dd', null, pol.statement)] : null,
+        row.violation_since ? [h('dt', null, 'Out of policy since'), h('dd', null, fmtDate(row.violation_since))] : null,
+        res.length ? [h('dt', null, 'Data reachable'), h('dd', null, res.map((r) => h('div', null, r.name + ' \u00b7 ' + r.classification + ' \u00b7 ' + r.permission)))] : null)),
+    secToggle('Why this score', rf.chart, rf.table),
+    h('section', { class: 'sec' }, h('h3', null, 'Evidence', h('span', { class: 'faint' }, plural(row.evidence.length, 'record'))), evidenceList(row)),
+    reportBlock('Analyst explanation', row.analysis, row.analysis_check, 'Sentinel Lead: have the ' + ANALYST(row.policy) + ' explain ' + row.id + ', citing evidence IDs, and run the citation check.'),
+    planBlock(row), approvalBlock(row),
+    h('section', { class: 'sec' }, h('h3', null, 'History'), h('ul', { class: 'hist' }, row.history.map((e) => h('li', null, h('time', null, fmtTs(e.ts)), h('span', null, EVENTS[e.event] || e.event, h('span', { class: 'faint' }, ' by ' + e.actor.replace('human:', '')))))))
+  );
+}
+function incidentDrawer(inc) {
+  const b = state.board, rows = inc.findings.map((id) => b.findings.find((f) => f.id === id)).filter(Boolean);
+  return h('div', null,
+    drawerHead(inc.headline, [sevChip(inc.severity), h('span', { class: 'pill' }, 'Risk ' + inc.risk_score)], [h('span', { class: 'mono faint' }, inc.id), h('span', null, 'Shares ' + inc.subjects.join(' and '))]),
+    h('section', { class: 'sec' }, h('h3', null, 'Linked findings'), h('p', { class: 'muted' }, 'These findings share ' + inc.subjects.join(' and ') + ', so they are one story.'),
+      h('div', { class: 'gap-s card flush' }, rows.map(findingRow))),
+    reportBlock('Investigation', inc.note, inc.note_check, 'Sentinel Lead: have the Incident Investigator investigate ' + inc.id + ' and run the citation check.'));
+}
+function resolvedDrawer(r) {
+  const b = state.board, ev = b.ledger.tail.filter((e) => e.subject === r.id).reverse();
+  const ok = r.verification.filter((c) => c.passed).length;
+  return h('div', null,
+    drawerHead(r.title, [sevChip(r.severity), h('span', { class: 'pill good' }, icon('check', 14, 'c-good'), 'Fixed and verified')], subjectLine(r.subject, r.id)),
+    stepper([
+      { name: 'Detected', by: 'Engine', state: 'done', note: '' },
+      { name: 'Decided', by: 'A person', state: 'done', note: 'Approved by ' + nameOf(r.approved_by) }, { name: 'Applied', by: 'Engine', state: 'done', note: fmtTs(r.applied_at).replace(', ', ' ') },
+      { name: 'Verified', by: 'Engine', state: ok === r.verification.length ? 'done' : 'err', note: ok + ' of ' + r.verification.length + ' checks' }]),
+    h('section', { class: 'sec' }, h('h3', null, 'What was changed'), r.changes.map((a, i) => h('div', { class: 'step' }, h('span', { class: 'no' }, String(i + 1)), h('div', null, actionText(a))))),
+    h('section', { class: 'sec' }, h('h3', null, 'Who and when'), h('dl', { class: 'kv' }, h('dt', null, 'Approved by'), h('dd', null, nameOf(r.approved_by)), h('dt', null, 'Applied'), h('dd', null, fmtTs(r.applied_at)), h('dt', null, 'Verified'), h('dd', null, fmtTs(r.verified_at)))),
+    h('section', { class: 'sec' }, h('h3', null, 'Verification', h('span', { class: 'faint' }, ok + ' of ' + r.verification.length + ' passed')), h('ul', { class: 'list' }, r.verification.map((c) => h('li', null, icon(c.passed ? 'check' : 'alert', 16, c.passed ? 'c-good' : 'c-bad'), h('div', { class: 'grow' }, h('div', null, h('span', { class: 'mono' }, c.id), ' ' + c.name), c.detail ? h('div', { class: 'cell-sub' }, c.detail) : null))))),
+    h('section', { class: 'sec' }, h('h3', null, 'History'), h('ul', { class: 'hist' }, ev.map((e) => h('li', null, h('time', null, fmtTs(e.ts)), h('span', null, EVENTS[e.event] || e.event, h('span', { class: 'faint' }, ' by ' + e.actor.replace('human:', '')))))))
+  );
+}
+function buildDrawer(id) {
+  const b = state.board;
+  if (id.startsWith('INC-')) { const i = b.incidents.find((x) => x.id === id); return i ? incidentDrawer(i) : null; }
+  const row = b.findings.find((f) => f.id === id); if (row) return findingDrawer(row);
+  const done = b.resolved.find((r) => r.id === id); return done ? resolvedDrawer(done) : null;
+}
+function showDrawer(id) {
+  if (!state.board) return;
+  const b = state.board;
+  const node = buildDrawer(id) || h('div', { class: 'sec' }, h('p', null, 'That item is no longer open.'), h('button', { class: 'btn gap-s', type: 'button', onclick: closeDrawer }, 'Close'));
+  const kind = b.findings.some((f) => f.id === id) ? 'open' : b.resolved.some((r) => r.id === id) ? 'resolved' : b.incidents.some((i) => i.id === id) ? 'incident' : 'none';
+  const same = state.open === id && state.openKind === kind, keep = same ? drawer.scrollTop : 0;
+  state.open = id; state.openKind = kind;
+  drawer.replaceChildren(node); drawer.scrollTop = keep;
+  drawer.classList.add('on'); scrim.classList.add('on'); drawer.setAttribute('aria-hidden', 'false');
+  mainEl.setAttribute('inert', ''); headEl.setAttribute('inert', ''); document.body.style.setProperty('overflow', 'hidden');
+  if (!same) { lastFocus = lastFocus || document.activeElement; const x = $('.dr-x', drawer); if (x) x.focus({ preventScroll: true }); }
+  const row = state.board.findings.find((f) => f.id === id);
+  if (row && row.stage === 'awaiting_approval') loadLive(row);
+}
+function hideDrawer() {
+  if (state.open == null) return;
+  const id = state.open; state.open = null; state.openKind = null;
+  drawer.classList.remove('on'); scrim.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true');
+  mainEl.removeAttribute('inert'); headEl.removeAttribute('inert'); document.body.style.removeProperty('overflow');
+  const back = mainEl.querySelector('[data-open="' + id.replace(/["\\]/g, '') + '"]') || lastFocus;
+  if (back && back.focus) back.focus({ preventScroll: true });
+  lastFocus = null;
+}
+scrim.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open != null) closeDrawer(); });
+
+/* ================================================================= theme: follows Cabinet when embedded, the system otherwise, your choice always */
+function cabinetTheme() {
+  try {
+    if (window.parent === window) return null;
+    return window.parent.document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  } catch (e) { return null; }
+}
+function applyTheme() {
+  const saved = store('sentinel.theme');
+  const t = saved === 'dark' || saved === 'light' ? saved : cabinetTheme();
+  if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
+}
+function watchCabinetTheme() {
+  try {
+    if (window.parent === window) return;
+    new MutationObserver(() => { const saved = store('sentinel.theme'); if (saved !== 'dark' && saved !== 'light') { applyTheme(); renderHeader(); } })
+      .observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) { /* not same-origin: keep the system theme */ }
+}
+function currentTheme() { return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+
+/* ================================================================= shell: header, data, routing */
+function renderHeader() {
+  const b = state.board, tabs = $('#tabs'), right = $('#top-r');
+  tabs.replaceChildren(...TABS.map(([k, label, ic]) => {
+    const n = b ? ({ findings: b.summary.open, agents: b.summary.agents_total })[k] : null;
+    return h('button', { class: 'tab', role: 'tab', id: 'tab-' + k, 'aria-selected': String(state.tab === k), tabindex: state.tab === k ? '0' : '-1', onclick: () => { location.hash = '#' + k; } }, icon(ic, 15), label, n != null ? h('span', { class: 'count' }, String(n)) : null);
+  }));
+  const items = [];
+  if (b) items.push(h('button', { class: 'pill ' + (b.ledger.ok ? 'good' : 'bad'), type: 'button', 'data-tipv': b.ledger.ok ? 'Hash chain verified' : 'Hash chain broken', 'data-tipl': plural(b.ledger.length, 'ledger entry', 'ledger entries'), onclick: () => { location.hash = '#audit'; } }, icon(b.ledger.ok ? 'shield' : 'alert', 14, b.ledger.ok ? 'c-good' : 'c-bad'), b.ledger.ok ? 'Ledger intact' : 'Ledger broken'));
+  items.push(h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Refresh data', 'data-tipv': 'Refresh data', onclick: () => load(false, true) }, icon('refresh', 16)));
+  const dark = currentTheme() === 'dark';
+  items.push(h('button', { class: 'btn icon', type: 'button', 'aria-label': dark ? 'Switch to light theme' : 'Switch to dark theme', 'data-tipv': dark ? 'Light theme' : 'Dark theme', 'data-tipl': cabinetTheme() ? 'Follows Cabinet until you choose' : null, onclick: () => { const next = dark ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); store('sentinel.theme', next); renderHeader(); } }, icon(dark ? 'sun' : 'moon', 16)));
+  right.replaceChildren(...items);
+  noteEl.replaceChildren(b ? h('div', null, icon('info', 14), h('span', null, h('b', null, 'Synthetic data'), ' for ' + b.company + '. No real directory is connected.'), h('span', { class: 'faint note-sep' }, '\u00b7'), h('span', null, 'Snapshot ' + fmtDate(b.snapshot_date) + ', built ' + fmtTs(b.generated_at) + ' (' + ago(b.generated_at) + ').')) : h('div', null, 'Loading'));
+}
+function errorView() {
+  return h('section', { class: 'card' }, callout('bad', 'alert', 'The dashboard data could not be loaded', h('div', null, h('p', null, state.error), h('p', null, 'Expected file: sentinel/state/board.json. On a fresh checkout, ask Sentinel Lead to run an access review, or run python3 engine/sentinel.py audit from the cabinet folder.'), h('div', { class: 'btn-row gap-s' }, h('button', { class: 'btn', type: 'button', onclick: () => load() }, 'Try again')))));
+}
+function render() {
+  renderHeader();
+  if (!state.board) { mainEl.replaceChildren(state.error ? errorView() : h('p', { class: 'muted' }, 'Loading...')); return; }
+  const views = { overview: viewOverview, findings: viewFindings, agents: viewAgents, audit: viewAudit, how: viewHow };
+  mainEl.setAttribute('role', 'tabpanel'); mainEl.setAttribute('aria-labelledby', 'tab-' + state.tab);
+  const view = views[state.tab]();
+  if (state.renderedTab !== state.tab) view.classList.add('enter');
+  mainEl.replaceChildren(view);
+  state.renderedTab = state.tab;
+}
+async function load(quiet, announce) {
+  const prev = state.board;
+  try {
+    const res = await fetch(BOARD_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Could not read board.json (HTTP ' + res.status + ').');
+    state.board = await res.json(); state.error = null;
+    if (announce) toast('Data refreshed');
+  } catch (e) { state.error = String(e.message || e); if (!prev) state.board = null; }
+  render();
+  if (state.open != null && state.board) {
+    const before = prev && prev.findings.find((f) => f.id === state.open), after = state.board.findings.find((f) => f.id === state.open);
+    if (!quiet || !before || !after || JSON.stringify(before) !== JSON.stringify(after)) showDrawer(state.open);
+  }
+}
+async function pollBoard(fid) {
+  for (let i = 0; i < 20; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const was = state.board && state.board.findings.find((f) => f.id === fid);
+    await load(true);
+    const now = state.board && state.board.findings.find((f) => f.id === fid);
+    if (!was || !now || was.stage !== now.stage || was.plan.plan_hash !== now.plan.plan_hash) break;
+  }
+}
+function route() {
+  const parts = location.hash.replace(/^#/, '').split('/');
+  const tab = TABS.some((t) => t[0] === parts[0]) ? parts[0] : 'overview';
+  const id = parts[1] ? decodeURIComponent(parts[1]) : null;
+  if (tab !== state.tab || state.renderedTab !== tab) { state.tab = tab; render(); window.scrollTo(0, 0); }
+  if (id) showDrawer(id); else hideDrawer();
+}
+$('#tabs').addEventListener('keydown', (e) => {
+  const i = TABS.findIndex((t) => t[0] === state.tab), step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (!step) return;
+  e.preventDefault(); location.hash = '#' + TABS[(i + step + TABS.length) % TABS.length][0];
+  setTimeout(() => { const t = $('#tab-' + state.tab); if (t) t.focus(); }, 0);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || state.open != null) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+  const q = $('#q'); if (q) { e.preventDefault(); q.focus(); q.select(); }
+});
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state.board) load(true); });
+
+{ const t0 = location.hash.replace(/^#/, '').split('/')[0]; if (TABS.some((x) => x[0] === t0)) state.tab = t0; }
+applyTheme();
+watchCabinetTheme();
+document.body.append(tipEl, toastEl);
+load().then(route);
+})();
+</script>
+</body>
+</html>

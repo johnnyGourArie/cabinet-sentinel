@@ -1,0 +1,11 @@
+{
+  "name": "cabinet-sentinel-ui-test",
+  "private": true,
+  "description": "Browser checks for the Sentinel dashboard. Run with: make ui-test",
+  "scripts": {
+    "test": "node ui_test.js"
+  },
+  "devDependencies": {
+    "playwright": ">=1.40.0"
+  }
+}
