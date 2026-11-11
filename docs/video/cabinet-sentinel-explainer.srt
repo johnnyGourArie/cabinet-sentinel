@@ -1,0 +1,99 @@
+1
+00:00:04,800 --> 00:00:11,850
+Sentinel is an app inside Cabinet, with four agents and three scheduled jobs. Everything in it is synthetic data.
+
+2
+00:00:12,404 --> 00:00:17,598
+Who can reach what, and should they? Sentinel asks every night, for people and for AI agents.
+
+3
+00:00:17,748 --> 00:00:23,844
+Seven open findings. Six are waiting for a person. Nothing changes until someone approves the exact fix.
+
+4
+00:00:23,994 --> 00:00:32,830
+The engine detects and applies. Agents explain. A person decides. Agents can never change access.
+
+5
+00:00:32,980 --> 00:00:42,226
+Access posture index: 41 out of 100. Every open finding subtracts points by severity.
+
+6
+00:00:42,376 --> 00:00:52,709
+Each finding has a severity, a risk score you can check by hand, and a stage.
+
+7
+00:00:52,859 --> 00:00:58,970
+Dana Levi moved from Finance to Engineering 53 days before the snapshot. She is still in two Finance groups.
+
+8
+00:00:59,120 --> 00:01:05,257
+The stepper shows where it stands: detected, explained, and now waiting for a person.
+
+9
+00:01:05,407 --> 00:01:15,734
+Risk 100, and every point has a name: Restricted data +40, past the deadline +20, used +20, modify rights +10, a download +10.
+
+10
+00:01:15,884 --> 00:01:21,747
+Every fact is a record with an evidence ID, its source and the raw data behind it.
+
+11
+00:01:21,897 --> 00:01:27,222
+The analyst’s explanation cites evidence by ID. A guard rejects any report that points at evidence that does not exist.
+
+12
+00:01:27,372 --> 00:01:33,826
+This one is a hand-written sample, and the page says so. In Cabinet, the Identity Analyst writes it.
+
+13
+00:01:33,976 --> 00:01:42,179
+The smallest fix: remove Dana from two groups. It was simulated first, so nobody else loses access.
+
+14
+00:01:42,329 --> 00:01:51,295
+Only Noa Peled, the CISO, or Ron Tal, the CFO who owns Finance data, can approve. IT admin approvals stop at Confidential data.
+
+15
+00:01:51,445 --> 00:02:00,515
+A person approves this exact plan. The hash is its fingerprint: change the plan and the approval stops working.
+
+16
+00:02:00,665 --> 00:02:06,066
+Saved. Nothing has changed yet: the engine re-checks the hash, the approver and the approval’s age first.
+
+17
+00:02:07,331 --> 00:02:12,963
+The engine re-checks the approval, then applies exactly the two removals in the plan.
+
+18
+00:02:13,113 --> 00:02:20,923
+Six verification checks pass: the finding is gone, nothing new appeared, and Dana keeps the access she needs.
+
+19
+00:02:21,073 --> 00:02:27,446
+An independent regression suite agrees, and the ledger’s hash chain is intact. The open posture items are the other findings.
+
+20
+00:02:27,596 --> 00:02:39,773
+Six of six checks pass. The Finance access is gone, and the access Dana still needs is intact.
+
+21
+00:02:39,923 --> 00:02:48,682
+Posture index: 41 to 56. Seven open findings became six, and one is fixed and verified.
+
+22
+00:02:48,832 --> 00:02:56,994
+Light and dark themes, in Cabinet’s warm palette.
+
+23
+00:02:57,144 --> 00:03:10,590
+Every step is in a hash-chained ledger: opened, planned, approved, applied, verified. Edit any line and the chain breaks.
+
+24
+00:03:10,740 --> 00:03:19,835
+What it does not do yet: approvers are picked, not signed in. The directory is synthetic. No live agent run yet.
+
+25
+00:03:20,670 --> 00:03:27,620
+The team in Cabinet: Sentinel Lead and three analysts. Editor ships with Cabinet. They explain, and they never change a permission.

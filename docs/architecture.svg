@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 850" width="1320" height="850" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Cabinet Sentinel architecture</title>
+<desc id="d">AI agents read findings and write cited reports. A citation guard checks them. A deterministic engine finds, scores, plans, checks approvals, applies four allowlisted actions, and verifies. People approve one exact plan hash in the dashboard. Everything is recorded in a hash-chained ledger.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#4a4a47"/></marker></defs>
+<rect width="1320" height="850" fill="#fcfcfb"/>
+<text x="40" y="48" font-size="24" font-weight="650" fill="#0b0b0b" text-anchor="start">Cabinet Sentinel: who can reach what, and who decides</text>
+<text x="40" y="74" font-size="14" font-weight="400" fill="#4a4a47" text-anchor="start">The AI recommends and investigates. Deterministic security controls enforce permissions.</text>
+<rect x="40" y="100" width="940" height="150" rx="14" fill="#e9effd" stroke="#8da8ea" stroke-width="1"/>
+<rect x="46" y="106" width="24" height="138" rx="8" fill="#d5e0fa" stroke="#d5e0fa" stroke-width="1"/>
+<text transform="rotate(-90 58 175.0)" x="58" y="179.0" font-size="11" font-weight="700" fill="#223f94" text-anchor="middle" letter-spacing="1.2">AI AGENTS</text>
+<rect x="40" y="300" width="940" height="130" rx="14" fill="#f4f4f1" stroke="#cfcfc9" stroke-width="1"/>
+<rect x="46" y="306" width="24" height="118" rx="8" fill="#e6e6e0" stroke="#e6e6e0" stroke-width="1"/>
+<text transform="rotate(-90 58 365.0)" x="58" y="369.0" font-size="11" font-weight="700" fill="#4a4a47" text-anchor="middle" letter-spacing="1.2">FILES</text>
+<rect x="40" y="460" width="940" height="180" rx="14" fill="#e7f3ec" stroke="#74b28e" stroke-width="1"/>
+<rect x="46" y="466" width="24" height="168" rx="8" fill="#cde7d6" stroke="#cde7d6" stroke-width="1"/>
+<text transform="rotate(-90 58 550.0)" x="58" y="554.0" font-size="11" font-weight="700" fill="#17573a" text-anchor="middle" letter-spacing="1.2">ENGINE</text>
+<rect x="40" y="672" width="940" height="98" rx="14" fill="#ffffff" stroke="#cfcfc9" stroke-width="1" stroke-dasharray="6 5"/>
+<rect x="46" y="678" width="24" height="86" rx="8" fill="#e6e6e0" stroke="#e6e6e0" stroke-width="1"/>
+<text transform="rotate(-90 58 721.0)" x="58" y="725.0" font-size="10" font-weight="700" fill="#4a4a47" text-anchor="middle" letter-spacing="1.2">DIRECTORY</text>
+<rect x="80" y="138" width="205" height="62" rx="10" fill="#ffffff" stroke="#8da8ea" stroke-width="1"/>
+<text x="182.5" y="167.0" font-size="15" font-weight="600" fill="#223f94" text-anchor="middle">Sentinel Lead</text>
+<text x="182.5" y="188.0" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Scans, routes, applies</text>
+<rect x="305" y="138" width="205" height="62" rx="10" fill="#ffffff" stroke="#8da8ea" stroke-width="1"/>
+<text x="407.5" y="167.0" font-size="15" font-weight="600" fill="#223f94" text-anchor="middle">Identity Analyst</text>
+<text x="407.5" y="188.0" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">People and AI agents</text>
+<rect x="530" y="138" width="205" height="62" rx="10" fill="#ffffff" stroke="#8da8ea" stroke-width="1"/>
+<text x="632.5" y="167.0" font-size="15" font-weight="600" fill="#223f94" text-anchor="middle">Data Protection Analyst</text>
+<text x="632.5" y="188.0" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Documents and exposure</text>
+<rect x="755" y="138" width="205" height="62" rx="10" fill="#ffffff" stroke="#8da8ea" stroke-width="1"/>
+<text x="857.5" y="167.0" font-size="15" font-weight="600" fill="#223f94" text-anchor="middle">Incident Investigator</text>
+<text x="857.5" y="188.0" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Links findings, timelines</text>
+<text x="170" y="224" font-size="12.5" font-weight="400" fill="#223f94" text-anchor="start">They read findings by ID and write reports that cite evidence IDs.</text>
+<text x="170" y="241" font-size="12.5" font-weight="400" fill="#223f94" text-anchor="start">Only the Lead can run Apply, and the engine refuses unapproved plans.</text>
+<rect x="80" y="338" width="160" height="66" rx="10" fill="#ffffff" stroke="#cfcfc9" stroke-width="1"/>
+<text x="160.0" y="361.5" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">State</text>
+<text x="160.0" y="382.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">findings, evidence</text>
+<text x="160.0" y="397.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">board.json</text>
+<rect x="260" y="338" width="160" height="66" rx="10" fill="#ffffff" stroke="#cfcfc9" stroke-width="1"/>
+<text x="340.0" y="361.5" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Proposals</text>
+<text x="340.0" y="382.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">fix plan</text>
+<text x="340.0" y="397.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">with plan hash</text>
+<rect x="440" y="338" width="160" height="66" rx="10" fill="#ffffff" stroke="#cfcfc9" stroke-width="1"/>
+<text x="520.0" y="361.5" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Reports</text>
+<text x="520.0" y="382.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">cite evidence IDs</text>
+<text x="520.0" y="397.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">checked by the guard</text>
+<rect x="620" y="338" width="160" height="66" rx="10" fill="#ffffff" stroke="#cfcfc9" stroke-width="1"/>
+<text x="700.0" y="361.5" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Approvals</text>
+<text x="700.0" y="382.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">human decisions</text>
+<text x="700.0" y="397.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">one per finding</text>
+<rect x="800" y="338" width="160" height="66" rx="10" fill="#ffffff" stroke="#cfcfc9" stroke-width="1"/>
+<text x="880.0" y="361.5" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Audit ledger</text>
+<text x="880.0" y="382.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">append-only,</text>
+<text x="880.0" y="397.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">hash-chained</text>
+<text x="80" y="322" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">The shared record: plain files, with Git history</text>
+<rect x="80" y="506" width="130" height="70" rx="10" fill="#ffffff" stroke="#74b28e" stroke-width="1"/>
+<text x="145.0" y="531.5" font-size="15" font-weight="600" fill="#17573a" text-anchor="middle">Scan</text>
+<text x="145.0" y="552.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Read export,</text>
+<text x="145.0" y="567.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">walk nested groups</text>
+<rect x="230" y="506" width="130" height="70" rx="10" fill="#ffffff" stroke="#74b28e" stroke-width="1"/>
+<text x="295.0" y="531.5" font-size="15" font-weight="600" fill="#17573a" text-anchor="middle">Score</text>
+<text x="295.0" y="552.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Additive, every</text>
+<text x="295.0" y="567.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">point is named</text>
+<polyline points="212,541 229,541" fill="none" stroke="#17573a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="380" y="506" width="130" height="70" rx="10" fill="#ffffff" stroke="#74b28e" stroke-width="1"/>
+<text x="445.0" y="531.5" font-size="15" font-weight="600" fill="#17573a" text-anchor="middle">Plan</text>
+<text x="445.0" y="552.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Smallest fix,</text>
+<text x="445.0" y="567.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">sha256 plan hash</text>
+<polyline points="362,541 379,541" fill="none" stroke="#17573a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="530" y="506" width="130" height="70" rx="10" fill="#ffffff" stroke="#74b28e" stroke-width="1"/>
+<text x="595.0" y="531.5" font-size="15" font-weight="600" fill="#17573a" text-anchor="middle">Check approval</text>
+<text x="595.0" y="552.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Plan hash, role,</text>
+<text x="595.0" y="567.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">expiry, drift</text>
+<polyline points="512,541 529,541" fill="none" stroke="#17573a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="680" y="506" width="130" height="70" rx="10" fill="#ffffff" stroke="#74b28e" stroke-width="1"/>
+<text x="745.0" y="531.5" font-size="15" font-weight="600" fill="#17573a" text-anchor="middle">Apply</text>
+<text x="745.0" y="552.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">4 allowlisted</text>
+<text x="745.0" y="567.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">actions only</text>
+<polyline points="662,541 679,541" fill="none" stroke="#17573a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="830" y="506" width="130" height="70" rx="10" fill="#ffffff" stroke="#74b28e" stroke-width="1"/>
+<text x="895.0" y="531.5" font-size="15" font-weight="600" fill="#17573a" text-anchor="middle">Verify</text>
+<text x="895.0" y="552.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">6 checks, then</text>
+<text x="895.0" y="567.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">independent tests</text>
+<polyline points="812,541 829,541" fill="none" stroke="#17573a" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="170" y="606" font-size="12.5" font-weight="400" fill="#17573a" text-anchor="start">Python, standard library only, no language model.</text>
+<text x="170" y="623" font-size="12.5" font-weight="400" fill="#17573a" text-anchor="start">Only this lane changes a permission, and only on a plan a person approved.</text>
+<text x="90" y="702" font-size="13" font-weight="500" fill="#0b0b0b" text-anchor="start">Active Directory or Entra ID in a real deployment, read through a read-only export.</text>
+<text x="90" y="724" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">In this prototype: a synthetic company (Northstar Logistics) stored as JSON files.</text>
+<text x="90" y="746" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">The engine is the only thing that writes here, through four allowlisted actions.</text>
+<text x="1050" y="124" font-size="11" font-weight="700" fill="#7a4a08" text-anchor="start" letter-spacing="1.2">PEOPLE</text>
+<rect x="1050" y="138" width="230" height="74" rx="10" fill="#fdf0dc" stroke="#dfa958" stroke-width="1"/>
+<text x="1165.0" y="165.5" font-size="15" font-weight="600" fill="#7a4a08" text-anchor="middle">Approver</text>
+<text x="1165.0" y="186.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">CISO or data owner,</text>
+<text x="1165.0" y="201.5" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">eligible by role</text>
+<rect x="1050" y="328" width="230" height="92" rx="10" fill="#ffffff" stroke="#dfa958" stroke-width="1"/>
+<text x="1165.0" y="357.0" font-size="15" font-weight="600" fill="#7a4a08" text-anchor="middle">Dashboard</text>
+<text x="1165.0" y="378.0" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">Cabinet embedded app</text>
+<text x="1165.0" y="393.0" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">strict CSP, text nodes only</text>
+<text x="1165.0" y="408.0" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="middle">no HTML from agents</text>
+<rect x="1050" y="452" width="230" height="212" rx="10" fill="#ffffff" stroke="#cfcfc9" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1062" y="474" font-size="12.5" font-weight="650" fill="#0b0b0b" text-anchor="start">Prototype limits</text>
+<text x="1062" y="494" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">The approver name is picked,</text>
+<text x="1062" y="510" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">not signed in. Cabinet has one</text>
+<text x="1062" y="526" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">shared password, no per-person</text>
+<text x="1062" y="542" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">sign-in. Put it behind SSO.</text>
+<text x="1062" y="558" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start"></text>
+<text x="1062" y="574" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">Agents are told never to write</text>
+<text x="1062" y="590" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">Approvals, but Cabinet cannot</text>
+<text x="1062" y="606" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">stop them. Enforce it with file</text>
+<text x="1062" y="622" font-size="12" font-weight="400" fill="#4a4a47" text-anchor="start">permissions and signed approvals.</text>
+<polyline points="145,672 145,578" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="145" cy="628" r="11" fill="#0b0b0b"/>
+<text x="145" y="632.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="161" y="662" font-size="12" fill="#4a4a47" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">read-only export</text>
+<polyline points="145,506 145,406" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="310,506 310,406" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="310" cy="462" r="11" fill="#0b0b0b"/>
+<text x="310" y="466.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="326" y="458" font-size="12" fill="#4a4a47" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">findings, evidence, proposals</text>
+<polyline points="145,338 145,202" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="145" cy="266" r="11" fill="#0b0b0b"/>
+<text x="145" y="270.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="161" y="281" font-size="12" fill="#4a4a47" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">read by ID</text>
+<polyline points="565,202 565,338" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="477" y="264" width="176" height="28" rx="14" fill="#ffffff" stroke="#8da8ea" stroke-width="1"/>
+<text x="565" y="283" font-size="12.5" font-weight="650" fill="#223f94" text-anchor="middle">Citation guard</text>
+<text x="668" y="283" font-size="12" fill="#223f94" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">rejects reports that cite evidence that is not real</text>
+<polyline points="640,404 640,506" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="640" cy="456" r="11" fill="#0b0b0b"/>
+<text x="640" y="460.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="656" y="452" font-size="12" fill="#4a4a47" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">approved plan hash</text>
+<polyline points="745,576 745,672" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="761" y="660" font-size="12" fill="#4a4a47" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">allowlisted changes only</text>
+<polyline points="895,506 895,406" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="895" cy="456" r="11" fill="#0b0b0b"/>
+<text x="895" y="460.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<text x="911" y="452" font-size="12" fill="#4a4a47" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">every step recorded</text>
+<polyline points="982,352 1048,352" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1015" y="342" font-size="11.5" fill="#4a4a47" text-anchor="middle" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">board</text>
+<polyline points="1048,398 982,398" fill="none" stroke="#4a4a47" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="1015" cy="398" r="11" fill="#0b0b0b"/>
+<text x="1015" y="402.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="1015" y="424" font-size="11.5" fill="#4a4a47" text-anchor="middle" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">approval</text>
+<polyline points="1100,214 1100,326" fill="none" stroke="#7a4a08" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="1100" cy="270" r="11" fill="#0b0b0b"/>
+<text x="1100" y="274.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<polyline points="1116,326 1116,214" fill="none" stroke="#7a4a08" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1134" y="252" font-size="11.5" fill="#7a4a08" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">reviews the evidence</text>
+<text x="1134" y="270" font-size="11.5" fill="#7a4a08" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">and the exact plan,</text>
+<text x="1134" y="288" font-size="11.5" fill="#7a4a08" text-anchor="start" stroke="#fcfcfb" stroke-width="4" paint-order="stroke" stroke-linejoin="round">approves or rejects</text>
+<rect x="40" y="800" width="20" height="16" rx="4" fill="#e9effd" stroke="#8da8ea" stroke-width="1"/>
+<text x="70" y="813" font-size="12.5" font-weight="500" fill="#4a4a47" text-anchor="start">AI explains</text>
+<rect x="230" y="800" width="20" height="16" rx="4" fill="#e7f3ec" stroke="#74b28e" stroke-width="1"/>
+<text x="260" y="813" font-size="12.5" font-weight="500" fill="#4a4a47" text-anchor="start">Engine enforces</text>
+<rect x="420" y="800" width="20" height="16" rx="4" fill="#fdf0dc" stroke="#dfa958" stroke-width="1"/>
+<text x="450" y="813" font-size="12.5" font-weight="500" fill="#4a4a47" text-anchor="start">People decide</text>
+<text x="640" y="813" font-size="12.5" font-weight="400" fill="#4a4a47" text-anchor="start">Numbers follow one finding from the first scan to the verified fix.</text>
+</svg>
