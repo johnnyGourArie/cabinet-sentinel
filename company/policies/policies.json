@@ -1,0 +1,80 @@
+{
+  "policies": [
+    {
+      "category": "Identity",
+      "id": "POL-AC-001",
+      "params": {
+        "grace_days": 7
+      },
+      "statement": "When an employee changes department, memberships in groups bound to the previous department must be removed within 7 days.",
+      "title": "Access follows the role"
+    },
+    {
+      "category": "Identity",
+      "id": "POL-AC-002",
+      "params": {
+        "classifications": [
+          "Confidential",
+          "Restricted"
+        ]
+      },
+      "statement": "Confidential and Restricted data may only be reached by people in the owning or explicitly allowed departments, or under an approved, unexpired exception.",
+      "title": "Sensitive data stays with its department"
+    },
+    {
+      "category": "Identity",
+      "id": "POL-AC-003",
+      "params": {
+        "baseline_groups": [
+          "GG-All-Staff"
+        ],
+        "grace_days": 1
+      },
+      "statement": "Accounts of people who have left must be removed from every group except the baseline group within 1 day.",
+      "title": "Leavers lose their groups"
+    },
+    {
+      "category": "AI agents",
+      "id": "POL-AI-001",
+      "params": {
+        "review_days": 90
+      },
+      "statement": "Each AI agent must have a named, active human owner, a documented purpose, and an access review within the last 90 days.",
+      "title": "Every AI agent has an accountable owner"
+    },
+    {
+      "category": "AI agents",
+      "id": "POL-AI-002",
+      "params": {
+        "forbidden_read_classes": [
+          "Restricted"
+        ],
+        "forbidden_write_classes": [
+          "Confidential",
+          "Restricted"
+        ]
+      },
+      "statement": "AI agents may not read Restricted data, and may not write to Confidential or Restricted data, without an approved exception.",
+      "title": "AI agents follow least privilege"
+    },
+    {
+      "category": "Data protection",
+      "id": "POL-DP-001",
+      "params": {
+        "broad_groups": [
+          "GG-All-Staff"
+        ],
+        "flag_to_class": {
+          "bank_account_numbers": "Confidential",
+          "credentials": "Restricted",
+          "customer_pii": "Restricted",
+          "financial_statements": "Confidential",
+          "performance_data": "Confidential",
+          "salary_data": "Confidential"
+        }
+      },
+      "statement": "A document that contains sensitive data must carry a label, and live in a location, at least as protective as the data requires.",
+      "title": "Content is classified and stored by what it contains"
+    }
+  ]
+}

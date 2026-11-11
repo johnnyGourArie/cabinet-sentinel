@@ -1,0 +1,26 @@
+{
+  "description": "Who may approve which changes. The engine refuses any approval from someone outside this list, above their ceiling, or who is the subject of the finding.",
+  "approval_ttl_days": 7,
+  "roles": {
+    "security-admin": {
+      "max_classification": "Restricted",
+      "description": "Security leadership. May approve any change."
+    },
+    "data-owner": {
+      "max_classification": "Restricted",
+      "requires_ownership": true,
+      "description": "Owner of the affected department's data. Only for their own department."
+    },
+    "it-admin": {
+      "max_classification": "Confidential",
+      "description": "Directory administrator. Lower-risk changes only."
+    }
+  },
+  "people": [
+    { "id": "npeled", "name": "Noa Peled", "title": "CISO", "role": "security-admin" },
+    { "id": "rtal", "name": "Ron Tal", "title": "CFO", "role": "data-owner", "owns": ["Finance"] },
+    { "id": "hshani", "name": "Hadas Shani", "title": "HR Director", "role": "data-owner", "owns": ["HR"] },
+    { "id": "lorr", "name": "Lena Orr", "title": "Head of Support", "role": "data-owner", "owns": ["Support"] },
+    { "id": "gamar", "name": "Gil Amar", "title": "IT Administrator", "role": "it-admin" }
+  ]
+}

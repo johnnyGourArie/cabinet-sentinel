@@ -1,0 +1,148 @@
+{
+  "actions": [
+    {
+      "group": "DL-Cust-PII-RO",
+      "inverse": {
+        "group": "DL-Cust-PII-RO",
+        "member": "svc-ai-support-summarizer",
+        "type": "add_group_member"
+      },
+      "member": "svc-ai-support-summarizer",
+      "type": "remove_group_member",
+      "why": "Provides access that policy does not allow for this principal."
+    }
+  ],
+  "approval_requirement": {
+    "max_classification": "Restricted",
+    "owner_departments": [
+      "Support"
+    ],
+    "roles_any_of": [
+      "security-admin",
+      "data-owner",
+      "it-admin"
+    ]
+  },
+  "created_at": "2026-11-11T11:39:19Z",
+  "eligible_approvers": [
+    "npeled",
+    "lorr"
+  ],
+  "excluded_approvers": [
+    {
+      "id": "rtal",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "hshani",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "gamar",
+      "reason": "it-admin approvals are limited to Confidential data and below"
+    }
+  ],
+  "expected": {
+    "collateral": [],
+    "removes_access": [
+      {
+        "principal": "svc-ai-support-summarizer",
+        "resource": "res-cust-pii"
+      }
+    ],
+    "retains_access": [
+      {
+        "at_least": "Modify",
+        "principal": "svc-ai-support-summarizer",
+        "resource": "res-support-kb"
+      }
+    ]
+  },
+  "finding_id": "FND-AI002-svc-ai-support-summarizer",
+  "finding_snapshot": {
+    "affected_resources": [
+      {
+        "classification": "Restricted",
+        "id": "res-cust-pii",
+        "name": "Customer Data",
+        "path": "\\\\fs01\\Support\\Customer-Data",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-support-summarizer",
+      "user:tweiss"
+    ],
+    "evidence": [
+      "EV-d18dc0",
+      "EV-8c9cf9",
+      "EV-e4975e",
+      "EV-c9f9f3"
+    ],
+    "id": "FND-AI002-svc-ai-support-summarizer",
+    "plan_inputs": {
+      "agent": "svc-ai-support-summarizer",
+      "removals": {
+        "DL-Cust-PII-RO": [
+          "res-cust-pii"
+        ]
+      },
+      "resources": [
+        "res-cust-pii"
+      ]
+    },
+    "policy": "POL-AI-002",
+    "policy_title": "AI agents follow least privilege",
+    "related": [
+      "FND-AC003-tweiss",
+      "FND-AI001-svc-ai-support-summarizer"
+    ],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Restricted",
+        "name": "Data sensitivity",
+        "points": 40
+      },
+      {
+        "detail": "Highest permission: Read",
+        "name": "Privilege level",
+        "points": 5
+      },
+      {
+        "detail": "AI agent acts without a person watching each step",
+        "name": "Autonomous actor",
+        "points": 5
+      },
+      {
+        "detail": "127 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 25
+      },
+      {
+        "detail": "61 access event(s) since the last permission change",
+        "name": "Access actually used",
+        "points": 20
+      }
+    ],
+    "risk_score": 95,
+    "severity": "Critical",
+    "status": "open",
+    "subject": {
+      "id": "svc-ai-support-summarizer",
+      "name": "Support Summarizer Agent",
+      "type": "agent"
+    },
+    "summary": "Support Summarizer Agent can reach 1 resource(s) that policy forbids for AI agents (highest: Restricted). It used that access 61 time(s) since its permissions last changed on 2026-07-02.",
+    "title": "AI agent can read Restricted data",
+    "violation_since": "2026-07-02"
+  },
+  "manual_steps": [
+    "If the access is genuinely needed, request a time-limited exception through the access approval process with a named approver and an expiry date.",
+    "The agent's owner documents why the agent needs this data before any exception is requested."
+  ],
+  "plan_hash": "0ab2cbb02b689d573868c8705791219ba708d87c7386a0ea85054c4c38c8e5fd",
+  "policy": "POL-AI-002",
+  "resolves": [],
+  "status": "executable",
+  "title": "AI agent can read Restricted data"
+}

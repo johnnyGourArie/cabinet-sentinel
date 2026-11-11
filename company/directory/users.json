@@ -1,0 +1,299 @@
+[
+  {
+    "department": "Executive",
+    "email": "ebenari@northstar.example",
+    "id": "ebenari",
+    "last_logon": "2026-11-05",
+    "manager": null,
+    "name": "Eli Ben-Ari",
+    "status": "active",
+    "title": "CEO"
+  },
+  {
+    "department": "Finance",
+    "email": "rtal@northstar.example",
+    "id": "rtal",
+    "last_logon": "2026-11-05",
+    "manager": "ebenari",
+    "name": "Ron Tal",
+    "status": "active",
+    "title": "CFO"
+  },
+  {
+    "department": "Finance",
+    "email": "mgreen@northstar.example",
+    "id": "mgreen",
+    "last_logon": "2026-11-05",
+    "manager": "rtal",
+    "name": "Maya Green",
+    "status": "active",
+    "title": "Payroll Manager"
+  },
+  {
+    "department": "Finance",
+    "email": "nbarak@northstar.example",
+    "id": "nbarak",
+    "last_logon": "2026-11-05",
+    "manager": "rtal",
+    "name": "Noam Barak",
+    "status": "active",
+    "title": "Senior Accountant"
+  },
+  {
+    "department": "Finance",
+    "email": "sdayan@northstar.example",
+    "id": "sdayan",
+    "last_logon": "2026-11-05",
+    "manager": "rtal",
+    "name": "Shira Dayan",
+    "status": "active",
+    "title": "AP Specialist"
+  },
+  {
+    "department": "Finance",
+    "email": "ocohen@northstar.example",
+    "id": "ocohen",
+    "last_logon": "2026-11-05",
+    "manager": "rtal",
+    "name": "Omer Cohen",
+    "status": "active",
+    "title": "Financial Analyst"
+  },
+  {
+    "department": "HR",
+    "email": "hshani@northstar.example",
+    "id": "hshani",
+    "last_logon": "2026-11-05",
+    "manager": "ebenari",
+    "name": "Hadas Shani",
+    "status": "active",
+    "title": "HR Director"
+  },
+  {
+    "department": "HR",
+    "email": "ykatz@northstar.example",
+    "id": "ykatz",
+    "last_logon": "2026-11-05",
+    "manager": "hshani",
+    "name": "Yael Katz",
+    "status": "active",
+    "title": "HR Business Partner"
+  },
+  {
+    "department": "HR",
+    "email": "akedem@northstar.example",
+    "id": "akedem",
+    "last_logon": "2026-11-05",
+    "manager": "hshani",
+    "name": "Amir Kedem",
+    "status": "active",
+    "title": "Recruiter"
+  },
+  {
+    "department": "Engineering",
+    "email": "imizrahi@northstar.example",
+    "id": "imizrahi",
+    "last_logon": "2026-11-05",
+    "manager": "ebenari",
+    "name": "Idan Mizrahi",
+    "status": "active",
+    "title": "VP Engineering"
+  },
+  {
+    "department": "Engineering",
+    "department_changed": "2026-09-14",
+    "email": "dlevi@northstar.example",
+    "id": "dlevi",
+    "last_logon": "2026-11-05",
+    "manager": "imizrahi",
+    "name": "Dana Levi",
+    "prev_department": "Finance",
+    "status": "active",
+    "title": "Platform Engineer"
+  },
+  {
+    "department": "Engineering",
+    "department_changed": "2026-09-28",
+    "email": "rkatz@northstar.example",
+    "id": "rkatz",
+    "last_logon": "2026-11-05",
+    "manager": "imizrahi",
+    "name": "Rina Katz",
+    "prev_department": "Finance",
+    "status": "active",
+    "title": "Data Engineer"
+  },
+  {
+    "department": "Engineering",
+    "email": "tshapira@northstar.example",
+    "id": "tshapira",
+    "last_logon": "2026-11-05",
+    "manager": "imizrahi",
+    "name": "Tal Shapira",
+    "status": "active",
+    "title": "Backend Engineer"
+  },
+  {
+    "department": "Engineering",
+    "email": "nlevy@northstar.example",
+    "id": "nlevy",
+    "last_logon": "2026-11-05",
+    "manager": "imizrahi",
+    "name": "Nir Levy",
+    "status": "active",
+    "title": "Site Reliability Engineer"
+  },
+  {
+    "department": "Engineering",
+    "email": "gavni@northstar.example",
+    "id": "gavni",
+    "last_logon": "2026-11-05",
+    "manager": "imizrahi",
+    "name": "Gal Avni",
+    "status": "active",
+    "title": "Frontend Engineer"
+  },
+  {
+    "department": "Sales",
+    "email": "rgolan@northstar.example",
+    "id": "rgolan",
+    "last_logon": "2026-11-05",
+    "manager": "ebenari",
+    "name": "Roni Golan",
+    "status": "active",
+    "title": "VP Sales"
+  },
+  {
+    "department": "Sales",
+    "email": "kperez@northstar.example",
+    "id": "kperez",
+    "last_logon": "2026-11-05",
+    "manager": "rgolan",
+    "name": "Karen Perez",
+    "status": "active",
+    "title": "Sales Operations"
+  },
+  {
+    "department": "Sales",
+    "email": "eazulay@northstar.example",
+    "id": "eazulay",
+    "last_logon": "2026-11-05",
+    "manager": "rgolan",
+    "name": "Eden Azulay",
+    "status": "active",
+    "title": "Account Executive"
+  },
+  {
+    "department": "Support",
+    "email": "lorr@northstar.example",
+    "id": "lorr",
+    "last_logon": "2026-11-05",
+    "manager": "ebenari",
+    "name": "Lena Orr",
+    "status": "active",
+    "title": "Head of Support"
+  },
+  {
+    "department": "Support",
+    "department_changed": "2026-11-03",
+    "email": "ohaddad@northstar.example",
+    "id": "ohaddad",
+    "last_logon": "2026-11-05",
+    "manager": "lorr",
+    "name": "Omar Haddad",
+    "prev_department": "Sales",
+    "status": "active",
+    "title": "Support Specialist"
+  },
+  {
+    "department": "Support",
+    "email": "ybar@northstar.example",
+    "id": "ybar",
+    "last_logon": "2026-11-05",
+    "manager": "lorr",
+    "name": "Yossi Bar",
+    "status": "active",
+    "title": "Support Engineer (Tier 2)"
+  },
+  {
+    "department": "Support",
+    "email": "dsegal@northstar.example",
+    "id": "dsegal",
+    "last_logon": "2026-11-05",
+    "manager": "lorr",
+    "name": "Dror Segal",
+    "status": "active",
+    "title": "Support Engineer (Tier 2)"
+  },
+  {
+    "department": "Support",
+    "email": "mfarah@northstar.example",
+    "id": "mfarah",
+    "last_logon": "2026-11-05",
+    "manager": "lorr",
+    "name": "Mona Farah",
+    "status": "active",
+    "title": "Support Specialist (Tier 1)"
+  },
+  {
+    "department": "Support",
+    "disabled_date": "2026-08-20",
+    "email": "tweiss@northstar.example",
+    "id": "tweiss",
+    "last_logon": "2026-08-19",
+    "manager": "lorr",
+    "name": "Tom Weiss",
+    "status": "disabled",
+    "title": "Support Automation Lead"
+  },
+  {
+    "department": "Marketing",
+    "email": "ahalevi@northstar.example",
+    "id": "ahalevi",
+    "last_logon": "2026-11-05",
+    "manager": "ebenari",
+    "name": "Avi Halevi",
+    "status": "active",
+    "title": "Marketing Lead"
+  },
+  {
+    "department": "Marketing",
+    "email": "lmeir@northstar.example",
+    "id": "lmeir",
+    "last_logon": "2026-11-05",
+    "manager": "ahalevi",
+    "name": "Liat Meir",
+    "status": "active",
+    "title": "Content Marketer"
+  },
+  {
+    "department": "Security",
+    "email": "npeled@northstar.example",
+    "id": "npeled",
+    "last_logon": "2026-11-05",
+    "manager": "ebenari",
+    "name": "Noa Peled",
+    "status": "active",
+    "title": "CISO"
+  },
+  {
+    "department": "Security",
+    "email": "sbenzvi@northstar.example",
+    "id": "sbenzvi",
+    "last_logon": "2026-11-05",
+    "manager": "npeled",
+    "name": "Sagi Ben-Zvi",
+    "status": "active",
+    "title": "Security Engineer"
+  },
+  {
+    "department": "IT",
+    "email": "gamar@northstar.example",
+    "id": "gamar",
+    "last_logon": "2026-11-05",
+    "manager": "npeled",
+    "name": "Gil Amar",
+    "status": "active",
+    "title": "IT Administrator"
+  }
+]

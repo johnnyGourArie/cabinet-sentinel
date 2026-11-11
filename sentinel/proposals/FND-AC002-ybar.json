@@ -1,0 +1,160 @@
+{
+  "actions": [
+    {
+      "group": "DL-HR-Reviews-RO",
+      "inverse": {
+        "group": "DL-HR-Reviews-RO",
+        "member": "ybar",
+        "type": "add_group_member"
+      },
+      "member": "ybar",
+      "type": "remove_group_member",
+      "why": "Provides access that policy does not allow for this principal."
+    }
+  ],
+  "approval_requirement": {
+    "max_classification": "Confidential",
+    "owner_departments": [
+      "HR"
+    ],
+    "roles_any_of": [
+      "security-admin",
+      "data-owner",
+      "it-admin"
+    ]
+  },
+  "created_at": "2026-11-11T11:39:19Z",
+  "eligible_approvers": [
+    "npeled",
+    "hshani",
+    "gamar"
+  ],
+  "excluded_approvers": [
+    {
+      "id": "rtal",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "lorr",
+      "reason": "Does not own the affected department's data"
+    }
+  ],
+  "expected": {
+    "collateral": [],
+    "removes_access": [
+      {
+        "principal": "ybar",
+        "resource": "res-hr-reviews"
+      }
+    ],
+    "retains_access": [
+      {
+        "at_least": "Read",
+        "principal": "ybar",
+        "resource": "res-cust-pii"
+      },
+      {
+        "at_least": "Read",
+        "principal": "ybar",
+        "resource": "res-eng-wiki"
+      },
+      {
+        "at_least": "Read",
+        "principal": "ybar",
+        "resource": "res-hr-general"
+      },
+      {
+        "at_least": "Read",
+        "principal": "ybar",
+        "resource": "res-mkt-assets"
+      },
+      {
+        "at_least": "Modify",
+        "principal": "ybar",
+        "resource": "res-shared-general"
+      },
+      {
+        "at_least": "Modify",
+        "principal": "ybar",
+        "resource": "res-support-kb"
+      }
+    ]
+  },
+  "finding_id": "FND-AC002-ybar",
+  "finding_snapshot": {
+    "affected_resources": [
+      {
+        "classification": "Confidential",
+        "id": "res-hr-reviews",
+        "name": "HR Performance Reviews",
+        "path": "\\\\fs01\\HR\\Performance-Reviews",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "user:ybar"
+    ],
+    "evidence": [
+      "EV-d4fa8f",
+      "EV-3ddf64",
+      "EV-62bbf9",
+      "EV-66ed2f"
+    ],
+    "id": "FND-AC002-ybar",
+    "plan_inputs": {
+      "removals": {
+        "DL-HR-Reviews-RO": [
+          "res-hr-reviews"
+        ]
+      },
+      "resources": [
+        "res-hr-reviews"
+      ],
+      "user": "ybar"
+    },
+    "policy": "POL-AC-002",
+    "policy_title": "Sensitive data stays with its department",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential",
+        "name": "Data sensitivity",
+        "points": 25
+      },
+      {
+        "detail": "Highest permission: Read",
+        "name": "Privilege level",
+        "points": 5
+      },
+      {
+        "detail": "37 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 20
+      },
+      {
+        "detail": "2 access event(s) since the exception expired (2026-09-30)",
+        "name": "Access actually used",
+        "points": 20
+      }
+    ],
+    "risk_score": 70,
+    "severity": "High",
+    "status": "open",
+    "subject": {
+      "id": "ybar",
+      "name": "Yossi Bar",
+      "type": "user"
+    },
+    "summary": "Yossi Bar (Support) can reach 1 protected resource(s) outside the allowed departments, with an exception that has expired. The access was used 2 time(s) since the exception expired (2026-09-30).",
+    "title": "Out-of-department access to Confidential data",
+    "violation_since": "2026-09-30"
+  },
+  "manual_steps": [
+    "If the access is genuinely needed, request a time-limited exception through the access approval process with a named approver and an expiry date."
+  ],
+  "plan_hash": "15fe64c3e6407579f64bb7afa16c4ddd6fd4bb3ad2ae5500a9e7b4275c1fffdc",
+  "policy": "POL-AC-002",
+  "resolves": [],
+  "status": "executable",
+  "title": "Out-of-department access to Confidential data"
+}

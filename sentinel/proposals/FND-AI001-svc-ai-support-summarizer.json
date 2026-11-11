@@ -1,0 +1,142 @@
+{
+  "actions": [
+    {
+      "agent": "svc-ai-support-summarizer",
+      "from": "tweiss",
+      "inverse": {
+        "agent": "svc-ai-support-summarizer",
+        "from": "lorr",
+        "to": "tweiss",
+        "type": "set_agent_owner"
+      },
+      "to": "lorr",
+      "type": "set_agent_owner",
+      "why": "Interim owner is the departed owner's manager."
+    }
+  ],
+  "approval_requirement": {
+    "max_classification": "Restricted",
+    "owner_departments": [
+      "Support"
+    ],
+    "roles_any_of": [
+      "security-admin"
+    ]
+  },
+  "created_at": "2026-11-11T11:39:19Z",
+  "eligible_approvers": [
+    "npeled"
+  ],
+  "excluded_approvers": [
+    {
+      "id": "rtal",
+      "reason": "Role data-owner cannot approve this kind of change"
+    },
+    {
+      "id": "hshani",
+      "reason": "Role data-owner cannot approve this kind of change"
+    },
+    {
+      "id": "lorr",
+      "reason": "Separation of duties: involved in this finding"
+    },
+    {
+      "id": "gamar",
+      "reason": "Role it-admin cannot approve this kind of change"
+    }
+  ],
+  "expected": {
+    "collateral": [],
+    "removes_access": [],
+    "retains_access": []
+  },
+  "finding_id": "FND-AI001-svc-ai-support-summarizer",
+  "finding_snapshot": {
+    "affected_resources": [
+      {
+        "classification": "Restricted",
+        "id": "res-cust-pii",
+        "name": "Customer Data",
+        "path": "\\\\fs01\\Support\\Customer-Data",
+        "permission": "Read"
+      },
+      {
+        "classification": "Internal",
+        "id": "res-support-kb",
+        "name": "Support Knowledge Base",
+        "path": "\\\\fs01\\Support\\Knowledge-Base",
+        "permission": "Modify"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-support-summarizer",
+      "user:tweiss"
+    ],
+    "evidence": [
+      "EV-49c668",
+      "EV-26a4b7",
+      "EV-516422",
+      "EV-7b5a52"
+    ],
+    "id": "FND-AI001-svc-ai-support-summarizer",
+    "plan_inputs": {
+      "agent": "svc-ai-support-summarizer",
+      "interim_owner": "lorr",
+      "issues": [
+        "owner_inactive",
+        "review_overdue"
+      ],
+      "owner": "tweiss"
+    },
+    "policy": "POL-AI-001",
+    "policy_title": "Every AI agent has an accountable owner",
+    "related": [
+      "FND-AC003-tweiss",
+      "FND-AI002-svc-ai-support-summarizer"
+    ],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Restricted (weighted x0.5 for governance findings)",
+        "name": "Data reachable by the agent",
+        "points": 20
+      },
+      {
+        "detail": "Owner Tom Weiss left; account disabled on 2026-08-20.",
+        "name": "Governance gap: owner inactive",
+        "points": 30
+      },
+      {
+        "detail": "Last access review 170 days ago (policy: every 90 days).",
+        "name": "Governance gap: review overdue",
+        "points": 5
+      },
+      {
+        "detail": "AI agent acts without a person watching each step",
+        "name": "Autonomous actor",
+        "points": 5
+      }
+    ],
+    "risk_score": 60,
+    "severity": "High",
+    "status": "open",
+    "subject": {
+      "id": "svc-ai-support-summarizer",
+      "name": "Support Summarizer Agent",
+      "type": "agent"
+    },
+    "summary": "Support Summarizer Agent has 2 governance gap(s): Owner Tom Weiss left; account disabled on 2026-08-20. Last access review 170 days ago (policy: every 90 days).",
+    "title": "AI agent without accountable owner or current review",
+    "violation_since": null
+  },
+  "manual_steps": [
+    "Lena Orr confirms they accept ownership of Support Summarizer Agent and completes an access review within 5 business days.",
+    "The agent's owner completes the access review and records it in the agent registry."
+  ],
+  "plan_hash": "03707d8cab7473f2fbe9e0757c0446b0ffbaf6060333e5a2ff6b856848fac2c4",
+  "policy": "POL-AI-001",
+  "resolves": [
+    "owner_inactive"
+  ],
+  "status": "executable",
+  "title": "AI agent without accountable owner or current review"
+}

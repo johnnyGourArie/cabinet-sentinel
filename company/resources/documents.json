@@ -1,0 +1,137 @@
+[
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [
+      "salary_data",
+      "bank_account_numbers"
+    ],
+    "id": "doc-payroll-q3",
+    "label": "Restricted",
+    "name": "2026-Q3-payroll.xlsx",
+    "owner_department": "Finance",
+    "resource": "res-fin-payroll"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [
+      "financial_statements"
+    ],
+    "id": "doc-board-q3",
+    "label": "Confidential",
+    "name": "Q3-board-pack.pdf",
+    "owner_department": "Finance",
+    "resource": "res-fin-reports"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [
+      "bank_account_numbers"
+    ],
+    "id": "doc-invoices",
+    "label": "Confidential",
+    "name": "Supplier-invoices-2026-10.zip",
+    "owner_department": "Finance",
+    "resource": "res-fin-invoices"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [
+      "performance_data"
+    ],
+    "id": "doc-hr-review-h2",
+    "label": "Confidential",
+    "name": "Review-cycle-H2.docx",
+    "owner_department": "HR",
+    "resource": "res-hr-reviews"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [
+      "salary_data"
+    ],
+    "id": "doc-comp-bands",
+    "label": "Internal",
+    "name": "Q3-comp-bands.xlsx",
+    "owner_department": "HR",
+    "resource": "res-shared-general"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [
+      "customer_pii"
+    ],
+    "id": "doc-tickets",
+    "label": "Restricted",
+    "name": "tickets-export-2026-10.csv",
+    "owner_department": "Support",
+    "resource": "res-cust-pii"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [
+      "credentials"
+    ],
+    "id": "doc-ir-014",
+    "label": "Restricted",
+    "name": "IR-2026-014.md",
+    "owner_department": "Security",
+    "resource": "res-sec-logs"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [],
+    "id": "doc-holiday",
+    "label": "Internal",
+    "name": "Holiday-calendar-2026.pdf",
+    "owner_department": "IT",
+    "resource": "res-shared-general"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [],
+    "id": "doc-eng-onboarding",
+    "label": "Internal",
+    "name": "Engineering-onboarding.md",
+    "owner_department": "Engineering",
+    "resource": "res-eng-wiki"
+  },
+  {
+    "dlp_scan": {
+      "scanned": "2026-11-05",
+      "scanner": "synthetic-dlp"
+    },
+    "flags": [],
+    "id": "doc-brand",
+    "label": "Public",
+    "name": "Brand-guidelines.pdf",
+    "owner_department": "Marketing",
+    "resource": "res-mkt-assets"
+  }
+]

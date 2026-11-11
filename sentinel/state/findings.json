@@ -1,0 +1,526 @@
+[
+  {
+    "affected_resources": [
+      {
+        "classification": "Restricted",
+        "id": "res-fin-payroll",
+        "name": "Finance Payroll",
+        "path": "\\\\fs01\\Finance\\Payroll",
+        "permission": "Modify"
+      },
+      {
+        "classification": "Confidential",
+        "id": "res-fin-reports",
+        "name": "Finance Board Reports",
+        "path": "\\\\fs01\\Finance\\Board-Reports",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "user:dlevi"
+    ],
+    "evidence": [
+      "EV-3d3b56",
+      "EV-c68ea0",
+      "EV-09f5a6",
+      "EV-d79235",
+      "EV-d09cf7",
+      "EV-c53e22",
+      "EV-4aa7d0",
+      "EV-c928e3"
+    ],
+    "id": "FND-AC001-dlevi",
+    "plan_inputs": {
+      "downloads": [
+        "evt-00098"
+      ],
+      "groups": [
+        "GG-Finance-Payroll",
+        "GG-Finance-Reports"
+      ],
+      "resources": [
+        "res-fin-payroll",
+        "res-fin-reports"
+      ],
+      "user": "dlevi"
+    },
+    "policy": "POL-AC-001",
+    "policy_title": "Access follows the role",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Restricted",
+        "name": "Data sensitivity",
+        "points": 40
+      },
+      {
+        "detail": "Highest permission: Modify",
+        "name": "Privilege level",
+        "points": 10
+      },
+      {
+        "detail": "46 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 20
+      },
+      {
+        "detail": "3 access event(s) after the policy deadline",
+        "name": "Access actually used",
+        "points": 20
+      },
+      {
+        "detail": "1 download or copy event(s)",
+        "name": "Data left the share",
+        "points": 10
+      }
+    ],
+    "risk_score": 100,
+    "severity": "Critical",
+    "status": "open",
+    "subject": {
+      "id": "dlevi",
+      "name": "Dana Levi",
+      "type": "user"
+    },
+    "summary": "Dana Levi moved from Finance to Engineering on 2026-09-14 but is still in 2 Finance group(s). Those groups still grant access to 2 resource(s) (highest classification: Restricted). The 7-day grace period ended 46 day(s) ago, and the access was used 3 time(s) since.",
+    "title": "Stale Finance access after move to Engineering",
+    "violation_since": "2026-09-21"
+  },
+  {
+    "affected_resources": [
+      {
+        "classification": "Restricted",
+        "id": "res-cust-pii",
+        "name": "Customer Data",
+        "path": "\\\\fs01\\Support\\Customer-Data",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-support-summarizer",
+      "user:tweiss"
+    ],
+    "evidence": [
+      "EV-d18dc0",
+      "EV-8c9cf9",
+      "EV-e4975e",
+      "EV-c9f9f3"
+    ],
+    "id": "FND-AI002-svc-ai-support-summarizer",
+    "plan_inputs": {
+      "agent": "svc-ai-support-summarizer",
+      "removals": {
+        "DL-Cust-PII-RO": [
+          "res-cust-pii"
+        ]
+      },
+      "resources": [
+        "res-cust-pii"
+      ]
+    },
+    "policy": "POL-AI-002",
+    "policy_title": "AI agents follow least privilege",
+    "related": [
+      "FND-AC003-tweiss",
+      "FND-AI001-svc-ai-support-summarizer"
+    ],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Restricted",
+        "name": "Data sensitivity",
+        "points": 40
+      },
+      {
+        "detail": "Highest permission: Read",
+        "name": "Privilege level",
+        "points": 5
+      },
+      {
+        "detail": "AI agent acts without a person watching each step",
+        "name": "Autonomous actor",
+        "points": 5
+      },
+      {
+        "detail": "127 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 25
+      },
+      {
+        "detail": "61 access event(s) since the last permission change",
+        "name": "Access actually used",
+        "points": 20
+      }
+    ],
+    "risk_score": 95,
+    "severity": "Critical",
+    "status": "open",
+    "subject": {
+      "id": "svc-ai-support-summarizer",
+      "name": "Support Summarizer Agent",
+      "type": "agent"
+    },
+    "summary": "Support Summarizer Agent can reach 1 resource(s) that policy forbids for AI agents (highest: Restricted). It used that access 61 time(s) since its permissions last changed on 2026-07-02.",
+    "title": "AI agent can read Restricted data",
+    "violation_since": "2026-07-02"
+  },
+  {
+    "affected_resources": [
+      {
+        "classification": "Confidential",
+        "id": "res-hr-reviews",
+        "name": "HR Performance Reviews",
+        "path": "\\\\fs01\\HR\\Performance-Reviews",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "user:ybar"
+    ],
+    "evidence": [
+      "EV-d4fa8f",
+      "EV-3ddf64",
+      "EV-62bbf9",
+      "EV-66ed2f"
+    ],
+    "id": "FND-AC002-ybar",
+    "plan_inputs": {
+      "removals": {
+        "DL-HR-Reviews-RO": [
+          "res-hr-reviews"
+        ]
+      },
+      "resources": [
+        "res-hr-reviews"
+      ],
+      "user": "ybar"
+    },
+    "policy": "POL-AC-002",
+    "policy_title": "Sensitive data stays with its department",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential",
+        "name": "Data sensitivity",
+        "points": 25
+      },
+      {
+        "detail": "Highest permission: Read",
+        "name": "Privilege level",
+        "points": 5
+      },
+      {
+        "detail": "37 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 20
+      },
+      {
+        "detail": "2 access event(s) since the exception expired (2026-09-30)",
+        "name": "Access actually used",
+        "points": 20
+      }
+    ],
+    "risk_score": 70,
+    "severity": "High",
+    "status": "open",
+    "subject": {
+      "id": "ybar",
+      "name": "Yossi Bar",
+      "type": "user"
+    },
+    "summary": "Yossi Bar (Support) can reach 1 protected resource(s) outside the allowed departments, with an exception that has expired. The access was used 2 time(s) since the exception expired (2026-09-30).",
+    "title": "Out-of-department access to Confidential data",
+    "violation_since": "2026-09-30"
+  },
+  {
+    "affected_resources": [
+      {
+        "classification": "Internal",
+        "id": "res-shared-general",
+        "name": "Company Shared Folder",
+        "path": "\\\\fs01\\Shared\\Company-General",
+        "permission": "Modify"
+      }
+    ],
+    "entities": [
+      "document:doc-comp-bands"
+    ],
+    "evidence": [
+      "EV-314c69",
+      "EV-eb82e0",
+      "EV-84e376",
+      "EV-1f9290"
+    ],
+    "id": "FND-DP001-doc-comp-bands",
+    "plan_inputs": {
+      "document": "doc-comp-bands",
+      "issues": [
+        "label_too_low",
+        "location_too_open"
+      ],
+      "label": "Internal",
+      "move_to": "res-hr-comp",
+      "needed": "Confidential",
+      "resource": "res-shared-general"
+    },
+    "policy": "POL-DP-001",
+    "policy_title": "Content is classified and stored by what it contains",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential",
+        "name": "Data sensitivity",
+        "points": 25
+      },
+      {
+        "detail": "Highest permission: Modify",
+        "name": "Privilege level",
+        "points": 10
+      },
+      {
+        "detail": "28 active principal(s) can reach the data",
+        "name": "Exposure breadth",
+        "points": 15
+      },
+      {
+        "detail": "3 access event(s) by people outside the owning department",
+        "name": "Access actually used",
+        "points": 20
+      }
+    ],
+    "risk_score": 70,
+    "severity": "High",
+    "status": "open",
+    "subject": {
+      "id": "doc-comp-bands",
+      "name": "Q3-comp-bands.xlsx",
+      "type": "document"
+    },
+    "summary": "Q3-comp-bands.xlsx contains salary data but is labelled Internal and sits in 'Company Shared Folder' (Internal), where 28 people can reach it (everyone in GG-All-Staff). People outside HR opened it 3 time(s).",
+    "title": "Sensitive document under-classified and over-shared",
+    "violation_since": null
+  },
+  {
+    "affected_resources": [
+      {
+        "classification": "Restricted",
+        "id": "res-cust-pii",
+        "name": "Customer Data",
+        "path": "\\\\fs01\\Support\\Customer-Data",
+        "permission": "Read"
+      },
+      {
+        "classification": "Internal",
+        "id": "res-support-kb",
+        "name": "Support Knowledge Base",
+        "path": "\\\\fs01\\Support\\Knowledge-Base",
+        "permission": "Modify"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-support-summarizer",
+      "user:tweiss"
+    ],
+    "evidence": [
+      "EV-49c668",
+      "EV-26a4b7",
+      "EV-516422",
+      "EV-7b5a52"
+    ],
+    "id": "FND-AI001-svc-ai-support-summarizer",
+    "plan_inputs": {
+      "agent": "svc-ai-support-summarizer",
+      "interim_owner": "lorr",
+      "issues": [
+        "owner_inactive",
+        "review_overdue"
+      ],
+      "owner": "tweiss"
+    },
+    "policy": "POL-AI-001",
+    "policy_title": "Every AI agent has an accountable owner",
+    "related": [
+      "FND-AC003-tweiss",
+      "FND-AI002-svc-ai-support-summarizer"
+    ],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Restricted (weighted x0.5 for governance findings)",
+        "name": "Data reachable by the agent",
+        "points": 20
+      },
+      {
+        "detail": "Owner Tom Weiss left; account disabled on 2026-08-20.",
+        "name": "Governance gap: owner inactive",
+        "points": 30
+      },
+      {
+        "detail": "Last access review 170 days ago (policy: every 90 days).",
+        "name": "Governance gap: review overdue",
+        "points": 5
+      },
+      {
+        "detail": "AI agent acts without a person watching each step",
+        "name": "Autonomous actor",
+        "points": 5
+      }
+    ],
+    "risk_score": 60,
+    "severity": "High",
+    "status": "open",
+    "subject": {
+      "id": "svc-ai-support-summarizer",
+      "name": "Support Summarizer Agent",
+      "type": "agent"
+    },
+    "summary": "Support Summarizer Agent has 2 governance gap(s): Owner Tom Weiss left; account disabled on 2026-08-20. Last access review 170 days ago (policy: every 90 days).",
+    "title": "AI agent without accountable owner or current review",
+    "violation_since": null
+  },
+  {
+    "affected_resources": [
+      {
+        "classification": "Confidential",
+        "id": "res-sales-pipeline",
+        "name": "Sales Pipeline",
+        "path": "\\\\fs01\\Sales\\Pipeline",
+        "permission": "Read"
+      },
+      {
+        "classification": "Internal",
+        "id": "res-support-kb",
+        "name": "Support Knowledge Base",
+        "path": "\\\\fs01\\Support\\Knowledge-Base",
+        "permission": "Modify"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-support-summarizer",
+      "user:tweiss"
+    ],
+    "evidence": [
+      "EV-5474e2",
+      "EV-b14b46",
+      "EV-f85d42",
+      "EV-26a8e4",
+      "EV-45e5d2",
+      "EV-5ec222",
+      "EV-5170dc",
+      "EV-b7d46b"
+    ],
+    "id": "FND-AC003-tweiss",
+    "plan_inputs": {
+      "groups": [
+        "GG-Sales-Leads",
+        "GG-Support-Automation"
+      ],
+      "owned_agents": [
+        "svc-ai-support-summarizer"
+      ],
+      "user": "tweiss"
+    },
+    "policy": "POL-AC-003",
+    "policy_title": "Leavers lose their groups",
+    "related": [
+      "FND-AI001-svc-ai-support-summarizer",
+      "FND-AI002-svc-ai-support-summarizer"
+    ],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential",
+        "name": "Data sensitivity",
+        "points": 25
+      },
+      {
+        "detail": "Highest permission: Modify",
+        "name": "Privilege level",
+        "points": 10
+      },
+      {
+        "detail": "77 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 20
+      },
+      {
+        "detail": "No access events since the account was disabled",
+        "name": "Access actually used",
+        "points": 0
+      },
+      {
+        "detail": "The account cannot sign in, which lowers (but does not remove) the risk",
+        "name": "Mitigation: account disabled",
+        "points": -15
+      }
+    ],
+    "risk_score": 40,
+    "severity": "Medium",
+    "status": "open",
+    "subject": {
+      "id": "tweiss",
+      "name": "Tom Weiss",
+      "type": "user"
+    },
+    "summary": "Tom Weiss left on 2026-08-20. The account is disabled but still belongs to 2 group(s) beyond the baseline, reaching 2 resource(s), and is the owner of 1 active AI agent(s).",
+    "title": "Leaver still in 2 group(s)",
+    "violation_since": "2026-08-21"
+  },
+  {
+    "affected_resources": [
+      {
+        "classification": "Confidential",
+        "id": "res-sales-pipeline",
+        "name": "Sales Pipeline",
+        "path": "\\\\fs01\\Sales\\Pipeline",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-sales-research",
+      "user:rgolan"
+    ],
+    "evidence": [
+      "EV-cea8c1",
+      "EV-7f27e3",
+      "EV-f25df7"
+    ],
+    "id": "FND-AI001-svc-ai-sales-research",
+    "plan_inputs": {
+      "agent": "svc-ai-sales-research",
+      "interim_owner": null,
+      "issues": [
+        "review_overdue"
+      ],
+      "owner": "rgolan"
+    },
+    "policy": "POL-AI-001",
+    "policy_title": "Every AI agent has an accountable owner",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential (weighted x0.5 for governance findings)",
+        "name": "Data reachable by the agent",
+        "points": 13
+      },
+      {
+        "detail": "Last access review 129 days ago (policy: every 90 days).",
+        "name": "Governance gap: review overdue",
+        "points": 5
+      },
+      {
+        "detail": "AI agent acts without a person watching each step",
+        "name": "Autonomous actor",
+        "points": 5
+      }
+    ],
+    "risk_score": 23,
+    "severity": "Low",
+    "status": "open",
+    "subject": {
+      "id": "svc-ai-sales-research",
+      "name": "Sales Research Agent",
+      "type": "agent"
+    },
+    "summary": "Sales Research Agent has 1 governance gap(s): Last access review 129 days ago (policy: every 90 days).",
+    "title": "AI agent review overdue",
+    "violation_since": null
+  }
+]

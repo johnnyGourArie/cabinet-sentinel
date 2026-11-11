@@ -1,0 +1,2090 @@
+[
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00001",
+    "principal": "ahalevi",
+    "resource": "res-mkt-assets",
+    "ts": "2026-09-01T08:36:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-board-q3",
+    "id": "evt-00002",
+    "principal": "nbarak",
+    "resource": "res-fin-reports",
+    "ts": "2026-09-01T16:48:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-brand",
+    "id": "evt-00003",
+    "principal": "lmeir",
+    "resource": "res-mkt-assets",
+    "ts": "2026-09-01T17:54:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-holiday",
+    "id": "evt-00004",
+    "principal": "gamar",
+    "resource": "res-shared-general",
+    "ts": "2026-09-02T08:03:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-payroll-q3",
+    "id": "evt-00005",
+    "principal": "dlevi",
+    "resource": "res-fin-payroll",
+    "ts": "2026-09-02T09:20:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00006",
+    "principal": "ykatz",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-02T09:24:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00007",
+    "principal": "ykatz",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-02T16:34:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00008",
+    "principal": "sbenzvi",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-02T17:13:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00009",
+    "principal": "dsegal",
+    "resource": "res-support-kb",
+    "ts": "2026-09-03T08:23:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00010",
+    "principal": "tshapira",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-03T13:16:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00011",
+    "principal": "lorr",
+    "resource": "res-support-kb",
+    "ts": "2026-09-03T16:23:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-holiday",
+    "id": "evt-00012",
+    "principal": "gamar",
+    "resource": "res-shared-general",
+    "ts": "2026-09-03T17:58:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00013",
+    "principal": "mfarah",
+    "resource": "res-support-kb",
+    "ts": "2026-09-04T10:14:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00014",
+    "principal": "ahalevi",
+    "resource": "res-mkt-assets",
+    "ts": "2026-09-04T11:08:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00015",
+    "principal": "mfarah",
+    "resource": "res-support-kb",
+    "ts": "2026-09-04T13:02:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00016",
+    "principal": "nbarak",
+    "resource": "res-fin-reports",
+    "ts": "2026-09-04T13:46:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00017",
+    "principal": "lmeir",
+    "resource": "res-mkt-assets",
+    "ts": "2026-09-05T15:06:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00018",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-06T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00019",
+    "principal": "rgolan",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-06T08:49:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00020",
+    "principal": "ohaddad",
+    "resource": "res-support-kb",
+    "ts": "2026-09-06T13:10:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00021",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-07T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00022",
+    "principal": "ohaddad",
+    "resource": "res-support-kb",
+    "ts": "2026-09-07T08:06:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00023",
+    "principal": "ahalevi",
+    "resource": "res-mkt-assets",
+    "ts": "2026-09-07T10:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00024",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-08T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00025",
+    "principal": "akedem",
+    "resource": "res-hr-general",
+    "ts": "2026-09-08T12:40:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00026",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-09T02:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-payroll-q3",
+    "id": "evt-00027",
+    "principal": "dlevi",
+    "resource": "res-fin-payroll",
+    "ts": "2026-09-09T11:05:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00028",
+    "principal": "npeled",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-09T13:50:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00029",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-10T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00030",
+    "principal": "tshapira",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-10T12:14:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00031",
+    "principal": "ybar",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-10T13:30:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00032",
+    "principal": "rgolan",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-10T14:03:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00033",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-11T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00034",
+    "principal": "lorr",
+    "resource": "res-support-kb",
+    "ts": "2026-09-11T08:30:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-board-q3",
+    "id": "evt-00035",
+    "principal": "ocohen",
+    "resource": "res-fin-reports",
+    "ts": "2026-09-11T09:43:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00036",
+    "principal": "tshapira",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-11T10:45:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00037",
+    "principal": "hshani",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-11T17:47:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00038",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-12T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00039",
+    "principal": "rgolan",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-12T07:51:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00040",
+    "principal": "rgolan",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-12T08:02:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00041",
+    "principal": "nlevy",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-12T16:04:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00042",
+    "principal": "tshapira",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-12T16:55:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00043",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-13T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00044",
+    "principal": "hshani",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-13T07:18:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-board-q3",
+    "id": "evt-00045",
+    "principal": "nbarak",
+    "resource": "res-fin-reports",
+    "ts": "2026-09-13T15:22:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00046",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-14T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00047",
+    "principal": "kperez",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-14T09:09:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-brand",
+    "id": "evt-00048",
+    "principal": "lmeir",
+    "resource": "res-mkt-assets",
+    "ts": "2026-09-14T16:02:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00049",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-15T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00050",
+    "principal": "hshani",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-15T09:12:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00051",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-16T02:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-ir-014",
+    "id": "evt-00052",
+    "principal": "sbenzvi",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-16T15:33:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00053",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-17T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00054",
+    "principal": "sbenzvi",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-17T10:36:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00055",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-18T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00056",
+    "principal": "sdayan",
+    "resource": "res-fin-invoices",
+    "ts": "2026-09-18T07:08:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00057",
+    "principal": "gavni",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-18T13:51:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00058",
+    "principal": "ybar",
+    "resource": "res-support-kb",
+    "ts": "2026-09-18T15:57:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00059",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-19T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00060",
+    "principal": "ohaddad",
+    "resource": "res-support-kb",
+    "ts": "2026-09-19T13:23:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00061",
+    "principal": "eazulay",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-19T16:36:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00062",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-20T02:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-comp-bands",
+    "id": "evt-00063",
+    "principal": "ykatz",
+    "resource": "res-shared-general",
+    "ts": "2026-09-20T09:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00064",
+    "principal": "nlevy",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-20T10:26:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00065",
+    "principal": "kperez",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-20T11:49:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00066",
+    "principal": "kperez",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-09-20T12:53:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-holiday",
+    "id": "evt-00067",
+    "principal": "gamar",
+    "resource": "res-shared-general",
+    "ts": "2026-09-20T16:51:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00068",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-21T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00069",
+    "principal": "mfarah",
+    "resource": "res-support-kb",
+    "ts": "2026-09-21T11:40:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00070",
+    "principal": "sbenzvi",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-21T12:48:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00071",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-22T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00072",
+    "principal": "dlevi",
+    "resource": "res-fin-reports",
+    "ts": "2026-09-22T10:41:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00073",
+    "principal": "imizrahi",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-22T12:28:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00074",
+    "principal": "ahalevi",
+    "resource": "res-mkt-assets",
+    "ts": "2026-09-22T12:56:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00075",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-23T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00076",
+    "principal": "ybar",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-23T15:19:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00077",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-24T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00078",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-25T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00079",
+    "principal": "sbenzvi",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-25T07:53:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00080",
+    "principal": "dsegal",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-25T11:55:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-ir-014",
+    "id": "evt-00081",
+    "principal": "sbenzvi",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-25T15:50:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00082",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-26T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00083",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-27T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00084",
+    "principal": "sdayan",
+    "resource": "res-fin-invoices",
+    "ts": "2026-09-27T08:20:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00085",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-28T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00086",
+    "principal": "ykatz",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-28T10:51:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00087",
+    "principal": "ykatz",
+    "resource": "res-hr-reviews",
+    "ts": "2026-09-28T15:15:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00088",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-29T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-payroll-q3",
+    "id": "evt-00089",
+    "principal": "mgreen",
+    "resource": "res-fin-payroll",
+    "ts": "2026-09-29T09:19:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00090",
+    "principal": "npeled",
+    "resource": "res-sec-logs",
+    "ts": "2026-09-29T12:16:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00091",
+    "principal": "imizrahi",
+    "resource": "res-eng-wiki",
+    "ts": "2026-09-29T12:24:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00092",
+    "principal": "ykatz",
+    "resource": "res-hr-comp",
+    "ts": "2026-09-29T16:01:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00093",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-09-30T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00094",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-01T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00095",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-01T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00096",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-02T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00097",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-02T03:00:00Z"
+  },
+  {
+    "action": "download",
+    "document": "doc-payroll-q3",
+    "id": "evt-00098",
+    "principal": "dlevi",
+    "resource": "res-fin-payroll",
+    "ts": "2026-10-02T09:14:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00099",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-03T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00100",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-03T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00101",
+    "principal": "imizrahi",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-03T08:14:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00102",
+    "principal": "mfarah",
+    "resource": "res-support-kb",
+    "ts": "2026-10-03T12:04:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00103",
+    "principal": "ybar",
+    "resource": "res-support-kb",
+    "ts": "2026-10-03T12:25:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00104",
+    "principal": "nlevy",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-03T12:28:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00105",
+    "principal": "sdayan",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-03T13:20:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-holiday",
+    "id": "evt-00106",
+    "principal": "gamar",
+    "resource": "res-shared-general",
+    "ts": "2026-10-03T17:43:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00107",
+    "principal": "npeled",
+    "resource": "res-sec-logs",
+    "ts": "2026-10-03T17:54:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00108",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-04T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00109",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-04T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00110",
+    "principal": "ybar",
+    "resource": "res-hr-reviews",
+    "ts": "2026-10-04T08:50:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00111",
+    "principal": "ocohen",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-04T16:27:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00112",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-05T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00113",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-05T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00114",
+    "principal": "npeled",
+    "resource": "res-sec-logs",
+    "ts": "2026-10-05T08:07:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00115",
+    "principal": "nlevy",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-05T17:50:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00116",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-06T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00117",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-06T03:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00118",
+    "principal": "gavni",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-06T08:48:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00119",
+    "principal": "rgolan",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-06T14:28:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00120",
+    "principal": "mfarah",
+    "resource": "res-support-kb",
+    "ts": "2026-10-06T15:45:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00121",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-07T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00122",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-07T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00123",
+    "principal": "rtal",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-07T11:34:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00124",
+    "principal": "ybar",
+    "resource": "res-support-kb",
+    "ts": "2026-10-07T16:13:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00125",
+    "principal": "sdayan",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-07T17:54:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00126",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-08T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00127",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-08T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00128",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-09T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00129",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-09T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00130",
+    "principal": "ocohen",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-09T12:50:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00131",
+    "principal": "hshani",
+    "resource": "res-hr-comp",
+    "ts": "2026-10-09T17:40:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00132",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-10T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00133",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-10T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00134",
+    "principal": "rkatz",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-10T10:15:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-board-q3",
+    "id": "evt-00135",
+    "principal": "rtal",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-10T13:03:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00136",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-11T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00137",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-11T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00138",
+    "principal": "akedem",
+    "resource": "res-hr-general",
+    "ts": "2026-10-11T07:28:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00139",
+    "principal": "gavni",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-11T09:26:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00140",
+    "principal": "hshani",
+    "resource": "res-hr-reviews",
+    "ts": "2026-10-11T12:18:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00141",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-12T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00142",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-12T03:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00143",
+    "principal": "dlevi",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-12T10:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-comp-bands",
+    "id": "evt-00144",
+    "principal": "nlevy",
+    "resource": "res-shared-general",
+    "ts": "2026-10-12T16:25:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00145",
+    "principal": "ahalevi",
+    "resource": "res-mkt-assets",
+    "ts": "2026-10-12T17:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00146",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-13T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00147",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-13T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00148",
+    "principal": "imizrahi",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-13T07:38:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00149",
+    "principal": "ohaddad",
+    "resource": "res-support-kb",
+    "ts": "2026-10-13T10:31:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00150",
+    "principal": "ohaddad",
+    "resource": "res-support-kb",
+    "ts": "2026-10-13T11:47:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-invoices",
+    "id": "evt-00151",
+    "principal": "nbarak",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-13T17:44:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00152",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-14T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00153",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-14T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00154",
+    "principal": "hshani",
+    "resource": "res-hr-comp",
+    "ts": "2026-10-14T07:41:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00155",
+    "principal": "nlevy",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-14T17:08:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00156",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-15T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00157",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-15T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00158",
+    "principal": "dsegal",
+    "resource": "res-support-kb",
+    "ts": "2026-10-15T13:28:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00159",
+    "principal": "gavni",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-15T16:58:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00160",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-16T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00161",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-16T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00162",
+    "principal": "lmeir",
+    "resource": "res-mkt-assets",
+    "ts": "2026-10-16T14:11:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00163",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-17T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00164",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-17T03:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00165",
+    "principal": "akedem",
+    "resource": "res-hr-general",
+    "ts": "2026-10-17T08:10:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00166",
+    "principal": "eazulay",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-17T13:29:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-payroll-q3",
+    "id": "evt-00167",
+    "principal": "mgreen",
+    "resource": "res-fin-payroll",
+    "ts": "2026-10-17T13:30:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00168",
+    "principal": "kperez",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-17T14:29:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00169",
+    "principal": "lmeir",
+    "resource": "res-mkt-assets",
+    "ts": "2026-10-17T15:29:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00170",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-18T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00171",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-18T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00172",
+    "principal": "eazulay",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-18T08:02:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00173",
+    "principal": "ocohen",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-18T08:30:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00174",
+    "principal": "lorr",
+    "resource": "res-support-kb",
+    "ts": "2026-10-18T10:25:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-holiday",
+    "id": "evt-00175",
+    "principal": "gamar",
+    "resource": "res-shared-general",
+    "ts": "2026-10-18T11:08:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-hr-review-h2",
+    "id": "evt-00176",
+    "principal": "ybar",
+    "resource": "res-hr-reviews",
+    "ts": "2026-10-18T14:12:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00177",
+    "principal": "nbarak",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-18T17:15:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00178",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-19T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00179",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-19T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00180",
+    "principal": "ocohen",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-19T09:20:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00181",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-20T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00182",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-20T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-payroll-q3",
+    "id": "evt-00183",
+    "principal": "mgreen",
+    "resource": "res-fin-payroll",
+    "ts": "2026-10-20T10:55:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00184",
+    "principal": "lmeir",
+    "resource": "res-mkt-assets",
+    "ts": "2026-10-20T11:05:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00185",
+    "principal": "kperez",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-20T15:50:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00186",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-21T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00187",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-21T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00188",
+    "principal": "akedem",
+    "resource": "res-hr-general",
+    "ts": "2026-10-21T14:14:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00189",
+    "principal": "lorr",
+    "resource": "res-support-kb",
+    "ts": "2026-10-21T14:55:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-payroll-q3",
+    "id": "evt-00190",
+    "principal": "dlevi",
+    "resource": "res-fin-payroll",
+    "ts": "2026-10-21T15:03:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00191",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-22T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00192",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-22T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00193",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-23T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00194",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-23T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00195",
+    "principal": "ykatz",
+    "resource": "res-hr-comp",
+    "ts": "2026-10-23T11:28:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00196",
+    "principal": "lorr",
+    "resource": "res-support-kb",
+    "ts": "2026-10-23T13:07:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00197",
+    "principal": "lorr",
+    "resource": "res-support-kb",
+    "ts": "2026-10-23T13:12:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00198",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-24T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00199",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-24T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00200",
+    "principal": "akedem",
+    "resource": "res-hr-general",
+    "ts": "2026-10-24T09:44:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00201",
+    "principal": "nlevy",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-24T16:14:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00202",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-25T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00203",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-25T03:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00204",
+    "principal": "akedem",
+    "resource": "res-hr-general",
+    "ts": "2026-10-25T11:14:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00205",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-26T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00206",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-26T03:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-holiday",
+    "id": "evt-00207",
+    "principal": "gamar",
+    "resource": "res-shared-general",
+    "ts": "2026-10-26T09:20:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00208",
+    "principal": "imizrahi",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-26T11:46:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00209",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-27T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00210",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-27T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00211",
+    "principal": "ybar",
+    "resource": "res-support-kb",
+    "ts": "2026-10-27T17:34:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00212",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-28T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00213",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-28T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00214",
+    "principal": "eazulay",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-28T08:45:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00215",
+    "principal": "npeled",
+    "resource": "res-sec-logs",
+    "ts": "2026-10-28T11:52:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00216",
+    "principal": "nbarak",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-28T14:12:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00217",
+    "principal": "ohaddad",
+    "resource": "res-support-kb",
+    "ts": "2026-10-28T16:12:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00218",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-29T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00219",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-29T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-payroll-q3",
+    "id": "evt-00220",
+    "principal": "mgreen",
+    "resource": "res-fin-payroll",
+    "ts": "2026-10-29T08:10:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00221",
+    "principal": "dsegal",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-29T08:38:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00222",
+    "principal": "rgolan",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-29T12:58:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00223",
+    "principal": "mfarah",
+    "resource": "res-support-kb",
+    "ts": "2026-10-29T14:13:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-board-q3",
+    "id": "evt-00224",
+    "principal": "rtal",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-29T17:59:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00225",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-30T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00226",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-30T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00227",
+    "principal": "rtal",
+    "resource": "res-fin-reports",
+    "ts": "2026-10-30T07:58:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00228",
+    "principal": "ybar",
+    "resource": "res-support-kb",
+    "ts": "2026-10-30T10:16:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00229",
+    "principal": "kperez",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-30T11:49:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-ir-014",
+    "id": "evt-00230",
+    "principal": "npeled",
+    "resource": "res-sec-logs",
+    "ts": "2026-10-30T12:24:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-comp-bands",
+    "id": "evt-00231",
+    "principal": "gavni",
+    "resource": "res-shared-general",
+    "ts": "2026-10-30T12:40:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00232",
+    "principal": "gavni",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-30T15:44:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00233",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-31T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00234",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-10-31T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00235",
+    "principal": "dsegal",
+    "resource": "res-cust-pii",
+    "ts": "2026-10-31T07:30:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00236",
+    "principal": "imizrahi",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-31T10:59:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00237",
+    "principal": "eazulay",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-10-31T12:01:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00238",
+    "principal": "tshapira",
+    "resource": "res-eng-wiki",
+    "ts": "2026-10-31T13:52:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-payroll-q3",
+    "id": "evt-00239",
+    "principal": "mgreen",
+    "resource": "res-fin-payroll",
+    "ts": "2026-10-31T17:33:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00240",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-11-01T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00241",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-11-01T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-board-q3",
+    "id": "evt-00242",
+    "principal": "rtal",
+    "resource": "res-fin-reports",
+    "ts": "2026-11-01T08:32:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00243",
+    "principal": "gavni",
+    "resource": "res-eng-wiki",
+    "ts": "2026-11-01T13:30:00Z"
+  },
+  {
+    "action": "modify",
+    "document": null,
+    "id": "evt-00244",
+    "principal": "eazulay",
+    "resource": "res-sales-pipeline",
+    "ts": "2026-11-01T13:46:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00245",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-11-02T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00246",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-11-02T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-comp-bands",
+    "id": "evt-00247",
+    "principal": "tshapira",
+    "resource": "res-shared-general",
+    "ts": "2026-11-02T09:55:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00248",
+    "principal": "sdayan",
+    "resource": "res-fin-invoices",
+    "ts": "2026-11-02T13:42:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00249",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-11-03T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00250",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-11-03T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-payroll-q3",
+    "id": "evt-00251",
+    "principal": "mgreen",
+    "resource": "res-fin-payroll",
+    "ts": "2026-11-03T08:43:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00252",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-11-04T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00253",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-11-04T03:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-eng-onboarding",
+    "id": "evt-00254",
+    "principal": "tshapira",
+    "resource": "res-eng-wiki",
+    "ts": "2026-11-04T08:46:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-brand",
+    "id": "evt-00255",
+    "principal": "ahalevi",
+    "resource": "res-mkt-assets",
+    "ts": "2026-11-04T10:04:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00256",
+    "principal": "sdayan",
+    "resource": "res-fin-invoices",
+    "ts": "2026-11-04T10:35:00Z"
+  },
+  {
+    "action": "read",
+    "document": null,
+    "id": "evt-00257",
+    "principal": "dsegal",
+    "resource": "res-support-kb",
+    "ts": "2026-11-04T16:22:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-board-q3",
+    "id": "evt-00258",
+    "principal": "ocohen",
+    "resource": "res-fin-reports",
+    "ts": "2026-11-04T17:39:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-tickets",
+    "id": "evt-00259",
+    "principal": "svc-ai-support-summarizer",
+    "resource": "res-cust-pii",
+    "ts": "2026-11-05T02:00:00Z"
+  },
+  {
+    "action": "read",
+    "document": "doc-invoices",
+    "id": "evt-00260",
+    "principal": "svc-ai-invoice-triage",
+    "resource": "res-fin-invoices",
+    "ts": "2026-11-05T03:00:00Z"
+  },
+  {
+    "action": "modify",
+    "document": "doc-board-q3",
+    "id": "evt-00261",
+    "principal": "rtal",
+    "resource": "res-fin-reports",
+    "ts": "2026-11-05T08:23:00Z"
+  }
+]

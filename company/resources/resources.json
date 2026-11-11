@@ -1,0 +1,257 @@
+[
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-Fin-Payroll-RW"
+      }
+    ],
+    "allowed_departments": [
+      "Finance"
+    ],
+    "classification": "Restricted",
+    "data_owner": "rtal",
+    "id": "res-fin-payroll",
+    "name": "Finance Payroll",
+    "owner_department": "Finance",
+    "path": "\\\\fs01\\Finance\\Payroll"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Read",
+        "principal": "DL-Fin-Reports-RO"
+      }
+    ],
+    "allowed_departments": [
+      "Finance",
+      "Executive"
+    ],
+    "classification": "Confidential",
+    "data_owner": "rtal",
+    "id": "res-fin-reports",
+    "name": "Finance Board Reports",
+    "owner_department": "Finance",
+    "path": "\\\\fs01\\Finance\\Board-Reports"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Read",
+        "principal": "DL-Fin-Invoices-RO"
+      }
+    ],
+    "allowed_departments": [
+      "Finance"
+    ],
+    "classification": "Confidential",
+    "data_owner": "rtal",
+    "id": "res-fin-invoices",
+    "name": "Finance Invoices",
+    "owner_department": "Finance",
+    "path": "\\\\fs01\\Finance\\Invoices"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-HR-General-RW"
+      },
+      {
+        "permission": "Read",
+        "principal": "GG-All-Staff"
+      }
+    ],
+    "allowed_departments": [
+      "HR"
+    ],
+    "classification": "Internal",
+    "data_owner": "hshani",
+    "id": "res-hr-general",
+    "name": "HR General",
+    "owner_department": "HR",
+    "path": "\\\\fs01\\HR\\General"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Read",
+        "principal": "DL-HR-Reviews-RO"
+      }
+    ],
+    "allowed_departments": [
+      "HR"
+    ],
+    "classification": "Confidential",
+    "data_owner": "hshani",
+    "id": "res-hr-reviews",
+    "name": "HR Performance Reviews",
+    "owner_department": "HR",
+    "path": "\\\\fs01\\HR\\Performance-Reviews"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-HR-Comp-RW"
+      }
+    ],
+    "allowed_departments": [
+      "HR"
+    ],
+    "classification": "Confidential",
+    "data_owner": "hshani",
+    "id": "res-hr-comp",
+    "name": "HR Compensation",
+    "owner_department": "HR",
+    "path": "\\\\fs01\\HR\\Compensation"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-Eng-Wiki-RW"
+      },
+      {
+        "permission": "Read",
+        "principal": "GG-All-Staff"
+      }
+    ],
+    "allowed_departments": [
+      "Engineering"
+    ],
+    "classification": "Internal",
+    "data_owner": "imizrahi",
+    "id": "res-eng-wiki",
+    "name": "Engineering Wiki",
+    "owner_department": "Engineering",
+    "path": "\\\\fs01\\Engineering\\Wiki"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Read",
+        "principal": "DL-Sales-Pipeline-RO"
+      }
+    ],
+    "allowed_departments": [
+      "Sales"
+    ],
+    "classification": "Confidential",
+    "data_owner": "rgolan",
+    "id": "res-sales-pipeline",
+    "name": "Sales Pipeline",
+    "owner_department": "Sales",
+    "path": "\\\\fs01\\Sales\\Pipeline"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-Support-KB-RW"
+      },
+      {
+        "permission": "Read",
+        "principal": "GG-All-Staff"
+      }
+    ],
+    "allowed_departments": [
+      "Support"
+    ],
+    "classification": "Internal",
+    "data_owner": "lorr",
+    "id": "res-support-kb",
+    "name": "Support Knowledge Base",
+    "owner_department": "Support",
+    "path": "\\\\fs01\\Support\\Knowledge-Base"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Read",
+        "principal": "DL-Cust-PII-RO"
+      }
+    ],
+    "allowed_departments": [
+      "Support"
+    ],
+    "classification": "Restricted",
+    "data_owner": "lorr",
+    "id": "res-cust-pii",
+    "name": "Customer Data",
+    "owner_department": "Support",
+    "path": "\\\\fs01\\Support\\Customer-Data"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-Sec-Logs-RW"
+      }
+    ],
+    "allowed_departments": [
+      "Security"
+    ],
+    "classification": "Restricted",
+    "data_owner": "npeled",
+    "id": "res-sec-logs",
+    "name": "Security Incident Logs",
+    "owner_department": "Security",
+    "path": "\\\\fs01\\Security\\Incident-Logs"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-Mkt-Assets-RW"
+      },
+      {
+        "permission": "Read",
+        "principal": "GG-All-Staff"
+      }
+    ],
+    "allowed_departments": [
+      "Marketing"
+    ],
+    "classification": "Public",
+    "data_owner": "ahalevi",
+    "id": "res-mkt-assets",
+    "name": "Marketing Brand Assets",
+    "owner_department": "Marketing",
+    "path": "\\\\fs01\\Marketing\\Brand-Assets"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "GG-All-Staff"
+      }
+    ],
+    "allowed_departments": [
+      "IT"
+    ],
+    "classification": "Internal",
+    "data_owner": "gamar",
+    "id": "res-shared-general",
+    "name": "Company Shared Folder",
+    "owner_department": "IT",
+    "path": "\\\\fs01\\Shared\\Company-General"
+  },
+  {
+    "acl": [
+      {
+        "permission": "Modify",
+        "principal": "DL-Web-Public-RW"
+      }
+    ],
+    "allowed_departments": [
+      "Marketing"
+    ],
+    "classification": "Public",
+    "data_owner": "ahalevi",
+    "id": "res-public-site",
+    "name": "Public Website Content",
+    "owner_department": "Marketing",
+    "path": "\\\\fs01\\Web\\Public-Content"
+  }
+]

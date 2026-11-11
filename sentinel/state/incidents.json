@@ -1,0 +1,17 @@
+[
+  {
+    "findings": [
+      "FND-AC003-tweiss",
+      "FND-AI001-svc-ai-support-summarizer",
+      "FND-AI002-svc-ai-support-summarizer"
+    ],
+    "headline": "3 linked findings around Support Summarizer Agent, Tom Weiss",
+    "id": "INC-ec9f62",
+    "risk_score": 95,
+    "severity": "Critical",
+    "subjects": [
+      "Support Summarizer Agent",
+      "Tom Weiss"
+    ]
+  }
+]

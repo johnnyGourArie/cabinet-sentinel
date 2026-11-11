@@ -1,0 +1,140 @@
+{
+  "actions": [
+    {
+      "document": "doc-comp-bands",
+      "from": "Internal",
+      "inverse": {
+        "document": "doc-comp-bands",
+        "from": "Confidential",
+        "to": "Internal",
+        "type": "set_classification"
+      },
+      "to": "Confidential",
+      "type": "set_classification",
+      "why": "The content requires at least Confidential."
+    },
+    {
+      "document": "doc-comp-bands",
+      "from": "res-shared-general",
+      "inverse": {
+        "document": "doc-comp-bands",
+        "from": "res-hr-comp",
+        "to": "res-shared-general",
+        "type": "move_document"
+      },
+      "to": "res-hr-comp",
+      "type": "move_document",
+      "why": "Move to the lowest-classified location owned by HR that meets Confidential."
+    }
+  ],
+  "approval_requirement": {
+    "max_classification": "Confidential",
+    "owner_departments": [
+      "HR",
+      "IT"
+    ],
+    "roles_any_of": [
+      "security-admin",
+      "data-owner",
+      "it-admin"
+    ]
+  },
+  "created_at": "2026-11-11T11:39:19Z",
+  "eligible_approvers": [
+    "npeled",
+    "hshani",
+    "gamar"
+  ],
+  "excluded_approvers": [
+    {
+      "id": "rtal",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "lorr",
+      "reason": "Does not own the affected department's data"
+    }
+  ],
+  "expected": {
+    "collateral": [],
+    "removes_access": [],
+    "retains_access": []
+  },
+  "finding_id": "FND-DP001-doc-comp-bands",
+  "finding_snapshot": {
+    "affected_resources": [
+      {
+        "classification": "Internal",
+        "id": "res-shared-general",
+        "name": "Company Shared Folder",
+        "path": "\\\\fs01\\Shared\\Company-General",
+        "permission": "Modify"
+      }
+    ],
+    "entities": [
+      "document:doc-comp-bands"
+    ],
+    "evidence": [
+      "EV-314c69",
+      "EV-eb82e0",
+      "EV-84e376",
+      "EV-1f9290"
+    ],
+    "id": "FND-DP001-doc-comp-bands",
+    "plan_inputs": {
+      "document": "doc-comp-bands",
+      "issues": [
+        "label_too_low",
+        "location_too_open"
+      ],
+      "label": "Internal",
+      "move_to": "res-hr-comp",
+      "needed": "Confidential",
+      "resource": "res-shared-general"
+    },
+    "policy": "POL-DP-001",
+    "policy_title": "Content is classified and stored by what it contains",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential",
+        "name": "Data sensitivity",
+        "points": 25
+      },
+      {
+        "detail": "Highest permission: Modify",
+        "name": "Privilege level",
+        "points": 10
+      },
+      {
+        "detail": "28 active principal(s) can reach the data",
+        "name": "Exposure breadth",
+        "points": 15
+      },
+      {
+        "detail": "3 access event(s) by people outside the owning department",
+        "name": "Access actually used",
+        "points": 20
+      }
+    ],
+    "risk_score": 70,
+    "severity": "High",
+    "status": "open",
+    "subject": {
+      "id": "doc-comp-bands",
+      "name": "Q3-comp-bands.xlsx",
+      "type": "document"
+    },
+    "summary": "Q3-comp-bands.xlsx contains salary data but is labelled Internal and sits in 'Company Shared Folder' (Internal), where 28 people can reach it (everyone in GG-All-Staff). People outside HR opened it 3 time(s).",
+    "title": "Sensitive document under-classified and over-shared",
+    "violation_since": null
+  },
+  "manual_steps": [
+    "Check who outside HR opened the file (see usage evidence) and tell the data owner."
+  ],
+  "plan_hash": "38523d2a5777ef54d95133f82b10dec6d3495d624f76c4f988a895583a082e8d",
+  "policy": "POL-DP-001",
+  "resolves": [],
+  "status": "executable",
+  "title": "Sensitive document under-classified and over-shared"
+}

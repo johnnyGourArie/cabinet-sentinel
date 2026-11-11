@@ -1,0 +1,186 @@
+{
+  "actions": [
+    {
+      "group": "GG-Sales-Leads",
+      "inverse": {
+        "group": "GG-Sales-Leads",
+        "member": "tweiss",
+        "type": "add_group_member"
+      },
+      "member": "tweiss",
+      "type": "remove_group_member",
+      "why": "Account belongs to someone who has left (POL-AC-003)."
+    },
+    {
+      "group": "GG-Support-Automation",
+      "inverse": {
+        "group": "GG-Support-Automation",
+        "member": "tweiss",
+        "type": "add_group_member"
+      },
+      "member": "tweiss",
+      "type": "remove_group_member",
+      "why": "Account belongs to someone who has left (POL-AC-003)."
+    }
+  ],
+  "approval_requirement": {
+    "max_classification": "Confidential",
+    "owner_departments": [
+      "Sales",
+      "Support"
+    ],
+    "roles_any_of": [
+      "security-admin",
+      "data-owner",
+      "it-admin"
+    ]
+  },
+  "created_at": "2026-11-11T11:39:19Z",
+  "eligible_approvers": [
+    "npeled",
+    "lorr",
+    "gamar"
+  ],
+  "excluded_approvers": [
+    {
+      "id": "rtal",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "hshani",
+      "reason": "Does not own the affected department's data"
+    }
+  ],
+  "expected": {
+    "collateral": [],
+    "removes_access": [
+      {
+        "principal": "tweiss",
+        "resource": "res-sales-pipeline"
+      }
+    ],
+    "retains_access": [
+      {
+        "at_least": "Read",
+        "principal": "tweiss",
+        "resource": "res-eng-wiki"
+      },
+      {
+        "at_least": "Read",
+        "principal": "tweiss",
+        "resource": "res-hr-general"
+      },
+      {
+        "at_least": "Read",
+        "principal": "tweiss",
+        "resource": "res-mkt-assets"
+      },
+      {
+        "at_least": "Modify",
+        "principal": "tweiss",
+        "resource": "res-shared-general"
+      },
+      {
+        "at_least": "Read",
+        "principal": "tweiss",
+        "resource": "res-support-kb"
+      }
+    ]
+  },
+  "finding_id": "FND-AC003-tweiss",
+  "finding_snapshot": {
+    "affected_resources": [
+      {
+        "classification": "Confidential",
+        "id": "res-sales-pipeline",
+        "name": "Sales Pipeline",
+        "path": "\\\\fs01\\Sales\\Pipeline",
+        "permission": "Read"
+      },
+      {
+        "classification": "Internal",
+        "id": "res-support-kb",
+        "name": "Support Knowledge Base",
+        "path": "\\\\fs01\\Support\\Knowledge-Base",
+        "permission": "Modify"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-support-summarizer",
+      "user:tweiss"
+    ],
+    "evidence": [
+      "EV-5474e2",
+      "EV-b14b46",
+      "EV-f85d42",
+      "EV-26a8e4",
+      "EV-45e5d2",
+      "EV-5ec222",
+      "EV-5170dc",
+      "EV-b7d46b"
+    ],
+    "id": "FND-AC003-tweiss",
+    "plan_inputs": {
+      "groups": [
+        "GG-Sales-Leads",
+        "GG-Support-Automation"
+      ],
+      "owned_agents": [
+        "svc-ai-support-summarizer"
+      ],
+      "user": "tweiss"
+    },
+    "policy": "POL-AC-003",
+    "policy_title": "Leavers lose their groups",
+    "related": [
+      "FND-AI001-svc-ai-support-summarizer",
+      "FND-AI002-svc-ai-support-summarizer"
+    ],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential",
+        "name": "Data sensitivity",
+        "points": 25
+      },
+      {
+        "detail": "Highest permission: Modify",
+        "name": "Privilege level",
+        "points": 10
+      },
+      {
+        "detail": "77 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 20
+      },
+      {
+        "detail": "No access events since the account was disabled",
+        "name": "Access actually used",
+        "points": 0
+      },
+      {
+        "detail": "The account cannot sign in, which lowers (but does not remove) the risk",
+        "name": "Mitigation: account disabled",
+        "points": -15
+      }
+    ],
+    "risk_score": 40,
+    "severity": "Medium",
+    "status": "open",
+    "subject": {
+      "id": "tweiss",
+      "name": "Tom Weiss",
+      "type": "user"
+    },
+    "summary": "Tom Weiss left on 2026-08-20. The account is disabled but still belongs to 2 group(s) beyond the baseline, reaching 2 resource(s), and is the owner of 1 active AI agent(s).",
+    "title": "Leaver still in 2 group(s)",
+    "violation_since": "2026-08-21"
+  },
+  "manual_steps": [
+    "Reassign ownership of AI agent svc-ai-support-summarizer (see FND-AI001-svc-ai-support-summarizer) before the owner's access is fully removed."
+  ],
+  "plan_hash": "06ebff733775708a22d5e7390740a3ae1d8353befdc0721a7881d1ff0bd8d4d8",
+  "policy": "POL-AC-003",
+  "resolves": [],
+  "status": "executable",
+  "title": "Leaver still in 2 group(s)"
+}

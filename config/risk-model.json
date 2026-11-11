@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "description": "Points per named risk factor. Edit these numbers to match your organisation's risk appetite. The engine never changes them.",
+  "classification_points": { "Public": 0, "Internal": 10, "Confidential": 25, "Restricted": 40 },
+  "permission_points": { "Read": 5, "Modify": 10, "FullControl": 15 },
+  "age_points": [[0, 0], [1, 5], [8, 10], [31, 20], [91, 25]],
+  "usage_points": { "accessed": 20, "downloaded_or_copied": 10 },
+  "subject_points": { "user": 0, "agent": 5 },
+  "breadth_points": [[0, 0], [1, 5], [11, 10], [26, 15]],
+  "mitigation_points": { "account_disabled": -15 },
+  "governance_points": { "no_owner": 35, "owner_inactive": 30, "no_purpose": 10, "no_review": 10, "review_overdue": 5 },
+  "governance_sensitivity_weight": 0.5,
+  "severity_bands": { "Low": 0, "Medium": 30, "High": 60, "Critical": 80 },
+  "posture_weights": { "Critical": 15, "High": 8, "Medium": 4, "Low": 1 }
+}

@@ -1,0 +1,193 @@
+{
+  "actions": [
+    {
+      "group": "GG-Finance-Payroll",
+      "inverse": {
+        "group": "GG-Finance-Payroll",
+        "member": "dlevi",
+        "type": "add_group_member"
+      },
+      "member": "dlevi",
+      "type": "remove_group_member",
+      "why": "Group is bound to a department the person has left (POL-AC-001)."
+    },
+    {
+      "group": "GG-Finance-Reports",
+      "inverse": {
+        "group": "GG-Finance-Reports",
+        "member": "dlevi",
+        "type": "add_group_member"
+      },
+      "member": "dlevi",
+      "type": "remove_group_member",
+      "why": "Group is bound to a department the person has left (POL-AC-001)."
+    }
+  ],
+  "approval_requirement": {
+    "max_classification": "Restricted",
+    "owner_departments": [
+      "Finance"
+    ],
+    "roles_any_of": [
+      "security-admin",
+      "data-owner",
+      "it-admin"
+    ]
+  },
+  "created_at": "2026-11-11T11:39:19Z",
+  "eligible_approvers": [
+    "npeled",
+    "rtal"
+  ],
+  "excluded_approvers": [
+    {
+      "id": "hshani",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "lorr",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "gamar",
+      "reason": "it-admin approvals are limited to Confidential data and below"
+    }
+  ],
+  "expected": {
+    "collateral": [],
+    "removes_access": [
+      {
+        "principal": "dlevi",
+        "resource": "res-fin-payroll"
+      },
+      {
+        "principal": "dlevi",
+        "resource": "res-fin-reports"
+      }
+    ],
+    "retains_access": [
+      {
+        "at_least": "Modify",
+        "principal": "dlevi",
+        "resource": "res-eng-wiki"
+      },
+      {
+        "at_least": "Read",
+        "principal": "dlevi",
+        "resource": "res-hr-general"
+      },
+      {
+        "at_least": "Read",
+        "principal": "dlevi",
+        "resource": "res-mkt-assets"
+      },
+      {
+        "at_least": "Modify",
+        "principal": "dlevi",
+        "resource": "res-shared-general"
+      },
+      {
+        "at_least": "Read",
+        "principal": "dlevi",
+        "resource": "res-support-kb"
+      }
+    ]
+  },
+  "finding_id": "FND-AC001-dlevi",
+  "finding_snapshot": {
+    "affected_resources": [
+      {
+        "classification": "Restricted",
+        "id": "res-fin-payroll",
+        "name": "Finance Payroll",
+        "path": "\\\\fs01\\Finance\\Payroll",
+        "permission": "Modify"
+      },
+      {
+        "classification": "Confidential",
+        "id": "res-fin-reports",
+        "name": "Finance Board Reports",
+        "path": "\\\\fs01\\Finance\\Board-Reports",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "user:dlevi"
+    ],
+    "evidence": [
+      "EV-3d3b56",
+      "EV-c68ea0",
+      "EV-09f5a6",
+      "EV-d79235",
+      "EV-d09cf7",
+      "EV-c53e22",
+      "EV-4aa7d0",
+      "EV-c928e3"
+    ],
+    "id": "FND-AC001-dlevi",
+    "plan_inputs": {
+      "downloads": [
+        "evt-00098"
+      ],
+      "groups": [
+        "GG-Finance-Payroll",
+        "GG-Finance-Reports"
+      ],
+      "resources": [
+        "res-fin-payroll",
+        "res-fin-reports"
+      ],
+      "user": "dlevi"
+    },
+    "policy": "POL-AC-001",
+    "policy_title": "Access follows the role",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Restricted",
+        "name": "Data sensitivity",
+        "points": 40
+      },
+      {
+        "detail": "Highest permission: Modify",
+        "name": "Privilege level",
+        "points": 10
+      },
+      {
+        "detail": "46 day(s) beyond the policy deadline",
+        "name": "Time out of policy",
+        "points": 20
+      },
+      {
+        "detail": "3 access event(s) after the policy deadline",
+        "name": "Access actually used",
+        "points": 20
+      },
+      {
+        "detail": "1 download or copy event(s)",
+        "name": "Data left the share",
+        "points": 10
+      }
+    ],
+    "risk_score": 100,
+    "severity": "Critical",
+    "status": "open",
+    "subject": {
+      "id": "dlevi",
+      "name": "Dana Levi",
+      "type": "user"
+    },
+    "summary": "Dana Levi moved from Finance to Engineering on 2026-09-14 but is still in 2 Finance group(s). Those groups still grant access to 2 resource(s) (highest classification: Restricted). The 7-day grace period ended 46 day(s) ago, and the access was used 3 time(s) since.",
+    "title": "Stale Finance access after move to Engineering",
+    "violation_since": "2026-09-21"
+  },
+  "manual_steps": [
+    "Security to ask the person and their manager whether the file(s) downloaded after the deadline (see the download evidence) are needed, and have them deleted or justified. Record the outcome.",
+    "Tell the data owner that Restricted or Confidential data was opened after the policy deadline."
+  ],
+  "plan_hash": "38486e58b138dd1fc5b209ef90c4b05aae4bcc382921cd30ac33cbbe8744003e",
+  "policy": "POL-AC-001",
+  "resolves": [],
+  "status": "executable",
+  "title": "Stale Finance access after move to Engineering"
+}

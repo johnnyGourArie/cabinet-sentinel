@@ -1,0 +1,35 @@
+[
+  {
+    "created": "2026-04-10",
+    "id": "svc-ai-invoice-triage",
+    "last_permission_change": "2026-04-10",
+    "last_review": "2026-09-15",
+    "name": "Invoice Triage Agent",
+    "owner": "sdayan",
+    "platform": "Cabinet",
+    "purpose": "Classify and route supplier invoices",
+    "status": "active"
+  },
+  {
+    "created": "2026-03-02",
+    "id": "svc-ai-support-summarizer",
+    "last_permission_change": "2026-07-02",
+    "last_review": "2026-05-20",
+    "name": "Support Summarizer Agent",
+    "owner": "tweiss",
+    "platform": "Cabinet",
+    "purpose": "Summarise support tickets every night",
+    "status": "active"
+  },
+  {
+    "created": "2026-02-18",
+    "id": "svc-ai-sales-research",
+    "last_permission_change": "2026-02-18",
+    "last_review": "2026-06-30",
+    "name": "Sales Research Agent",
+    "owner": "rgolan",
+    "platform": "Cabinet",
+    "purpose": "Prospect research from public sources",
+    "status": "active"
+  }
+]

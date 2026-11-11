@@ -1,0 +1,35 @@
+[
+  {
+    "detail": "Omar Haddad moved from Sales to Support 3 day(s) ago. Still in 1 Sales group(s), which is allowed for 7 days.",
+    "exception": null,
+    "policy": "POL-AC-001",
+    "reason": "within_grace_period",
+    "subject": {
+      "id": "ohaddad",
+      "name": "Omar Haddad",
+      "type": "user"
+    }
+  },
+  {
+    "detail": "Rina Katz keeps GG-Finance-Reports under EXC-007 (approved by Ron Tal, expires 2027-01-31): FP&A data pipeline handover to Engineering",
+    "exception": "EXC-007",
+    "policy": "POL-AC-001",
+    "reason": "active_exception",
+    "subject": {
+      "id": "rkatz",
+      "name": "Rina Katz",
+      "type": "user"
+    }
+  },
+  {
+    "detail": "Invoice Triage Agent: owner Shira Dayan is active, purpose documented, reviewed 52 days ago, highest access Confidential, no policy violations.",
+    "exception": null,
+    "policy": "POL-AI-001",
+    "reason": "compliant",
+    "subject": {
+      "id": "svc-ai-invoice-triage",
+      "name": "Invoice Triage Agent",
+      "type": "agent"
+    }
+  }
+]

@@ -1,0 +1,75 @@
+"""Tamper-evident audit ledger.
+
+An append-only JSON Lines file. Every entry stores the SHA-256 of the previous
+entry, so editing or deleting any past line breaks the chain from that point
+on and `verify_chain` reports exactly where. This is the same idea as a
+blockchain without any of the machinery: a hash chain, plus Git history on top.
+
+It detects tampering; it does not prevent it. Pair it with file permissions
+(or a protected Git branch) that stop agents from writing here directly.
+"""
+from __future__ import annotations
+
+import json
+
+from .common import canonical, iso, sha256_hex
+
+GENESIS = "0" * 64
+
+
+def _hash(entry):
+    return sha256_hex(canonical({k: v for k, v in entry.items() if k != "hash"}))
+
+
+def read_all(ws):
+    path = ws.ledger_path
+    if not path.exists():
+        return []
+    entries = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                entries.append(json.loads(line))
+    return entries
+
+
+def append(ws, now, actor, event, subject, data=None):
+    ws.audit.mkdir(parents=True, exist_ok=True)
+    entries = read_all(ws)
+    prev = entries[-1]["hash"] if entries else GENESIS
+    entry = {"seq": len(entries) + 1, "ts": iso(now), "actor": actor, "event": event,
+             "subject": subject, "data": data or {}, "prev_hash": prev}
+    entry["hash"] = _hash(entry)
+    with ws.ledger_path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n")
+    return entry
+
+
+def verify_chain(ws):
+    """Return (ok, problems). A problem names the first broken entry."""
+    problems = []
+    prev = GENESIS
+    for index, entry in enumerate(read_all(ws), start=1):
+        if entry.get("seq") != index:
+            problems.append("Entry %d: sequence number is %s (an entry was removed or reordered)" % (index, entry.get("seq")))
+            break
+        if entry.get("prev_hash") != prev:
+            problems.append("Entry %d: previous-hash link is broken (an earlier entry changed)" % index)
+            break
+        if entry.get("hash") != _hash(entry):
+            problems.append("Entry %d: content does not match its hash (this entry was edited)" % index)
+            break
+        prev = entry["hash"]
+    return (not problems), problems
+
+
+def open_finding_ids(ws):
+    """Replay the ledger to learn which findings are currently open."""
+    open_ids = set()
+    for entry in read_all(ws):
+        if entry["event"] == "finding.opened":
+            open_ids.add(entry["subject"])
+        elif entry["event"] == "finding.closed":
+            open_ids.discard(entry["subject"])
+    return open_ids

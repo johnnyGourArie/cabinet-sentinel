@@ -1,0 +1,30 @@
+[
+  {
+    "approved_by": "rtal",
+    "approved_on": "2026-09-28",
+    "expires": "2027-01-31",
+    "id": "EXC-007",
+    "policies": [
+      "POL-AC-001"
+    ],
+    "principal": "rkatz",
+    "reason": "FP&A data pipeline handover to Engineering",
+    "scope": {
+      "group": "GG-Finance-Reports"
+    }
+  },
+  {
+    "approved_by": "hshani",
+    "approved_on": "2026-06-30",
+    "expires": "2026-09-30",
+    "id": "EXC-003",
+    "policies": [
+      "POL-AC-002"
+    ],
+    "principal": "ybar",
+    "reason": "Support escalation audit, three months",
+    "scope": {
+      "group": "DL-HR-Reviews-RO"
+    }
+  }
+]

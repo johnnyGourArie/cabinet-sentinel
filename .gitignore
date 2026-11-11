@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Cabinet runtime files that belong to one machine, not to the repo
+.agents/.memory/
+.messages/
+.history/
+skills-lock.json
+.cabinet.env
+.env
+
+# Tools
+node_modules/
+.venv/
+
+# Scratch space for local experiments
+scratch/
+
+# Cabinet app state created when the cabinet is opened in Cabinet
+.agents/.config/*
+!.agents/.config/company.json
+.agents/.conversations/
+.agents/.runtime/
+.global-agents/
+.cabinet.db
+.cabinet.db-shm
+.cabinet.db-wal
+.cabinet-meta/
+.cabinet-state/*
+!.cabinet-state/.gitkeep
+
+# Large media is shared separately, not committed
+docs/video/*.mp4

@@ -1,0 +1,107 @@
+{
+  "actions": [],
+  "approval_requirement": {
+    "max_classification": "Confidential",
+    "owner_departments": [
+      "Sales"
+    ],
+    "roles_any_of": [
+      "security-admin",
+      "data-owner",
+      "it-admin"
+    ]
+  },
+  "created_at": "2026-11-11T11:39:19Z",
+  "eligible_approvers": [
+    "npeled",
+    "gamar"
+  ],
+  "excluded_approvers": [
+    {
+      "id": "rtal",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "hshani",
+      "reason": "Does not own the affected department's data"
+    },
+    {
+      "id": "lorr",
+      "reason": "Does not own the affected department's data"
+    }
+  ],
+  "expected": {
+    "collateral": [],
+    "removes_access": [],
+    "retains_access": []
+  },
+  "finding_id": "FND-AI001-svc-ai-sales-research",
+  "finding_snapshot": {
+    "affected_resources": [
+      {
+        "classification": "Confidential",
+        "id": "res-sales-pipeline",
+        "name": "Sales Pipeline",
+        "path": "\\\\fs01\\Sales\\Pipeline",
+        "permission": "Read"
+      }
+    ],
+    "entities": [
+      "agent:svc-ai-sales-research",
+      "user:rgolan"
+    ],
+    "evidence": [
+      "EV-cea8c1",
+      "EV-7f27e3",
+      "EV-f25df7"
+    ],
+    "id": "FND-AI001-svc-ai-sales-research",
+    "plan_inputs": {
+      "agent": "svc-ai-sales-research",
+      "interim_owner": null,
+      "issues": [
+        "review_overdue"
+      ],
+      "owner": "rgolan"
+    },
+    "policy": "POL-AI-001",
+    "policy_title": "Every AI agent has an accountable owner",
+    "related": [],
+    "risk_factors": [
+      {
+        "detail": "Most sensitive data reachable: Confidential (weighted x0.5 for governance findings)",
+        "name": "Data reachable by the agent",
+        "points": 13
+      },
+      {
+        "detail": "Last access review 129 days ago (policy: every 90 days).",
+        "name": "Governance gap: review overdue",
+        "points": 5
+      },
+      {
+        "detail": "AI agent acts without a person watching each step",
+        "name": "Autonomous actor",
+        "points": 5
+      }
+    ],
+    "risk_score": 23,
+    "severity": "Low",
+    "status": "open",
+    "subject": {
+      "id": "svc-ai-sales-research",
+      "name": "Sales Research Agent",
+      "type": "agent"
+    },
+    "summary": "Sales Research Agent has 1 governance gap(s): Last access review 129 days ago (policy: every 90 days).",
+    "title": "AI agent review overdue",
+    "violation_since": null
+  },
+  "manual_steps": [
+    "The agent's owner completes the access review and records it in the agent registry."
+  ],
+  "plan_hash": "aa293572fca8dfeb5b0507569437793e14156906239055e73c82176545aa4f8d",
+  "policy": "POL-AI-001",
+  "resolves": [],
+  "status": "manual_only",
+  "title": "AI agent review overdue"
+}

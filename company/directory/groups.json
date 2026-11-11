@@ -1,0 +1,340 @@
+[
+  {
+    "department": null,
+    "description": "Baseline group for every employee",
+    "members": [
+      "ebenari",
+      "rtal",
+      "mgreen",
+      "nbarak",
+      "sdayan",
+      "ocohen",
+      "hshani",
+      "ykatz",
+      "akedem",
+      "imizrahi",
+      "dlevi",
+      "rkatz",
+      "tshapira",
+      "nlevy",
+      "gavni",
+      "rgolan",
+      "kperez",
+      "eazulay",
+      "lorr",
+      "ohaddad",
+      "ybar",
+      "dsegal",
+      "mfarah",
+      "ahalevi",
+      "lmeir",
+      "npeled",
+      "sbenzvi",
+      "gamar",
+      "tweiss"
+    ],
+    "name": "GG-All-Staff",
+    "scope": "global"
+  },
+  {
+    "department": "Finance",
+    "description": "",
+    "members": [
+      "rtal",
+      "mgreen",
+      "nbarak",
+      "sdayan",
+      "ocohen"
+    ],
+    "name": "GG-Finance",
+    "scope": "global"
+  },
+  {
+    "department": "Finance",
+    "description": "Payroll team",
+    "members": [
+      "mgreen",
+      "rtal",
+      "dlevi"
+    ],
+    "name": "GG-Finance-Payroll",
+    "scope": "global"
+  },
+  {
+    "department": "Finance",
+    "description": "Board and management reports",
+    "members": [
+      "rtal",
+      "nbarak",
+      "ocohen",
+      "dlevi",
+      "rkatz"
+    ],
+    "name": "GG-Finance-Reports",
+    "scope": "global"
+  },
+  {
+    "department": "Finance",
+    "description": "Accounts payable",
+    "members": [
+      "sdayan",
+      "nbarak",
+      "svc-ai-invoice-triage"
+    ],
+    "name": "GG-Finance-AP",
+    "scope": "global"
+  },
+  {
+    "department": "Executive",
+    "description": "",
+    "members": [
+      "ebenari"
+    ],
+    "name": "GG-Exec-Office",
+    "scope": "global"
+  },
+  {
+    "department": "HR",
+    "description": "",
+    "members": [
+      "hshani",
+      "ykatz",
+      "akedem"
+    ],
+    "name": "GG-HR",
+    "scope": "global"
+  },
+  {
+    "department": "HR",
+    "description": "",
+    "members": [
+      "hshani",
+      "ykatz"
+    ],
+    "name": "GG-HR-Leads",
+    "scope": "global"
+  },
+  {
+    "department": "Engineering",
+    "description": "",
+    "members": [
+      "imizrahi",
+      "dlevi",
+      "rkatz",
+      "tshapira",
+      "nlevy",
+      "gavni"
+    ],
+    "name": "GG-Engineering",
+    "scope": "global"
+  },
+  {
+    "department": "Sales",
+    "description": "",
+    "members": [
+      "rgolan",
+      "kperez",
+      "eazulay"
+    ],
+    "name": "GG-Sales",
+    "scope": "global"
+  },
+  {
+    "department": "Sales",
+    "description": "",
+    "members": [
+      "rgolan",
+      "kperez",
+      "ohaddad",
+      "tweiss"
+    ],
+    "name": "GG-Sales-Leads",
+    "scope": "global"
+  },
+  {
+    "department": "Support",
+    "description": "",
+    "members": [
+      "lorr",
+      "ohaddad",
+      "ybar",
+      "dsegal",
+      "mfarah"
+    ],
+    "name": "GG-Support",
+    "scope": "global"
+  },
+  {
+    "department": "Support",
+    "description": "",
+    "members": [
+      "lorr",
+      "ybar",
+      "dsegal"
+    ],
+    "name": "GG-Support-Tier2",
+    "scope": "global"
+  },
+  {
+    "department": "Support",
+    "description": "",
+    "members": [
+      "tweiss",
+      "lorr",
+      "svc-ai-support-summarizer"
+    ],
+    "name": "GG-Support-Automation",
+    "scope": "global"
+  },
+  {
+    "department": "Marketing",
+    "description": "",
+    "members": [
+      "ahalevi",
+      "lmeir"
+    ],
+    "name": "GG-Marketing",
+    "scope": "global"
+  },
+  {
+    "department": "Security",
+    "description": "",
+    "members": [
+      "npeled",
+      "sbenzvi"
+    ],
+    "name": "GG-Security-Team",
+    "scope": "global"
+  },
+  {
+    "department": "IT",
+    "description": "",
+    "members": [
+      "gamar"
+    ],
+    "name": "GG-IT",
+    "scope": "global"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Finance-Payroll"
+    ],
+    "name": "DL-Fin-Payroll-RW",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Finance-Reports",
+      "GG-Exec-Office"
+    ],
+    "name": "DL-Fin-Reports-RO",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Finance-AP"
+    ],
+    "name": "DL-Fin-Invoices-RO",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-HR"
+    ],
+    "name": "DL-HR-General-RW",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "ybar added directly under EXC-003",
+    "members": [
+      "GG-HR-Leads",
+      "ybar"
+    ],
+    "name": "DL-HR-Reviews-RO",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-HR-Leads"
+    ],
+    "name": "DL-HR-Comp-RW",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Engineering"
+    ],
+    "name": "DL-Eng-Wiki-RW",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Sales-Leads",
+      "svc-ai-sales-research"
+    ],
+    "name": "DL-Sales-Pipeline-RO",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Support",
+      "GG-Support-Automation"
+    ],
+    "name": "DL-Support-KB-RW",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "Customer data, read only",
+    "members": [
+      "GG-Support-Tier2",
+      "svc-ai-support-summarizer"
+    ],
+    "name": "DL-Cust-PII-RO",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Security-Team"
+    ],
+    "name": "DL-Sec-Logs-RW",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Marketing"
+    ],
+    "name": "DL-Mkt-Assets-RW",
+    "scope": "domain_local"
+  },
+  {
+    "department": null,
+    "description": "",
+    "members": [
+      "GG-Marketing"
+    ],
+    "name": "DL-Web-Public-RW",
+    "scope": "domain_local"
+  }
+]

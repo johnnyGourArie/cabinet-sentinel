@@ -1,0 +1,21 @@
+{
+  "by_severity": {
+    "Critical": 2,
+    "High": 3,
+    "Low": 1,
+    "Medium": 1
+  },
+  "cleared": 3,
+  "company": "Northstar Logistics",
+  "findings": 7,
+  "incidents": 1,
+  "posture_index": 41,
+  "scanned_at": "2026-11-11T11:39:19Z",
+  "snapshot_date": "2026-11-06",
+  "stats": {
+    "agents": 3,
+    "documents": 10,
+    "grants": 170,
+    "principals": 31
+  }
+}

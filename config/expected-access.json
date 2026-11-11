@@ -1,0 +1,16 @@
+{
+  "description": "Business continuity assertions. After any remediation these must still be true, otherwise the change broke something people need. Checked by the safety regression suite.",
+  "assertions": [
+    { "principal": "dlevi", "resource": "res-eng-wiki", "at_least": "Modify", "reason": "Dana's current role needs the engineering wiki" },
+    { "principal": "dlevi", "resource": "res-shared-general", "at_least": "Modify", "reason": "Everyone keeps the company shared folder" },
+    { "principal": "mgreen", "resource": "res-fin-payroll", "at_least": "Modify", "reason": "Payroll manager must keep payroll" },
+    { "principal": "rtal", "resource": "res-fin-reports", "at_least": "Read", "reason": "CFO must keep board reports" },
+    { "principal": "nbarak", "resource": "res-fin-reports", "at_least": "Read", "reason": "Accounting needs board reports" },
+    { "principal": "rkatz", "resource": "res-fin-reports", "at_least": "Read", "reason": "Approved exception EXC-007 until 2027-01-31" },
+    { "principal": "ohaddad", "resource": "res-support-kb", "at_least": "Modify", "reason": "New Support role needs the knowledge base" },
+    { "principal": "ybar", "resource": "res-cust-pii", "at_least": "Read", "reason": "Tier 2 support needs customer data" },
+    { "principal": "hshani", "resource": "res-hr-reviews", "at_least": "Read", "reason": "HR director owns reviews" },
+    { "principal": "svc-ai-invoice-triage", "resource": "res-fin-invoices", "at_least": "Read", "reason": "Compliant agent keeps working" },
+    { "principal": "svc-ai-support-summarizer", "resource": "res-support-kb", "at_least": "Modify", "reason": "Agent keeps its non-sensitive knowledge base access" }
+  ]
+}

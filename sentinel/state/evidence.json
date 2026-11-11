@@ -1,0 +1,462 @@
+{
+  "EV-09f5a6": {
+    "data": {
+      "group": "GG-Finance-Payroll",
+      "member": "dlevi"
+    },
+    "date": null,
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-09f5a6",
+    "kind": "membership",
+    "source": "company/directory/groups.json#GG-Finance-Payroll",
+    "summary": "dlevi is still a direct member of GG-Finance-Payroll, a group bound to Finance."
+  },
+  "EV-1f9290": {
+    "data": {
+      "event_ids": [
+        "evt-00144",
+        "evt-00231",
+        "evt-00247"
+      ]
+    },
+    "date": "2026-10-12",
+    "finding": "FND-DP001-doc-comp-bands",
+    "id": "EV-1f9290",
+    "kind": "usage",
+    "source": "company/logs/access-events.json",
+    "summary": "3 access event(s) to Q3-comp-bands.xlsx by people outside HR: gavni, nlevy, tshapira. First 2026-10-12T16:25:00Z, most recent 2026-11-02T09:55:00Z."
+  },
+  "EV-26a4b7": {
+    "data": {
+      "issue": "owner_inactive"
+    },
+    "date": null,
+    "finding": "FND-AI001-svc-ai-support-summarizer",
+    "id": "EV-26a4b7",
+    "kind": "governance_gap",
+    "source": "company/directory/agents.json#svc-ai-support-summarizer",
+    "summary": "Owner inactive: Owner Tom Weiss left; account disabled on 2026-08-20."
+  },
+  "EV-26a8e4": {
+    "data": {
+      "group": "GG-Support-Automation",
+      "member": "tweiss"
+    },
+    "date": null,
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-26a8e4",
+    "kind": "membership",
+    "source": "company/directory/groups.json#GG-Support-Automation",
+    "summary": "tweiss (disabled) is still a direct member of GG-Support-Automation."
+  },
+  "EV-314c69": {
+    "data": {
+      "flags": [
+        "salary_data"
+      ],
+      "needed": "Confidential"
+    },
+    "date": null,
+    "finding": "FND-DP001-doc-comp-bands",
+    "id": "EV-314c69",
+    "kind": "document_scan",
+    "source": "company/resources/documents.json#doc-comp-bands",
+    "summary": "DLP scan on Q3-comp-bands.xlsx found: salary_data. Required protection: Confidential or higher."
+  },
+  "EV-3d3b56": {
+    "data": {
+      "date": "2026-09-14",
+      "from": "Finance",
+      "to": "Engineering"
+    },
+    "date": "2026-09-14",
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-3d3b56",
+    "kind": "user_attribute",
+    "source": "company/directory/users.json#dlevi",
+    "summary": "Dana Levi moved from Finance to Engineering on 2026-09-14, 53 days before the snapshot."
+  },
+  "EV-3ddf64": {
+    "data": {
+      "path": [
+        "ybar",
+        "DL-HR-Reviews-RO"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AC002-ybar",
+    "id": "EV-3ddf64",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-hr-reviews",
+    "summary": "Access path: ybar -> DL-HR-Reviews-RO -> \\\\fs01\\HR\\Performance-Reviews (Read), Confidential data owned by HR (allowed: HR)."
+  },
+  "EV-45e5d2": {
+    "data": {
+      "path": [
+        "tweiss",
+        "GG-Sales-Leads",
+        "DL-Sales-Pipeline-RO"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-45e5d2",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-sales-pipeline",
+    "summary": "Access path: tweiss -> GG-Sales-Leads -> DL-Sales-Pipeline-RO -> \\\\fs01\\Sales\\Pipeline (Read), Confidential data."
+  },
+  "EV-49c668": {
+    "data": {
+      "owner": "tweiss"
+    },
+    "date": null,
+    "finding": "FND-AI001-svc-ai-support-summarizer",
+    "id": "EV-49c668",
+    "kind": "agent_attribute",
+    "source": "company/directory/agents.json#svc-ai-support-summarizer",
+    "summary": "Support Summarizer Agent (svc-ai-support-summarizer) is an active Cabinet agent registered on 2026-03-02. Owner: tweiss. Purpose: Summarise support tickets every night."
+  },
+  "EV-4aa7d0": {
+    "data": {
+      "count": 3,
+      "event_ids": [
+        "evt-00072",
+        "evt-00098",
+        "evt-00190"
+      ]
+    },
+    "date": "2026-09-22",
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-4aa7d0",
+    "kind": "usage",
+    "source": "company/logs/access-events.json",
+    "summary": "3 access event(s) after the deadline (2026-09-21) (1 download, 2 read). First 2026-09-22T10:41:00Z, most recent 2026-10-21T15:03:00Z."
+  },
+  "EV-516422": {
+    "data": {
+      "issue": "review_overdue"
+    },
+    "date": null,
+    "finding": "FND-AI001-svc-ai-support-summarizer",
+    "id": "EV-516422",
+    "kind": "governance_gap",
+    "source": "company/directory/agents.json#svc-ai-support-summarizer",
+    "summary": "Review overdue: Last access review 170 days ago (policy: every 90 days)."
+  },
+  "EV-5170dc": {
+    "data": {
+      "agent": "svc-ai-support-summarizer"
+    },
+    "date": null,
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-5170dc",
+    "kind": "owned_agent",
+    "source": "company/directory/agents.json#svc-ai-support-summarizer",
+    "summary": "tweiss is the registered owner of AI agent svc-ai-support-summarizer (Support Summarizer Agent), which is still active."
+  },
+  "EV-5474e2": {
+    "data": {
+      "date": "2026-08-20",
+      "status": "disabled"
+    },
+    "date": "2026-08-20",
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-5474e2",
+    "kind": "user_attribute",
+    "source": "company/directory/users.json#tweiss",
+    "summary": "Tom Weiss's account was disabled on 2026-08-20 (78 days before the snapshot)."
+  },
+  "EV-5ec222": {
+    "data": {
+      "path": [
+        "tweiss",
+        "GG-Support-Automation",
+        "DL-Support-KB-RW"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-5ec222",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-support-kb",
+    "summary": "Access path: tweiss -> GG-Support-Automation -> DL-Support-KB-RW -> \\\\fs01\\Support\\Knowledge-Base (Modify), Internal data."
+  },
+  "EV-62bbf9": {
+    "data": {
+      "exception": "EXC-003"
+    },
+    "date": "2026-09-30",
+    "finding": "FND-AC002-ybar",
+    "id": "EV-62bbf9",
+    "kind": "exception_expired",
+    "source": "company/directory/exceptions.json#EXC-003",
+    "summary": "Exception EXC-003 for ybar expired on 2026-09-30 (approved by Hadas Shani: Support escalation audit, three months)."
+  },
+  "EV-66ed2f": {
+    "data": {
+      "count": 2,
+      "event_ids": [
+        "evt-00110",
+        "evt-00176"
+      ]
+    },
+    "date": "2026-10-04",
+    "finding": "FND-AC002-ybar",
+    "id": "EV-66ed2f",
+    "kind": "usage",
+    "source": "company/logs/access-events.json",
+    "summary": "2 access event(s) since the exception expired (2026-09-30) (2 read). First 2026-10-04T08:50:00Z, most recent 2026-10-18T14:12:00Z."
+  },
+  "EV-7b5a52": {
+    "data": {
+      "path": [
+        "svc-ai-support-summarizer",
+        "DL-Cust-PII-RO"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AI001-svc-ai-support-summarizer",
+    "id": "EV-7b5a52",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-cust-pii",
+    "summary": "Most sensitive access: svc-ai-support-summarizer -> DL-Cust-PII-RO -> \\\\fs01\\Support\\Customer-Data (Read), Restricted data."
+  },
+  "EV-7f27e3": {
+    "data": {
+      "issue": "review_overdue"
+    },
+    "date": null,
+    "finding": "FND-AI001-svc-ai-sales-research",
+    "id": "EV-7f27e3",
+    "kind": "governance_gap",
+    "source": "company/directory/agents.json#svc-ai-sales-research",
+    "summary": "Review overdue: Last access review 129 days ago (policy: every 90 days)."
+  },
+  "EV-84e376": {
+    "data": {
+      "broad_groups": [
+        "GG-All-Staff"
+      ],
+      "count": 28
+    },
+    "date": null,
+    "finding": "FND-DP001-doc-comp-bands",
+    "id": "EV-84e376",
+    "kind": "exposure",
+    "source": "company/resources/resources.json#res-shared-general",
+    "summary": "28 active people can reach 'Company Shared Folder' because the ACL grants GG-All-Staff access. By department: Engineering 6, Executive 1, Finance 5, HR 3, IT 1, Marketing 2, Sales 3, Security 2, Support 5."
+  },
+  "EV-8c9cf9": {
+    "data": {},
+    "date": null,
+    "finding": "FND-AI002-svc-ai-support-summarizer",
+    "id": "EV-8c9cf9",
+    "kind": "policy",
+    "source": "company/policies/policies.json#POL-AI-002",
+    "summary": "POL-AI-002: AI agents may not read Restricted data or write to Confidential data without an approved exception."
+  },
+  "EV-b14b46": {
+    "data": {
+      "deadline": "2026-08-21"
+    },
+    "date": "2026-08-21",
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-b14b46",
+    "kind": "policy_deadline",
+    "source": "company/policies/policies.json#POL-AC-003",
+    "summary": "POL-AC-003 required group removal within 1 day(s), by 2026-08-21."
+  },
+  "EV-b7d46b": {
+    "data": {
+      "event_ids": []
+    },
+    "date": null,
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-b7d46b",
+    "kind": "usage",
+    "source": "company/logs/access-events.json",
+    "summary": "No access events by tweiss since the account was disabled."
+  },
+  "EV-c53e22": {
+    "data": {
+      "path": [
+        "dlevi",
+        "GG-Finance-Reports",
+        "DL-Fin-Reports-RO"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-c53e22",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-fin-reports",
+    "summary": "Access path: dlevi -> GG-Finance-Reports -> DL-Fin-Reports-RO -> \\\\fs01\\Finance\\Board-Reports (Read), Confidential data."
+  },
+  "EV-c68ea0": {
+    "data": {
+      "deadline": "2026-09-21"
+    },
+    "date": "2026-09-21",
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-c68ea0",
+    "kind": "policy_deadline",
+    "source": "company/policies/policies.json#POL-AC-001",
+    "summary": "POL-AC-001 required Finance group memberships to be removed by 2026-09-21 (7-day grace period)."
+  },
+  "EV-c928e3": {
+    "data": {
+      "event_id": "evt-00098"
+    },
+    "date": "2026-10-02",
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-c928e3",
+    "kind": "usage_download",
+    "source": "company/logs/access-events.json#evt-00098",
+    "summary": "Download of '2026-Q3-payroll.xlsx' by dlevi on 2026-10-02 at 09:14 UTC."
+  },
+  "EV-c9f9f3": {
+    "data": {
+      "count": 61,
+      "event_ids": [
+        "evt-00018",
+        "evt-00021",
+        "evt-00024",
+        "evt-00026",
+        "evt-00029",
+        "evt-00033",
+        "evt-00038",
+        "evt-00043",
+        "evt-00046",
+        "evt-00049",
+        "evt-00051",
+        "evt-00053",
+        "evt-00055",
+        "evt-00059",
+        "evt-00062",
+        "evt-00068",
+        "evt-00071",
+        "evt-00075",
+        "evt-00077",
+        "evt-00078"
+      ]
+    },
+    "date": "2026-09-06",
+    "finding": "FND-AI002-svc-ai-support-summarizer",
+    "id": "EV-c9f9f3",
+    "kind": "usage",
+    "source": "company/logs/access-events.json",
+    "summary": "61 access event(s) since its last permission change (2026-07-02) (61 read). First 2026-09-06T02:00:00Z, most recent 2026-11-05T02:00:00Z."
+  },
+  "EV-cea8c1": {
+    "data": {
+      "owner": "rgolan"
+    },
+    "date": null,
+    "finding": "FND-AI001-svc-ai-sales-research",
+    "id": "EV-cea8c1",
+    "kind": "agent_attribute",
+    "source": "company/directory/agents.json#svc-ai-sales-research",
+    "summary": "Sales Research Agent (svc-ai-sales-research) is an active Cabinet agent registered on 2026-02-18. Owner: rgolan. Purpose: Prospect research from public sources."
+  },
+  "EV-d09cf7": {
+    "data": {
+      "path": [
+        "dlevi",
+        "GG-Finance-Payroll",
+        "DL-Fin-Payroll-RW"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-d09cf7",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-fin-payroll",
+    "summary": "Access path: dlevi -> GG-Finance-Payroll -> DL-Fin-Payroll-RW -> \\\\fs01\\Finance\\Payroll (Modify), Restricted data."
+  },
+  "EV-d18dc0": {
+    "data": {
+      "date": "2026-07-02"
+    },
+    "date": "2026-07-02",
+    "finding": "FND-AI002-svc-ai-support-summarizer",
+    "id": "EV-d18dc0",
+    "kind": "agent_attribute",
+    "source": "company/directory/agents.json#svc-ai-support-summarizer",
+    "summary": "Support Summarizer Agent (svc-ai-support-summarizer) last had its permissions changed on 2026-07-02."
+  },
+  "EV-d4fa8f": {
+    "data": {
+      "department": "Support"
+    },
+    "date": null,
+    "finding": "FND-AC002-ybar",
+    "id": "EV-d4fa8f",
+    "kind": "user_attribute",
+    "source": "company/directory/users.json#ybar",
+    "summary": "Yossi Bar works in Support."
+  },
+  "EV-d79235": {
+    "data": {
+      "group": "GG-Finance-Reports",
+      "member": "dlevi"
+    },
+    "date": null,
+    "finding": "FND-AC001-dlevi",
+    "id": "EV-d79235",
+    "kind": "membership",
+    "source": "company/directory/groups.json#GG-Finance-Reports",
+    "summary": "dlevi is still a direct member of GG-Finance-Reports, a group bound to Finance."
+  },
+  "EV-e4975e": {
+    "data": {
+      "path": [
+        "svc-ai-support-summarizer",
+        "DL-Cust-PII-RO"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AI002-svc-ai-support-summarizer",
+    "id": "EV-e4975e",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-cust-pii",
+    "summary": "Access path: svc-ai-support-summarizer -> DL-Cust-PII-RO -> \\\\fs01\\Support\\Customer-Data (Read), Restricted data."
+  },
+  "EV-eb82e0": {
+    "data": {
+      "label": "Internal",
+      "resource": "res-shared-general"
+    },
+    "date": null,
+    "finding": "FND-DP001-doc-comp-bands",
+    "id": "EV-eb82e0",
+    "kind": "document_label",
+    "source": "company/resources/documents.json#doc-comp-bands",
+    "summary": "Q3-comp-bands.xlsx is labelled Internal and stored in 'Company Shared Folder' (Internal)."
+  },
+  "EV-f25df7": {
+    "data": {
+      "path": [
+        "svc-ai-sales-research",
+        "DL-Sales-Pipeline-RO"
+      ]
+    },
+    "date": null,
+    "finding": "FND-AI001-svc-ai-sales-research",
+    "id": "EV-f25df7",
+    "kind": "access_path",
+    "source": "company/resources/resources.json#res-sales-pipeline",
+    "summary": "Most sensitive access: svc-ai-sales-research -> DL-Sales-Pipeline-RO -> \\\\fs01\\Sales\\Pipeline (Read), Confidential data."
+  },
+  "EV-f85d42": {
+    "data": {
+      "group": "GG-Sales-Leads",
+      "member": "tweiss"
+    },
+    "date": null,
+    "finding": "FND-AC003-tweiss",
+    "id": "EV-f85d42",
+    "kind": "membership",
+    "source": "company/directory/groups.json#GG-Sales-Leads",
+    "summary": "tweiss (disabled) is still a direct member of GG-Sales-Leads."
+  }
+}

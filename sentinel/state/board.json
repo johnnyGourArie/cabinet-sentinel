@@ -1,0 +1,2384 @@
+{
+  "agents": [
+    {
+      "compliant": true,
+      "findings": [],
+      "id": "svc-ai-invoice-triage",
+      "last_review": "2026-09-15",
+      "name": "Invoice Triage Agent",
+      "owner": {
+        "id": "sdayan",
+        "name": "Shira Dayan",
+        "status": "active"
+      },
+      "platform": "Cabinet",
+      "purpose": "Classify and route supplier invoices",
+      "reach": "Confidential",
+      "resources": 1,
+      "review_age_days": 52,
+      "status": "active"
+    },
+    {
+      "compliant": false,
+      "findings": [
+        "FND-AI001-svc-ai-sales-research"
+      ],
+      "id": "svc-ai-sales-research",
+      "last_review": "2026-06-30",
+      "name": "Sales Research Agent",
+      "owner": {
+        "id": "rgolan",
+        "name": "Roni Golan",
+        "status": "active"
+      },
+      "platform": "Cabinet",
+      "purpose": "Prospect research from public sources",
+      "reach": "Confidential",
+      "resources": 1,
+      "review_age_days": 129,
+      "status": "active"
+    },
+    {
+      "compliant": false,
+      "findings": [
+        "FND-AI002-svc-ai-support-summarizer",
+        "FND-AI001-svc-ai-support-summarizer"
+      ],
+      "id": "svc-ai-support-summarizer",
+      "last_review": "2026-05-20",
+      "name": "Support Summarizer Agent",
+      "owner": {
+        "id": "tweiss",
+        "name": "Tom Weiss",
+        "status": "disabled"
+      },
+      "platform": "Cabinet",
+      "purpose": "Summarise support tickets every night",
+      "reach": "Restricted",
+      "resources": 2,
+      "review_age_days": 170,
+      "status": "active"
+    }
+  ],
+  "approval_ttl_days": 7,
+  "approvers": [
+    {
+      "id": "npeled",
+      "name": "Noa Peled",
+      "role": "security-admin",
+      "title": "CISO"
+    },
+    {
+      "id": "rtal",
+      "name": "Ron Tal",
+      "owns": [
+        "Finance"
+      ],
+      "role": "data-owner",
+      "title": "CFO"
+    },
+    {
+      "id": "hshani",
+      "name": "Hadas Shani",
+      "owns": [
+        "HR"
+      ],
+      "role": "data-owner",
+      "title": "HR Director"
+    },
+    {
+      "id": "lorr",
+      "name": "Lena Orr",
+      "owns": [
+        "Support"
+      ],
+      "role": "data-owner",
+      "title": "Head of Support"
+    },
+    {
+      "id": "gamar",
+      "name": "Gil Amar",
+      "role": "it-admin",
+      "title": "IT Administrator"
+    }
+  ],
+  "cleared": [
+    {
+      "detail": "Omar Haddad moved from Sales to Support 3 day(s) ago. Still in 1 Sales group(s), which is allowed for 7 days.",
+      "exception": null,
+      "policy": "POL-AC-001",
+      "reason": "within_grace_period",
+      "subject": {
+        "id": "ohaddad",
+        "name": "Omar Haddad",
+        "type": "user"
+      }
+    },
+    {
+      "detail": "Rina Katz keeps GG-Finance-Reports under EXC-007 (approved by Ron Tal, expires 2027-01-31): FP&A data pipeline handover to Engineering",
+      "exception": "EXC-007",
+      "policy": "POL-AC-001",
+      "reason": "active_exception",
+      "subject": {
+        "id": "rkatz",
+        "name": "Rina Katz",
+        "type": "user"
+      }
+    },
+    {
+      "detail": "Invoice Triage Agent: owner Shira Dayan is active, purpose documented, reviewed 52 days ago, highest access Confidential, no policy violations.",
+      "exception": null,
+      "policy": "POL-AI-001",
+      "reason": "compliant",
+      "subject": {
+        "id": "svc-ai-invoice-triage",
+        "name": "Invoice Triage Agent",
+        "type": "agent"
+      }
+    }
+  ],
+  "company": "Northstar Logistics",
+  "documents": {
+    "doc-board-q3": {
+      "label": "Confidential",
+      "name": "Q3-board-pack.pdf",
+      "resource": "res-fin-reports"
+    },
+    "doc-brand": {
+      "label": "Public",
+      "name": "Brand-guidelines.pdf",
+      "resource": "res-mkt-assets"
+    },
+    "doc-comp-bands": {
+      "label": "Internal",
+      "name": "Q3-comp-bands.xlsx",
+      "resource": "res-shared-general"
+    },
+    "doc-eng-onboarding": {
+      "label": "Internal",
+      "name": "Engineering-onboarding.md",
+      "resource": "res-eng-wiki"
+    },
+    "doc-holiday": {
+      "label": "Internal",
+      "name": "Holiday-calendar-2026.pdf",
+      "resource": "res-shared-general"
+    },
+    "doc-hr-review-h2": {
+      "label": "Confidential",
+      "name": "Review-cycle-H2.docx",
+      "resource": "res-hr-reviews"
+    },
+    "doc-invoices": {
+      "label": "Confidential",
+      "name": "Supplier-invoices-2026-10.zip",
+      "resource": "res-fin-invoices"
+    },
+    "doc-ir-014": {
+      "label": "Restricted",
+      "name": "IR-2026-014.md",
+      "resource": "res-sec-logs"
+    },
+    "doc-payroll-q3": {
+      "label": "Restricted",
+      "name": "2026-Q3-payroll.xlsx",
+      "resource": "res-fin-payroll"
+    },
+    "doc-tickets": {
+      "label": "Restricted",
+      "name": "tickets-export-2026-10.csv",
+      "resource": "res-cust-pii"
+    }
+  },
+  "evidence": {
+    "EV-09f5a6": {
+      "data": {
+        "group": "GG-Finance-Payroll",
+        "member": "dlevi"
+      },
+      "date": null,
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-09f5a6",
+      "kind": "membership",
+      "source": "company/directory/groups.json#GG-Finance-Payroll",
+      "summary": "dlevi is still a direct member of GG-Finance-Payroll, a group bound to Finance."
+    },
+    "EV-1f9290": {
+      "data": {
+        "event_ids": [
+          "evt-00144",
+          "evt-00231",
+          "evt-00247"
+        ]
+      },
+      "date": "2026-10-12",
+      "finding": "FND-DP001-doc-comp-bands",
+      "id": "EV-1f9290",
+      "kind": "usage",
+      "source": "company/logs/access-events.json",
+      "summary": "3 access event(s) to Q3-comp-bands.xlsx by people outside HR: gavni, nlevy, tshapira. First 2026-10-12T16:25:00Z, most recent 2026-11-02T09:55:00Z."
+    },
+    "EV-26a4b7": {
+      "data": {
+        "issue": "owner_inactive"
+      },
+      "date": null,
+      "finding": "FND-AI001-svc-ai-support-summarizer",
+      "id": "EV-26a4b7",
+      "kind": "governance_gap",
+      "source": "company/directory/agents.json#svc-ai-support-summarizer",
+      "summary": "Owner inactive: Owner Tom Weiss left; account disabled on 2026-08-20."
+    },
+    "EV-26a8e4": {
+      "data": {
+        "group": "GG-Support-Automation",
+        "member": "tweiss"
+      },
+      "date": null,
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-26a8e4",
+      "kind": "membership",
+      "source": "company/directory/groups.json#GG-Support-Automation",
+      "summary": "tweiss (disabled) is still a direct member of GG-Support-Automation."
+    },
+    "EV-314c69": {
+      "data": {
+        "flags": [
+          "salary_data"
+        ],
+        "needed": "Confidential"
+      },
+      "date": null,
+      "finding": "FND-DP001-doc-comp-bands",
+      "id": "EV-314c69",
+      "kind": "document_scan",
+      "source": "company/resources/documents.json#doc-comp-bands",
+      "summary": "DLP scan on Q3-comp-bands.xlsx found: salary_data. Required protection: Confidential or higher."
+    },
+    "EV-3d3b56": {
+      "data": {
+        "date": "2026-09-14",
+        "from": "Finance",
+        "to": "Engineering"
+      },
+      "date": "2026-09-14",
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-3d3b56",
+      "kind": "user_attribute",
+      "source": "company/directory/users.json#dlevi",
+      "summary": "Dana Levi moved from Finance to Engineering on 2026-09-14, 53 days before the snapshot."
+    },
+    "EV-3ddf64": {
+      "data": {
+        "path": [
+          "ybar",
+          "DL-HR-Reviews-RO"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AC002-ybar",
+      "id": "EV-3ddf64",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-hr-reviews",
+      "summary": "Access path: ybar -> DL-HR-Reviews-RO -> \\\\fs01\\HR\\Performance-Reviews (Read), Confidential data owned by HR (allowed: HR)."
+    },
+    "EV-45e5d2": {
+      "data": {
+        "path": [
+          "tweiss",
+          "GG-Sales-Leads",
+          "DL-Sales-Pipeline-RO"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-45e5d2",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-sales-pipeline",
+      "summary": "Access path: tweiss -> GG-Sales-Leads -> DL-Sales-Pipeline-RO -> \\\\fs01\\Sales\\Pipeline (Read), Confidential data."
+    },
+    "EV-49c668": {
+      "data": {
+        "owner": "tweiss"
+      },
+      "date": null,
+      "finding": "FND-AI001-svc-ai-support-summarizer",
+      "id": "EV-49c668",
+      "kind": "agent_attribute",
+      "source": "company/directory/agents.json#svc-ai-support-summarizer",
+      "summary": "Support Summarizer Agent (svc-ai-support-summarizer) is an active Cabinet agent registered on 2026-03-02. Owner: tweiss. Purpose: Summarise support tickets every night."
+    },
+    "EV-4aa7d0": {
+      "data": {
+        "count": 3,
+        "event_ids": [
+          "evt-00072",
+          "evt-00098",
+          "evt-00190"
+        ]
+      },
+      "date": "2026-09-22",
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-4aa7d0",
+      "kind": "usage",
+      "source": "company/logs/access-events.json",
+      "summary": "3 access event(s) after the deadline (2026-09-21) (1 download, 2 read). First 2026-09-22T10:41:00Z, most recent 2026-10-21T15:03:00Z."
+    },
+    "EV-516422": {
+      "data": {
+        "issue": "review_overdue"
+      },
+      "date": null,
+      "finding": "FND-AI001-svc-ai-support-summarizer",
+      "id": "EV-516422",
+      "kind": "governance_gap",
+      "source": "company/directory/agents.json#svc-ai-support-summarizer",
+      "summary": "Review overdue: Last access review 170 days ago (policy: every 90 days)."
+    },
+    "EV-5170dc": {
+      "data": {
+        "agent": "svc-ai-support-summarizer"
+      },
+      "date": null,
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-5170dc",
+      "kind": "owned_agent",
+      "source": "company/directory/agents.json#svc-ai-support-summarizer",
+      "summary": "tweiss is the registered owner of AI agent svc-ai-support-summarizer (Support Summarizer Agent), which is still active."
+    },
+    "EV-5474e2": {
+      "data": {
+        "date": "2026-08-20",
+        "status": "disabled"
+      },
+      "date": "2026-08-20",
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-5474e2",
+      "kind": "user_attribute",
+      "source": "company/directory/users.json#tweiss",
+      "summary": "Tom Weiss's account was disabled on 2026-08-20 (78 days before the snapshot)."
+    },
+    "EV-5ec222": {
+      "data": {
+        "path": [
+          "tweiss",
+          "GG-Support-Automation",
+          "DL-Support-KB-RW"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-5ec222",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-support-kb",
+      "summary": "Access path: tweiss -> GG-Support-Automation -> DL-Support-KB-RW -> \\\\fs01\\Support\\Knowledge-Base (Modify), Internal data."
+    },
+    "EV-62bbf9": {
+      "data": {
+        "exception": "EXC-003"
+      },
+      "date": "2026-09-30",
+      "finding": "FND-AC002-ybar",
+      "id": "EV-62bbf9",
+      "kind": "exception_expired",
+      "source": "company/directory/exceptions.json#EXC-003",
+      "summary": "Exception EXC-003 for ybar expired on 2026-09-30 (approved by Hadas Shani: Support escalation audit, three months)."
+    },
+    "EV-66ed2f": {
+      "data": {
+        "count": 2,
+        "event_ids": [
+          "evt-00110",
+          "evt-00176"
+        ]
+      },
+      "date": "2026-10-04",
+      "finding": "FND-AC002-ybar",
+      "id": "EV-66ed2f",
+      "kind": "usage",
+      "source": "company/logs/access-events.json",
+      "summary": "2 access event(s) since the exception expired (2026-09-30) (2 read). First 2026-10-04T08:50:00Z, most recent 2026-10-18T14:12:00Z."
+    },
+    "EV-7b5a52": {
+      "data": {
+        "path": [
+          "svc-ai-support-summarizer",
+          "DL-Cust-PII-RO"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AI001-svc-ai-support-summarizer",
+      "id": "EV-7b5a52",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-cust-pii",
+      "summary": "Most sensitive access: svc-ai-support-summarizer -> DL-Cust-PII-RO -> \\\\fs01\\Support\\Customer-Data (Read), Restricted data."
+    },
+    "EV-7f27e3": {
+      "data": {
+        "issue": "review_overdue"
+      },
+      "date": null,
+      "finding": "FND-AI001-svc-ai-sales-research",
+      "id": "EV-7f27e3",
+      "kind": "governance_gap",
+      "source": "company/directory/agents.json#svc-ai-sales-research",
+      "summary": "Review overdue: Last access review 129 days ago (policy: every 90 days)."
+    },
+    "EV-84e376": {
+      "data": {
+        "broad_groups": [
+          "GG-All-Staff"
+        ],
+        "count": 28
+      },
+      "date": null,
+      "finding": "FND-DP001-doc-comp-bands",
+      "id": "EV-84e376",
+      "kind": "exposure",
+      "source": "company/resources/resources.json#res-shared-general",
+      "summary": "28 active people can reach 'Company Shared Folder' because the ACL grants GG-All-Staff access. By department: Engineering 6, Executive 1, Finance 5, HR 3, IT 1, Marketing 2, Sales 3, Security 2, Support 5."
+    },
+    "EV-8c9cf9": {
+      "data": {},
+      "date": null,
+      "finding": "FND-AI002-svc-ai-support-summarizer",
+      "id": "EV-8c9cf9",
+      "kind": "policy",
+      "source": "company/policies/policies.json#POL-AI-002",
+      "summary": "POL-AI-002: AI agents may not read Restricted data or write to Confidential data without an approved exception."
+    },
+    "EV-b14b46": {
+      "data": {
+        "deadline": "2026-08-21"
+      },
+      "date": "2026-08-21",
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-b14b46",
+      "kind": "policy_deadline",
+      "source": "company/policies/policies.json#POL-AC-003",
+      "summary": "POL-AC-003 required group removal within 1 day(s), by 2026-08-21."
+    },
+    "EV-b7d46b": {
+      "data": {
+        "event_ids": []
+      },
+      "date": null,
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-b7d46b",
+      "kind": "usage",
+      "source": "company/logs/access-events.json",
+      "summary": "No access events by tweiss since the account was disabled."
+    },
+    "EV-c53e22": {
+      "data": {
+        "path": [
+          "dlevi",
+          "GG-Finance-Reports",
+          "DL-Fin-Reports-RO"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-c53e22",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-fin-reports",
+      "summary": "Access path: dlevi -> GG-Finance-Reports -> DL-Fin-Reports-RO -> \\\\fs01\\Finance\\Board-Reports (Read), Confidential data."
+    },
+    "EV-c68ea0": {
+      "data": {
+        "deadline": "2026-09-21"
+      },
+      "date": "2026-09-21",
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-c68ea0",
+      "kind": "policy_deadline",
+      "source": "company/policies/policies.json#POL-AC-001",
+      "summary": "POL-AC-001 required Finance group memberships to be removed by 2026-09-21 (7-day grace period)."
+    },
+    "EV-c928e3": {
+      "data": {
+        "event_id": "evt-00098"
+      },
+      "date": "2026-10-02",
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-c928e3",
+      "kind": "usage_download",
+      "source": "company/logs/access-events.json#evt-00098",
+      "summary": "Download of '2026-Q3-payroll.xlsx' by dlevi on 2026-10-02 at 09:14 UTC."
+    },
+    "EV-c9f9f3": {
+      "data": {
+        "count": 61,
+        "event_ids": [
+          "evt-00018",
+          "evt-00021",
+          "evt-00024",
+          "evt-00026",
+          "evt-00029",
+          "evt-00033",
+          "evt-00038",
+          "evt-00043",
+          "evt-00046",
+          "evt-00049",
+          "evt-00051",
+          "evt-00053",
+          "evt-00055",
+          "evt-00059",
+          "evt-00062",
+          "evt-00068",
+          "evt-00071",
+          "evt-00075",
+          "evt-00077",
+          "evt-00078"
+        ]
+      },
+      "date": "2026-09-06",
+      "finding": "FND-AI002-svc-ai-support-summarizer",
+      "id": "EV-c9f9f3",
+      "kind": "usage",
+      "source": "company/logs/access-events.json",
+      "summary": "61 access event(s) since its last permission change (2026-07-02) (61 read). First 2026-09-06T02:00:00Z, most recent 2026-11-05T02:00:00Z."
+    },
+    "EV-cea8c1": {
+      "data": {
+        "owner": "rgolan"
+      },
+      "date": null,
+      "finding": "FND-AI001-svc-ai-sales-research",
+      "id": "EV-cea8c1",
+      "kind": "agent_attribute",
+      "source": "company/directory/agents.json#svc-ai-sales-research",
+      "summary": "Sales Research Agent (svc-ai-sales-research) is an active Cabinet agent registered on 2026-02-18. Owner: rgolan. Purpose: Prospect research from public sources."
+    },
+    "EV-d09cf7": {
+      "data": {
+        "path": [
+          "dlevi",
+          "GG-Finance-Payroll",
+          "DL-Fin-Payroll-RW"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-d09cf7",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-fin-payroll",
+      "summary": "Access path: dlevi -> GG-Finance-Payroll -> DL-Fin-Payroll-RW -> \\\\fs01\\Finance\\Payroll (Modify), Restricted data."
+    },
+    "EV-d18dc0": {
+      "data": {
+        "date": "2026-07-02"
+      },
+      "date": "2026-07-02",
+      "finding": "FND-AI002-svc-ai-support-summarizer",
+      "id": "EV-d18dc0",
+      "kind": "agent_attribute",
+      "source": "company/directory/agents.json#svc-ai-support-summarizer",
+      "summary": "Support Summarizer Agent (svc-ai-support-summarizer) last had its permissions changed on 2026-07-02."
+    },
+    "EV-d4fa8f": {
+      "data": {
+        "department": "Support"
+      },
+      "date": null,
+      "finding": "FND-AC002-ybar",
+      "id": "EV-d4fa8f",
+      "kind": "user_attribute",
+      "source": "company/directory/users.json#ybar",
+      "summary": "Yossi Bar works in Support."
+    },
+    "EV-d79235": {
+      "data": {
+        "group": "GG-Finance-Reports",
+        "member": "dlevi"
+      },
+      "date": null,
+      "finding": "FND-AC001-dlevi",
+      "id": "EV-d79235",
+      "kind": "membership",
+      "source": "company/directory/groups.json#GG-Finance-Reports",
+      "summary": "dlevi is still a direct member of GG-Finance-Reports, a group bound to Finance."
+    },
+    "EV-e4975e": {
+      "data": {
+        "path": [
+          "svc-ai-support-summarizer",
+          "DL-Cust-PII-RO"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AI002-svc-ai-support-summarizer",
+      "id": "EV-e4975e",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-cust-pii",
+      "summary": "Access path: svc-ai-support-summarizer -> DL-Cust-PII-RO -> \\\\fs01\\Support\\Customer-Data (Read), Restricted data."
+    },
+    "EV-eb82e0": {
+      "data": {
+        "label": "Internal",
+        "resource": "res-shared-general"
+      },
+      "date": null,
+      "finding": "FND-DP001-doc-comp-bands",
+      "id": "EV-eb82e0",
+      "kind": "document_label",
+      "source": "company/resources/documents.json#doc-comp-bands",
+      "summary": "Q3-comp-bands.xlsx is labelled Internal and stored in 'Company Shared Folder' (Internal)."
+    },
+    "EV-f25df7": {
+      "data": {
+        "path": [
+          "svc-ai-sales-research",
+          "DL-Sales-Pipeline-RO"
+        ]
+      },
+      "date": null,
+      "finding": "FND-AI001-svc-ai-sales-research",
+      "id": "EV-f25df7",
+      "kind": "access_path",
+      "source": "company/resources/resources.json#res-sales-pipeline",
+      "summary": "Most sensitive access: svc-ai-sales-research -> DL-Sales-Pipeline-RO -> \\\\fs01\\Sales\\Pipeline (Read), Confidential data."
+    },
+    "EV-f85d42": {
+      "data": {
+        "group": "GG-Sales-Leads",
+        "member": "tweiss"
+      },
+      "date": null,
+      "finding": "FND-AC003-tweiss",
+      "id": "EV-f85d42",
+      "kind": "membership",
+      "source": "company/directory/groups.json#GG-Sales-Leads",
+      "summary": "tweiss (disabled) is still a direct member of GG-Sales-Leads."
+    }
+  },
+  "findings": [
+    {
+      "affected_resources": [
+        {
+          "classification": "Restricted",
+          "id": "res-fin-payroll",
+          "name": "Finance Payroll",
+          "path": "\\\\fs01\\Finance\\Payroll",
+          "permission": "Modify"
+        },
+        {
+          "classification": "Confidential",
+          "id": "res-fin-reports",
+          "name": "Finance Board Reports",
+          "path": "\\\\fs01\\Finance\\Board-Reports",
+          "permission": "Read"
+        }
+      ],
+      "analysis": "---\ntype: analysis\nfinding: FND-AC001-dlevi\ngenerated_by: reference-example\ndate: 2026-11-06\n---\n\n# Dana Levi moved to Engineering but still holds the Finance payroll folder\n\n## What happened\nDana Levi moved from Finance to Engineering on 2026-09-14 [EV-3d3b56]. Policy POL-AC-001 allows seven days to remove the Finance group memberships, so the deadline was 2026-09-21 [EV-c68ea0]. Dana is still a direct member of both GG-Finance-Payroll [EV-09f5a6] and GG-Finance-Reports [EV-d79235].\n\n## Why it matters\nThose two groups lead to the Finance Payroll folder with Modify rights, which holds Restricted data [EV-d09cf7], and to the Board Reports folder with Read rights, which holds Confidential data [EV-c53e22]. The engine scores this Critical, 100 out of 100. The biggest part of the score is the sensitivity of the payroll data. The time since the deadline and the fact that the access was used add the next largest parts.\n\n## What the evidence shows\n- The move happened 53 days before the snapshot [EV-3d3b56].\n- Both memberships are direct, so removing Dana from the two groups removes the access [EV-09f5a6] [EV-d79235].\n- There were three access events after the deadline, two reads and one download, between 2026-09-22 and 2026-10-21 [EV-4aa7d0].\n- The download was the file 2026-Q3-payroll.xlsx, on 2026-10-02 at 09:14 UTC [EV-c928e3].\n\n## What the evidence does not show\n- Why the memberships were left in place. A missed removal and an unrecorded decision look identical in this data.\n- What Dana did with the downloaded file, or whether Dana needed it for work. A download is an access event, not proof of misuse.\n- What the two reads were for.\n\n## What the proposed fix does\nThe plan removes Dana from GG-Finance-Payroll and GG-Finance-Reports. After it is applied, the engine checks that Dana can no longer reach the Finance Payroll or Board Reports folders, and that Dana still has working access to the Engineering wiki and the general shared resources. No other person loses access.\n\nTwo follow-ups are for people, not the engine. Security asks Dana and the manager whether the downloaded file is needed, and has it deleted or justified. The Finance data owner is told that Restricted and Confidential data was opened after the deadline.\n\n## Questions for the approver\n1. Is there any business reason Dana should keep either Finance group? If there is, the route is a time-limited exception with a named approver, not leaving the membership in place.\n2. Who will follow up on the 2026-10-02 download [EV-c928e3]?\n",
+      "analysis_check": {
+        "cited": 8,
+        "generated_by": "reference-example",
+        "ok": true,
+        "problems": [],
+        "type": "analysis"
+      },
+      "approval": null,
+      "eligible_approvers": [
+        {
+          "id": "npeled",
+          "name": "Noa Peled",
+          "role": "security-admin",
+          "title": "CISO"
+        },
+        {
+          "id": "rtal",
+          "name": "Ron Tal",
+          "role": "data-owner",
+          "title": "CFO"
+        }
+      ],
+      "entities": [
+        "user:dlevi"
+      ],
+      "evidence": [
+        "EV-3d3b56",
+        "EV-c68ea0",
+        "EV-09f5a6",
+        "EV-d79235",
+        "EV-d09cf7",
+        "EV-c53e22",
+        "EV-4aa7d0",
+        "EV-c928e3"
+      ],
+      "excluded_approvers": [
+        {
+          "id": "hshani",
+          "name": "Hadas Shani",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "lorr",
+          "name": "Lena Orr",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "gamar",
+          "name": "Gil Amar",
+          "reason": "it-admin approvals are limited to Confidential data and below"
+        }
+      ],
+      "history": [
+        {
+          "actor": "engine",
+          "event": "finding.opened",
+          "seq": 1,
+          "ts": "2026-11-11T11:39:19Z"
+        },
+        {
+          "actor": "engine",
+          "event": "proposal.created",
+          "seq": 2,
+          "ts": "2026-11-11T11:39:19Z"
+        }
+      ],
+      "id": "FND-AC001-dlevi",
+      "investigation": null,
+      "investigation_check": null,
+      "plan": {
+        "actions": [
+          {
+            "group": "GG-Finance-Payroll",
+            "inverse": {
+              "group": "GG-Finance-Payroll",
+              "member": "dlevi",
+              "type": "add_group_member"
+            },
+            "member": "dlevi",
+            "type": "remove_group_member",
+            "why": "Group is bound to a department the person has left (POL-AC-001)."
+          },
+          {
+            "group": "GG-Finance-Reports",
+            "inverse": {
+              "group": "GG-Finance-Reports",
+              "member": "dlevi",
+              "type": "add_group_member"
+            },
+            "member": "dlevi",
+            "type": "remove_group_member",
+            "why": "Group is bound to a department the person has left (POL-AC-001)."
+          }
+        ],
+        "approval_requirement": {
+          "max_classification": "Restricted",
+          "owner_departments": [
+            "Finance"
+          ],
+          "roles_any_of": [
+            "security-admin",
+            "data-owner",
+            "it-admin"
+          ]
+        },
+        "expected": {
+          "collateral": [],
+          "removes_access": [
+            {
+              "principal": "dlevi",
+              "resource": "res-fin-payroll"
+            },
+            {
+              "principal": "dlevi",
+              "resource": "res-fin-reports"
+            }
+          ],
+          "retains_access": [
+            {
+              "at_least": "Modify",
+              "principal": "dlevi",
+              "resource": "res-eng-wiki"
+            },
+            {
+              "at_least": "Read",
+              "principal": "dlevi",
+              "resource": "res-hr-general"
+            },
+            {
+              "at_least": "Read",
+              "principal": "dlevi",
+              "resource": "res-mkt-assets"
+            },
+            {
+              "at_least": "Modify",
+              "principal": "dlevi",
+              "resource": "res-shared-general"
+            },
+            {
+              "at_least": "Read",
+              "principal": "dlevi",
+              "resource": "res-support-kb"
+            }
+          ]
+        },
+        "manual_steps": [
+          "Security to ask the person and their manager whether the file(s) downloaded after the deadline (see the download evidence) are needed, and have them deleted or justified. Record the outcome.",
+          "Tell the data owner that Restricted or Confidential data was opened after the policy deadline."
+        ],
+        "plan_hash": "38486e58b138dd1fc5b209ef90c4b05aae4bcc382921cd30ac33cbbe8744003e",
+        "status": "executable"
+      },
+      "policy": "POL-AC-001",
+      "policy_title": "Access follows the role",
+      "related": [],
+      "risk_factors": [
+        {
+          "detail": "Most sensitive data reachable: Restricted",
+          "name": "Data sensitivity",
+          "points": 40
+        },
+        {
+          "detail": "Highest permission: Modify",
+          "name": "Privilege level",
+          "points": 10
+        },
+        {
+          "detail": "46 day(s) beyond the policy deadline",
+          "name": "Time out of policy",
+          "points": 20
+        },
+        {
+          "detail": "3 access event(s) after the policy deadline",
+          "name": "Access actually used",
+          "points": 20
+        },
+        {
+          "detail": "1 download or copy event(s)",
+          "name": "Data left the share",
+          "points": 10
+        }
+      ],
+      "risk_score": 100,
+      "severity": "Critical",
+      "stage": "awaiting_approval",
+      "stage_notes": [],
+      "status": "open",
+      "subject": {
+        "id": "dlevi",
+        "name": "Dana Levi",
+        "type": "user"
+      },
+      "summary": "Dana Levi moved from Finance to Engineering on 2026-09-14 but is still in 2 Finance group(s). Those groups still grant access to 2 resource(s) (highest classification: Restricted). The 7-day grace period ended 46 day(s) ago, and the access was used 3 time(s) since.",
+      "title": "Stale Finance access after move to Engineering",
+      "violation_since": "2026-09-21"
+    },
+    {
+      "affected_resources": [
+        {
+          "classification": "Restricted",
+          "id": "res-cust-pii",
+          "name": "Customer Data",
+          "path": "\\\\fs01\\Support\\Customer-Data",
+          "permission": "Read"
+        }
+      ],
+      "analysis": "---\ntype: analysis\nfinding: FND-AI002-svc-ai-support-summarizer\ngenerated_by: reference-example\ndate: 2026-11-06\n---\n\n# The Support Summarizer Agent reads a Restricted customer folder that policy forbids for AI agents\n\n## What happened\nThe Support Summarizer Agent is a member of the DL-Cust-PII-RO group, which gives it read access to the Customer-Data folder. That folder holds Restricted data [EV-e4975e]. POL-AI-002 says AI agents may not read Restricted data without an approved exception [EV-8c9cf9]. The agent's permissions were last changed on 2026-07-02 [EV-d18dc0].\n\n## Why it matters\nThe access is in use, not just available: the log shows 61 reads between 2026-09-06 and 2026-11-05 [EV-c9f9f3]. That is consistent with the nightly schedule in the agent's registered purpose [EV-49c668]. An AI agent acts without a person watching each step, which the engine counts as extra risk. The engine scores this Critical, 95 out of 100. The biggest part of the score is the sensitivity of the data, followed by the time out of policy and the use.\n\n## What the evidence shows\n- The access is read-only, through one group, to one Restricted folder [EV-e4975e].\n- The policy gives AI agents no access to Restricted data unless an exception was approved [EV-8c9cf9].\n- The log holds 61 read events since the last permission change [EV-c9f9f3].\n\n## What the evidence does not show\n- Whether the agent needs this folder to do its job. Its registered purpose is to summarise support tickets every night [EV-49c668], which may or may not require customer records.\n- Whether anything the agent read ended up in a summary or left the folder. The log records reads only.\n- How far back the access log goes. The first logged read is 2026-09-06 [EV-c9f9f3], although the permissions changed on 2026-07-02 [EV-d18dc0], so earlier reads may exist that the log does not hold.\n\n## What the proposed fix does\nThe plan removes svc-ai-support-summarizer from DL-Cust-PII-RO. The agent can then no longer read the Customer-Data folder, and it keeps its access to the Support knowledge base. If the agent really needs the customer data, the plan asks for a time-limited exception with a named approver and an expiry date, and asks the agent's owner to write down why the agent needs it first.\n\nThis agent currently has no active owner (see FND-AI001-svc-ai-support-summarizer), which affects who can make that request.\n\n## Questions for the approver\n1. Does the nightly ticket summary need the customer folder? If it does, who will own the exception request while the agent has no owner [EV-49c668]?\n2. Should the removal wait for a new owner, or happen now? The agent reads the folder on its schedule, with the latest logged read on 2026-11-05 [EV-c9f9f3].\n",
+      "analysis_check": {
+        "cited": 5,
+        "generated_by": "reference-example",
+        "ok": true,
+        "problems": [],
+        "type": "analysis"
+      },
+      "approval": null,
+      "eligible_approvers": [
+        {
+          "id": "npeled",
+          "name": "Noa Peled",
+          "role": "security-admin",
+          "title": "CISO"
+        },
+        {
+          "id": "lorr",
+          "name": "Lena Orr",
+          "role": "data-owner",
+          "title": "Head of Support"
+        }
+      ],
+      "entities": [
+        "agent:svc-ai-support-summarizer",
+        "user:tweiss"
+      ],
+      "evidence": [
+        "EV-d18dc0",
+        "EV-8c9cf9",
+        "EV-e4975e",
+        "EV-c9f9f3"
+      ],
+      "excluded_approvers": [
+        {
+          "id": "rtal",
+          "name": "Ron Tal",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "hshani",
+          "name": "Hadas Shani",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "gamar",
+          "name": "Gil Amar",
+          "reason": "it-admin approvals are limited to Confidential data and below"
+        }
+      ],
+      "history": [
+        {
+          "actor": "engine",
+          "event": "finding.opened",
+          "seq": 3,
+          "ts": "2026-11-11T11:39:19Z"
+        },
+        {
+          "actor": "engine",
+          "event": "proposal.created",
+          "seq": 4,
+          "ts": "2026-11-11T11:39:19Z"
+        }
+      ],
+      "id": "FND-AI002-svc-ai-support-summarizer",
+      "investigation": null,
+      "investigation_check": null,
+      "plan": {
+        "actions": [
+          {
+            "group": "DL-Cust-PII-RO",
+            "inverse": {
+              "group": "DL-Cust-PII-RO",
+              "member": "svc-ai-support-summarizer",
+              "type": "add_group_member"
+            },
+            "member": "svc-ai-support-summarizer",
+            "type": "remove_group_member",
+            "why": "Provides access that policy does not allow for this principal."
+          }
+        ],
+        "approval_requirement": {
+          "max_classification": "Restricted",
+          "owner_departments": [
+            "Support"
+          ],
+          "roles_any_of": [
+            "security-admin",
+            "data-owner",
+            "it-admin"
+          ]
+        },
+        "expected": {
+          "collateral": [],
+          "removes_access": [
+            {
+              "principal": "svc-ai-support-summarizer",
+              "resource": "res-cust-pii"
+            }
+          ],
+          "retains_access": [
+            {
+              "at_least": "Modify",
+              "principal": "svc-ai-support-summarizer",
+              "resource": "res-support-kb"
+            }
+          ]
+        },
+        "manual_steps": [
+          "If the access is genuinely needed, request a time-limited exception through the access approval process with a named approver and an expiry date.",
+          "The agent's owner documents why the agent needs this data before any exception is requested."
+        ],
+        "plan_hash": "0ab2cbb02b689d573868c8705791219ba708d87c7386a0ea85054c4c38c8e5fd",
+        "status": "executable"
+      },
+      "policy": "POL-AI-002",
+      "policy_title": "AI agents follow least privilege",
+      "related": [
+        "FND-AC003-tweiss",
+        "FND-AI001-svc-ai-support-summarizer"
+      ],
+      "risk_factors": [
+        {
+          "detail": "Most sensitive data reachable: Restricted",
+          "name": "Data sensitivity",
+          "points": 40
+        },
+        {
+          "detail": "Highest permission: Read",
+          "name": "Privilege level",
+          "points": 5
+        },
+        {
+          "detail": "AI agent acts without a person watching each step",
+          "name": "Autonomous actor",
+          "points": 5
+        },
+        {
+          "detail": "127 day(s) beyond the policy deadline",
+          "name": "Time out of policy",
+          "points": 25
+        },
+        {
+          "detail": "61 access event(s) since the last permission change",
+          "name": "Access actually used",
+          "points": 20
+        }
+      ],
+      "risk_score": 95,
+      "severity": "Critical",
+      "stage": "awaiting_approval",
+      "stage_notes": [],
+      "status": "open",
+      "subject": {
+        "id": "svc-ai-support-summarizer",
+        "name": "Support Summarizer Agent",
+        "type": "agent"
+      },
+      "summary": "Support Summarizer Agent can reach 1 resource(s) that policy forbids for AI agents (highest: Restricted). It used that access 61 time(s) since its permissions last changed on 2026-07-02.",
+      "title": "AI agent can read Restricted data",
+      "violation_since": "2026-07-02"
+    },
+    {
+      "affected_resources": [
+        {
+          "classification": "Confidential",
+          "id": "res-hr-reviews",
+          "name": "HR Performance Reviews",
+          "path": "\\\\fs01\\HR\\Performance-Reviews",
+          "permission": "Read"
+        }
+      ],
+      "analysis": null,
+      "analysis_check": null,
+      "approval": null,
+      "eligible_approvers": [
+        {
+          "id": "npeled",
+          "name": "Noa Peled",
+          "role": "security-admin",
+          "title": "CISO"
+        },
+        {
+          "id": "hshani",
+          "name": "Hadas Shani",
+          "role": "data-owner",
+          "title": "HR Director"
+        },
+        {
+          "id": "gamar",
+          "name": "Gil Amar",
+          "role": "it-admin",
+          "title": "IT Administrator"
+        }
+      ],
+      "entities": [
+        "user:ybar"
+      ],
+      "evidence": [
+        "EV-d4fa8f",
+        "EV-3ddf64",
+        "EV-62bbf9",
+        "EV-66ed2f"
+      ],
+      "excluded_approvers": [
+        {
+          "id": "rtal",
+          "name": "Ron Tal",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "lorr",
+          "name": "Lena Orr",
+          "reason": "Does not own the affected department's data"
+        }
+      ],
+      "history": [
+        {
+          "actor": "engine",
+          "event": "finding.opened",
+          "seq": 5,
+          "ts": "2026-11-11T11:39:19Z"
+        },
+        {
+          "actor": "engine",
+          "event": "proposal.created",
+          "seq": 6,
+          "ts": "2026-11-11T11:39:19Z"
+        }
+      ],
+      "id": "FND-AC002-ybar",
+      "investigation": null,
+      "investigation_check": null,
+      "plan": {
+        "actions": [
+          {
+            "group": "DL-HR-Reviews-RO",
+            "inverse": {
+              "group": "DL-HR-Reviews-RO",
+              "member": "ybar",
+              "type": "add_group_member"
+            },
+            "member": "ybar",
+            "type": "remove_group_member",
+            "why": "Provides access that policy does not allow for this principal."
+          }
+        ],
+        "approval_requirement": {
+          "max_classification": "Confidential",
+          "owner_departments": [
+            "HR"
+          ],
+          "roles_any_of": [
+            "security-admin",
+            "data-owner",
+            "it-admin"
+          ]
+        },
+        "expected": {
+          "collateral": [],
+          "removes_access": [
+            {
+              "principal": "ybar",
+              "resource": "res-hr-reviews"
+            }
+          ],
+          "retains_access": [
+            {
+              "at_least": "Read",
+              "principal": "ybar",
+              "resource": "res-cust-pii"
+            },
+            {
+              "at_least": "Read",
+              "principal": "ybar",
+              "resource": "res-eng-wiki"
+            },
+            {
+              "at_least": "Read",
+              "principal": "ybar",
+              "resource": "res-hr-general"
+            },
+            {
+              "at_least": "Read",
+              "principal": "ybar",
+              "resource": "res-mkt-assets"
+            },
+            {
+              "at_least": "Modify",
+              "principal": "ybar",
+              "resource": "res-shared-general"
+            },
+            {
+              "at_least": "Modify",
+              "principal": "ybar",
+              "resource": "res-support-kb"
+            }
+          ]
+        },
+        "manual_steps": [
+          "If the access is genuinely needed, request a time-limited exception through the access approval process with a named approver and an expiry date."
+        ],
+        "plan_hash": "15fe64c3e6407579f64bb7afa16c4ddd6fd4bb3ad2ae5500a9e7b4275c1fffdc",
+        "status": "executable"
+      },
+      "policy": "POL-AC-002",
+      "policy_title": "Sensitive data stays with its department",
+      "related": [],
+      "risk_factors": [
+        {
+          "detail": "Most sensitive data reachable: Confidential",
+          "name": "Data sensitivity",
+          "points": 25
+        },
+        {
+          "detail": "Highest permission: Read",
+          "name": "Privilege level",
+          "points": 5
+        },
+        {
+          "detail": "37 day(s) beyond the policy deadline",
+          "name": "Time out of policy",
+          "points": 20
+        },
+        {
+          "detail": "2 access event(s) since the exception expired (2026-09-30)",
+          "name": "Access actually used",
+          "points": 20
+        }
+      ],
+      "risk_score": 70,
+      "severity": "High",
+      "stage": "awaiting_approval",
+      "stage_notes": [],
+      "status": "open",
+      "subject": {
+        "id": "ybar",
+        "name": "Yossi Bar",
+        "type": "user"
+      },
+      "summary": "Yossi Bar (Support) can reach 1 protected resource(s) outside the allowed departments, with an exception that has expired. The access was used 2 time(s) since the exception expired (2026-09-30).",
+      "title": "Out-of-department access to Confidential data",
+      "violation_since": "2026-09-30"
+    },
+    {
+      "affected_resources": [
+        {
+          "classification": "Internal",
+          "id": "res-shared-general",
+          "name": "Company Shared Folder",
+          "path": "\\\\fs01\\Shared\\Company-General",
+          "permission": "Modify"
+        }
+      ],
+      "analysis": "---\ntype: analysis\nfinding: FND-DP001-doc-comp-bands\ngenerated_by: reference-example\ndate: 2026-11-06\n---\n\n# A salary document is labelled Internal and sits where 28 people can open it\n\n## What is exposed\nThe file Q3-comp-bands.xlsx. A DLP scan found salary data in it and says it needs Confidential protection or higher [EV-314c69]. It is labelled Internal and stored in the Company Shared Folder, which is also classed Internal [EV-eb82e0].\n\n## Who can reach it\n28 active people can reach the Company Shared Folder, because its access list grants the all-staff group access [EV-84e376]. By department that is Engineering 6, Executive 1, Finance 5, HR 3, IT 1, Marketing 2, Sales 3, Security 2 and Support 5 [EV-84e376]. Only 3 of the 28 are in HR, the owning department.\n\n## Who has already opened it\nThe log shows 3 access events by people outside HR, from gavni, nlevy and tshapira. The first was on 2026-10-12 and the latest on 2026-11-02 [EV-1f9290].\n\n## What the evidence does not show\n- Whether those three had a reason to open the file, for example a manager reviewing pay for a team.\n- Whether anyone copied the file elsewhere. The evidence lists opens, not copies.\n- Whether the DLP result is right. A scan can misjudge what a file contains, so the HR owner should confirm the file really holds salary data [EV-314c69].\n\n## What the proposed fix does\nTwo steps. The label changes from Internal to Confidential. The file moves from the Company Shared Folder to the HR Compensation folder, which is a Confidential folder owned by HR. After that, access to the file follows the HR folder's access list instead of the all-staff group.\n\nOne follow-up is for a person, not the engine: the data owner checks who outside HR opened the file [EV-1f9290] and decides what to do about it.\n\n## Questions for the data owner\n1. Is the Q3 compensation file meant to be visible to HR only?\n2. Who should ask gavni, nlevy and tshapira why they opened it, and is that needed?\n",
+      "analysis_check": {
+        "cited": 4,
+        "generated_by": "reference-example",
+        "ok": true,
+        "problems": [],
+        "type": "analysis"
+      },
+      "approval": null,
+      "eligible_approvers": [
+        {
+          "id": "npeled",
+          "name": "Noa Peled",
+          "role": "security-admin",
+          "title": "CISO"
+        },
+        {
+          "id": "hshani",
+          "name": "Hadas Shani",
+          "role": "data-owner",
+          "title": "HR Director"
+        },
+        {
+          "id": "gamar",
+          "name": "Gil Amar",
+          "role": "it-admin",
+          "title": "IT Administrator"
+        }
+      ],
+      "entities": [
+        "document:doc-comp-bands"
+      ],
+      "evidence": [
+        "EV-314c69",
+        "EV-eb82e0",
+        "EV-84e376",
+        "EV-1f9290"
+      ],
+      "excluded_approvers": [
+        {
+          "id": "rtal",
+          "name": "Ron Tal",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "lorr",
+          "name": "Lena Orr",
+          "reason": "Does not own the affected department's data"
+        }
+      ],
+      "history": [
+        {
+          "actor": "engine",
+          "event": "finding.opened",
+          "seq": 7,
+          "ts": "2026-11-11T11:39:19Z"
+        },
+        {
+          "actor": "engine",
+          "event": "proposal.created",
+          "seq": 8,
+          "ts": "2026-11-11T11:39:19Z"
+        }
+      ],
+      "id": "FND-DP001-doc-comp-bands",
+      "investigation": null,
+      "investigation_check": null,
+      "plan": {
+        "actions": [
+          {
+            "document": "doc-comp-bands",
+            "from": "Internal",
+            "inverse": {
+              "document": "doc-comp-bands",
+              "from": "Confidential",
+              "to": "Internal",
+              "type": "set_classification"
+            },
+            "to": "Confidential",
+            "type": "set_classification",
+            "why": "The content requires at least Confidential."
+          },
+          {
+            "document": "doc-comp-bands",
+            "from": "res-shared-general",
+            "inverse": {
+              "document": "doc-comp-bands",
+              "from": "res-hr-comp",
+              "to": "res-shared-general",
+              "type": "move_document"
+            },
+            "to": "res-hr-comp",
+            "type": "move_document",
+            "why": "Move to the lowest-classified location owned by HR that meets Confidential."
+          }
+        ],
+        "approval_requirement": {
+          "max_classification": "Confidential",
+          "owner_departments": [
+            "HR",
+            "IT"
+          ],
+          "roles_any_of": [
+            "security-admin",
+            "data-owner",
+            "it-admin"
+          ]
+        },
+        "expected": {
+          "collateral": [],
+          "removes_access": [],
+          "retains_access": []
+        },
+        "manual_steps": [
+          "Check who outside HR opened the file (see usage evidence) and tell the data owner."
+        ],
+        "plan_hash": "38523d2a5777ef54d95133f82b10dec6d3495d624f76c4f988a895583a082e8d",
+        "status": "executable"
+      },
+      "policy": "POL-DP-001",
+      "policy_title": "Content is classified and stored by what it contains",
+      "related": [],
+      "risk_factors": [
+        {
+          "detail": "Most sensitive data reachable: Confidential",
+          "name": "Data sensitivity",
+          "points": 25
+        },
+        {
+          "detail": "Highest permission: Modify",
+          "name": "Privilege level",
+          "points": 10
+        },
+        {
+          "detail": "28 active principal(s) can reach the data",
+          "name": "Exposure breadth",
+          "points": 15
+        },
+        {
+          "detail": "3 access event(s) by people outside the owning department",
+          "name": "Access actually used",
+          "points": 20
+        }
+      ],
+      "risk_score": 70,
+      "severity": "High",
+      "stage": "awaiting_approval",
+      "stage_notes": [],
+      "status": "open",
+      "subject": {
+        "id": "doc-comp-bands",
+        "name": "Q3-comp-bands.xlsx",
+        "type": "document"
+      },
+      "summary": "Q3-comp-bands.xlsx contains salary data but is labelled Internal and sits in 'Company Shared Folder' (Internal), where 28 people can reach it (everyone in GG-All-Staff). People outside HR opened it 3 time(s).",
+      "title": "Sensitive document under-classified and over-shared",
+      "violation_since": null
+    },
+    {
+      "affected_resources": [
+        {
+          "classification": "Restricted",
+          "id": "res-cust-pii",
+          "name": "Customer Data",
+          "path": "\\\\fs01\\Support\\Customer-Data",
+          "permission": "Read"
+        },
+        {
+          "classification": "Internal",
+          "id": "res-support-kb",
+          "name": "Support Knowledge Base",
+          "path": "\\\\fs01\\Support\\Knowledge-Base",
+          "permission": "Modify"
+        }
+      ],
+      "analysis": null,
+      "analysis_check": null,
+      "approval": null,
+      "eligible_approvers": [
+        {
+          "id": "npeled",
+          "name": "Noa Peled",
+          "role": "security-admin",
+          "title": "CISO"
+        }
+      ],
+      "entities": [
+        "agent:svc-ai-support-summarizer",
+        "user:tweiss"
+      ],
+      "evidence": [
+        "EV-49c668",
+        "EV-26a4b7",
+        "EV-516422",
+        "EV-7b5a52"
+      ],
+      "excluded_approvers": [
+        {
+          "id": "rtal",
+          "name": "Ron Tal",
+          "reason": "Role data-owner cannot approve this kind of change"
+        },
+        {
+          "id": "hshani",
+          "name": "Hadas Shani",
+          "reason": "Role data-owner cannot approve this kind of change"
+        },
+        {
+          "id": "lorr",
+          "name": "Lena Orr",
+          "reason": "Separation of duties: involved in this finding"
+        },
+        {
+          "id": "gamar",
+          "name": "Gil Amar",
+          "reason": "Role it-admin cannot approve this kind of change"
+        }
+      ],
+      "history": [
+        {
+          "actor": "engine",
+          "event": "finding.opened",
+          "seq": 9,
+          "ts": "2026-11-11T11:39:19Z"
+        },
+        {
+          "actor": "engine",
+          "event": "proposal.created",
+          "seq": 10,
+          "ts": "2026-11-11T11:39:19Z"
+        }
+      ],
+      "id": "FND-AI001-svc-ai-support-summarizer",
+      "investigation": null,
+      "investigation_check": null,
+      "plan": {
+        "actions": [
+          {
+            "agent": "svc-ai-support-summarizer",
+            "from": "tweiss",
+            "inverse": {
+              "agent": "svc-ai-support-summarizer",
+              "from": "lorr",
+              "to": "tweiss",
+              "type": "set_agent_owner"
+            },
+            "to": "lorr",
+            "type": "set_agent_owner",
+            "why": "Interim owner is the departed owner's manager."
+          }
+        ],
+        "approval_requirement": {
+          "max_classification": "Restricted",
+          "owner_departments": [
+            "Support"
+          ],
+          "roles_any_of": [
+            "security-admin"
+          ]
+        },
+        "expected": {
+          "collateral": [],
+          "removes_access": [],
+          "retains_access": []
+        },
+        "manual_steps": [
+          "Lena Orr confirms they accept ownership of Support Summarizer Agent and completes an access review within 5 business days.",
+          "The agent's owner completes the access review and records it in the agent registry."
+        ],
+        "plan_hash": "03707d8cab7473f2fbe9e0757c0446b0ffbaf6060333e5a2ff6b856848fac2c4",
+        "status": "executable"
+      },
+      "policy": "POL-AI-001",
+      "policy_title": "Every AI agent has an accountable owner",
+      "related": [
+        "FND-AC003-tweiss",
+        "FND-AI002-svc-ai-support-summarizer"
+      ],
+      "risk_factors": [
+        {
+          "detail": "Most sensitive data reachable: Restricted (weighted x0.5 for governance findings)",
+          "name": "Data reachable by the agent",
+          "points": 20
+        },
+        {
+          "detail": "Owner Tom Weiss left; account disabled on 2026-08-20.",
+          "name": "Governance gap: owner inactive",
+          "points": 30
+        },
+        {
+          "detail": "Last access review 170 days ago (policy: every 90 days).",
+          "name": "Governance gap: review overdue",
+          "points": 5
+        },
+        {
+          "detail": "AI agent acts without a person watching each step",
+          "name": "Autonomous actor",
+          "points": 5
+        }
+      ],
+      "risk_score": 60,
+      "severity": "High",
+      "stage": "awaiting_approval",
+      "stage_notes": [],
+      "status": "open",
+      "subject": {
+        "id": "svc-ai-support-summarizer",
+        "name": "Support Summarizer Agent",
+        "type": "agent"
+      },
+      "summary": "Support Summarizer Agent has 2 governance gap(s): Owner Tom Weiss left; account disabled on 2026-08-20. Last access review 170 days ago (policy: every 90 days).",
+      "title": "AI agent without accountable owner or current review",
+      "violation_since": null
+    },
+    {
+      "affected_resources": [
+        {
+          "classification": "Confidential",
+          "id": "res-sales-pipeline",
+          "name": "Sales Pipeline",
+          "path": "\\\\fs01\\Sales\\Pipeline",
+          "permission": "Read"
+        },
+        {
+          "classification": "Internal",
+          "id": "res-support-kb",
+          "name": "Support Knowledge Base",
+          "path": "\\\\fs01\\Support\\Knowledge-Base",
+          "permission": "Modify"
+        }
+      ],
+      "analysis": null,
+      "analysis_check": null,
+      "approval": null,
+      "eligible_approvers": [
+        {
+          "id": "npeled",
+          "name": "Noa Peled",
+          "role": "security-admin",
+          "title": "CISO"
+        },
+        {
+          "id": "lorr",
+          "name": "Lena Orr",
+          "role": "data-owner",
+          "title": "Head of Support"
+        },
+        {
+          "id": "gamar",
+          "name": "Gil Amar",
+          "role": "it-admin",
+          "title": "IT Administrator"
+        }
+      ],
+      "entities": [
+        "agent:svc-ai-support-summarizer",
+        "user:tweiss"
+      ],
+      "evidence": [
+        "EV-5474e2",
+        "EV-b14b46",
+        "EV-f85d42",
+        "EV-26a8e4",
+        "EV-45e5d2",
+        "EV-5ec222",
+        "EV-5170dc",
+        "EV-b7d46b"
+      ],
+      "excluded_approvers": [
+        {
+          "id": "rtal",
+          "name": "Ron Tal",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "hshani",
+          "name": "Hadas Shani",
+          "reason": "Does not own the affected department's data"
+        }
+      ],
+      "history": [
+        {
+          "actor": "engine",
+          "event": "finding.opened",
+          "seq": 11,
+          "ts": "2026-11-11T11:39:19Z"
+        },
+        {
+          "actor": "engine",
+          "event": "proposal.created",
+          "seq": 12,
+          "ts": "2026-11-11T11:39:19Z"
+        }
+      ],
+      "id": "FND-AC003-tweiss",
+      "investigation": null,
+      "investigation_check": null,
+      "plan": {
+        "actions": [
+          {
+            "group": "GG-Sales-Leads",
+            "inverse": {
+              "group": "GG-Sales-Leads",
+              "member": "tweiss",
+              "type": "add_group_member"
+            },
+            "member": "tweiss",
+            "type": "remove_group_member",
+            "why": "Account belongs to someone who has left (POL-AC-003)."
+          },
+          {
+            "group": "GG-Support-Automation",
+            "inverse": {
+              "group": "GG-Support-Automation",
+              "member": "tweiss",
+              "type": "add_group_member"
+            },
+            "member": "tweiss",
+            "type": "remove_group_member",
+            "why": "Account belongs to someone who has left (POL-AC-003)."
+          }
+        ],
+        "approval_requirement": {
+          "max_classification": "Confidential",
+          "owner_departments": [
+            "Sales",
+            "Support"
+          ],
+          "roles_any_of": [
+            "security-admin",
+            "data-owner",
+            "it-admin"
+          ]
+        },
+        "expected": {
+          "collateral": [],
+          "removes_access": [
+            {
+              "principal": "tweiss",
+              "resource": "res-sales-pipeline"
+            }
+          ],
+          "retains_access": [
+            {
+              "at_least": "Read",
+              "principal": "tweiss",
+              "resource": "res-eng-wiki"
+            },
+            {
+              "at_least": "Read",
+              "principal": "tweiss",
+              "resource": "res-hr-general"
+            },
+            {
+              "at_least": "Read",
+              "principal": "tweiss",
+              "resource": "res-mkt-assets"
+            },
+            {
+              "at_least": "Modify",
+              "principal": "tweiss",
+              "resource": "res-shared-general"
+            },
+            {
+              "at_least": "Read",
+              "principal": "tweiss",
+              "resource": "res-support-kb"
+            }
+          ]
+        },
+        "manual_steps": [
+          "Reassign ownership of AI agent svc-ai-support-summarizer (see FND-AI001-svc-ai-support-summarizer) before the owner's access is fully removed."
+        ],
+        "plan_hash": "06ebff733775708a22d5e7390740a3ae1d8353befdc0721a7881d1ff0bd8d4d8",
+        "status": "executable"
+      },
+      "policy": "POL-AC-003",
+      "policy_title": "Leavers lose their groups",
+      "related": [
+        "FND-AI001-svc-ai-support-summarizer",
+        "FND-AI002-svc-ai-support-summarizer"
+      ],
+      "risk_factors": [
+        {
+          "detail": "Most sensitive data reachable: Confidential",
+          "name": "Data sensitivity",
+          "points": 25
+        },
+        {
+          "detail": "Highest permission: Modify",
+          "name": "Privilege level",
+          "points": 10
+        },
+        {
+          "detail": "77 day(s) beyond the policy deadline",
+          "name": "Time out of policy",
+          "points": 20
+        },
+        {
+          "detail": "No access events since the account was disabled",
+          "name": "Access actually used",
+          "points": 0
+        },
+        {
+          "detail": "The account cannot sign in, which lowers (but does not remove) the risk",
+          "name": "Mitigation: account disabled",
+          "points": -15
+        }
+      ],
+      "risk_score": 40,
+      "severity": "Medium",
+      "stage": "awaiting_approval",
+      "stage_notes": [],
+      "status": "open",
+      "subject": {
+        "id": "tweiss",
+        "name": "Tom Weiss",
+        "type": "user"
+      },
+      "summary": "Tom Weiss left on 2026-08-20. The account is disabled but still belongs to 2 group(s) beyond the baseline, reaching 2 resource(s), and is the owner of 1 active AI agent(s).",
+      "title": "Leaver still in 2 group(s)",
+      "violation_since": "2026-08-21"
+    },
+    {
+      "affected_resources": [
+        {
+          "classification": "Confidential",
+          "id": "res-sales-pipeline",
+          "name": "Sales Pipeline",
+          "path": "\\\\fs01\\Sales\\Pipeline",
+          "permission": "Read"
+        }
+      ],
+      "analysis": null,
+      "analysis_check": null,
+      "approval": null,
+      "eligible_approvers": [
+        {
+          "id": "npeled",
+          "name": "Noa Peled",
+          "role": "security-admin",
+          "title": "CISO"
+        },
+        {
+          "id": "gamar",
+          "name": "Gil Amar",
+          "role": "it-admin",
+          "title": "IT Administrator"
+        }
+      ],
+      "entities": [
+        "agent:svc-ai-sales-research",
+        "user:rgolan"
+      ],
+      "evidence": [
+        "EV-cea8c1",
+        "EV-7f27e3",
+        "EV-f25df7"
+      ],
+      "excluded_approvers": [
+        {
+          "id": "rtal",
+          "name": "Ron Tal",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "hshani",
+          "name": "Hadas Shani",
+          "reason": "Does not own the affected department's data"
+        },
+        {
+          "id": "lorr",
+          "name": "Lena Orr",
+          "reason": "Does not own the affected department's data"
+        }
+      ],
+      "history": [
+        {
+          "actor": "engine",
+          "event": "finding.opened",
+          "seq": 13,
+          "ts": "2026-11-11T11:39:19Z"
+        },
+        {
+          "actor": "engine",
+          "event": "proposal.created",
+          "seq": 14,
+          "ts": "2026-11-11T11:39:19Z"
+        }
+      ],
+      "id": "FND-AI001-svc-ai-sales-research",
+      "investigation": null,
+      "investigation_check": null,
+      "plan": {
+        "actions": [],
+        "approval_requirement": {
+          "max_classification": "Confidential",
+          "owner_departments": [
+            "Sales"
+          ],
+          "roles_any_of": [
+            "security-admin",
+            "data-owner",
+            "it-admin"
+          ]
+        },
+        "expected": {
+          "collateral": [],
+          "removes_access": [],
+          "retains_access": []
+        },
+        "manual_steps": [
+          "The agent's owner completes the access review and records it in the agent registry."
+        ],
+        "plan_hash": "aa293572fca8dfeb5b0507569437793e14156906239055e73c82176545aa4f8d",
+        "status": "manual_only"
+      },
+      "policy": "POL-AI-001",
+      "policy_title": "Every AI agent has an accountable owner",
+      "related": [],
+      "risk_factors": [
+        {
+          "detail": "Most sensitive data reachable: Confidential (weighted x0.5 for governance findings)",
+          "name": "Data reachable by the agent",
+          "points": 13
+        },
+        {
+          "detail": "Last access review 129 days ago (policy: every 90 days).",
+          "name": "Governance gap: review overdue",
+          "points": 5
+        },
+        {
+          "detail": "AI agent acts without a person watching each step",
+          "name": "Autonomous actor",
+          "points": 5
+        }
+      ],
+      "risk_score": 23,
+      "severity": "Low",
+      "stage": "manual_follow_up",
+      "stage_notes": [],
+      "status": "open",
+      "subject": {
+        "id": "svc-ai-sales-research",
+        "name": "Sales Research Agent",
+        "type": "agent"
+      },
+      "summary": "Sales Research Agent has 1 governance gap(s): Last access review 129 days ago (policy: every 90 days).",
+      "title": "AI agent review overdue",
+      "violation_since": null
+    }
+  ],
+  "generated_at": "2026-11-11T11:39:19Z",
+  "incidents": [
+    {
+      "findings": [
+        "FND-AC003-tweiss",
+        "FND-AI001-svc-ai-support-summarizer",
+        "FND-AI002-svc-ai-support-summarizer"
+      ],
+      "headline": "3 linked findings around Support Summarizer Agent, Tom Weiss",
+      "id": "INC-ec9f62",
+      "note": "---\ntype: incident\nincident: INC-ec9f62\ngenerated_by: reference-example\ndate: 2026-11-06\n---\n\n# A leaver's AI agent still reads customer data and has no accountable owner\n\n## The short version\nTom Weiss left and his account was disabled on 2026-08-20 [EV-5474e2]. He is still the registered owner of the Support Summarizer Agent [EV-5170dc], so the agent has had no active owner since then [EV-26a4b7]. The agent can read a Restricted customer folder that policy forbids for AI agents [EV-e4975e], and it was still doing so on 2026-11-05 [EV-c9f9f3]. Each finding is modest alone. Together they describe a process gap: a person left and nobody picked up what he owned.\n\n## Timeline\n- 2026-07-02: the agent's permissions were last changed [EV-d18dc0].\n- 2026-08-20: Tom Weiss's account was disabled [EV-5474e2].\n- 2026-08-21: the deadline to remove his group memberships [EV-b14b46].\n- 2026-09-06: the first read of the customer folder in the access log [EV-c9f9f3].\n- 2026-11-05: the most recent logged read [EV-c9f9f3].\n\n## How the findings connect\n- FND-AC003-tweiss and FND-AI001-svc-ai-support-summarizer meet at one fact: Tom is the registered owner of the agent [EV-5170dc] [EV-49c668]. Cleaning up the leaver and giving the agent an owner are the same loose end.\n- FND-AI001-svc-ai-support-summarizer and FND-AI002-svc-ai-support-summarizer are about one agent. The agent with no owner is the one that can reach the Restricted folder [EV-7b5a52] [EV-e4975e].\n\n## What the evidence shows\n- Tom Weiss is still in GG-Sales-Leads and GG-Support-Automation, although the policy required removal by 2026-08-21 [EV-f85d42] [EV-26a8e4] [EV-b14b46].\n- His account has no access events since it was disabled [EV-b7d46b].\n- The agent's last access review was 170 days ago, where the policy asks for one every 90 days [EV-516422].\n- The log holds 61 reads of the Restricted folder by the agent, and the first logged read comes after Tom left [EV-c9f9f3] [EV-5474e2].\n\n## What it suggests but does not show\n- Concern: nobody is watching what the agent reads or produces, because the person who would have is gone. The evidence shows there is no active owner. It does not show that anything has gone wrong.\n- Concern: the log may not cover the whole period. The first logged read is 2026-09-06 although the permissions changed on 2026-07-02, so earlier reads are unknown [EV-c9f9f3] [EV-d18dc0].\n- Concern: Tom's remaining group memberships. The evidence shows no use since his account was disabled, so this is a housekeeping risk, not active misuse [EV-b7d46b].\n\n## What to check by hand\n1. Lena Orr, Head of Support, confirms whether she accepts ownership of the agent and completes its access review within 5 business days.\n2. The new owner writes down why the agent needs the customer data before anyone requests an exception.\n3. Make sure the agent's ownership has been reassigned before the leaver's remaining access is removed. The plan for FND-AC003-tweiss asks for this order, and the plan for FND-AI001-svc-ai-support-summarizer does the reassignment once it is approved.\n\n## Order of action\n1. FND-AI002-svc-ai-support-summarizer first. It is the only finding where data is being read now, and it has the highest score. Noa Peled or Lena Orr can approve it.\n2. FND-AI001-svc-ai-support-summarizer next. Only Noa Peled can approve it, because the engine marks Lena Orr as not eligible: she would become the new owner, which is a conflict of interest. Until the agent has an owner, nobody can file an exception for it.\n3. FND-AC003-tweiss last, once the agent has a new owner.\n",
+      "note_check": {
+        "cited": 13,
+        "generated_by": "reference-example",
+        "ok": true,
+        "problems": [],
+        "type": "incident"
+      },
+      "risk_score": 95,
+      "severity": "Critical",
+      "subjects": [
+        "Support Summarizer Agent",
+        "Tom Weiss"
+      ]
+    }
+  ],
+  "ledger": {
+    "length": 15,
+    "ok": true,
+    "problems": [],
+    "tail": [
+      {
+        "actor": "engine",
+        "data": {
+          "by_severity": {
+            "Critical": 2,
+            "High": 3,
+            "Low": 1,
+            "Medium": 1
+          },
+          "findings": 7,
+          "findings_hash": "507b89dec739b65cc72f1ed6c8bfe48563a9aafda0d3b5629e4b2e15a7140f0b",
+          "snapshot_date": "2026-11-06"
+        },
+        "event": "scan.completed",
+        "hash": "d7b0212b76ddbc3eca0e51b554bca0e198519811245c717eeec5174f61a48b4b",
+        "prev_hash": "41a9ee2636b28341fe315f60547032397b8b9117d1934d246b7dee39860f3136",
+        "seq": 15,
+        "subject": "scan",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "actions": 0,
+          "manual_steps": 1,
+          "plan_hash": "aa293572fca8dfeb5b0507569437793e14156906239055e73c82176545aa4f8d"
+        },
+        "event": "proposal.created",
+        "hash": "41a9ee2636b28341fe315f60547032397b8b9117d1934d246b7dee39860f3136",
+        "prev_hash": "c521cfe431078f5e53d5d966a755ba3a4960e984dc74e7efaa7b299c0a7917b5",
+        "seq": 14,
+        "subject": "FND-AI001-svc-ai-sales-research",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "policy": "POL-AI-001",
+          "risk_score": 23,
+          "severity": "Low",
+          "title": "AI agent review overdue"
+        },
+        "event": "finding.opened",
+        "hash": "c521cfe431078f5e53d5d966a755ba3a4960e984dc74e7efaa7b299c0a7917b5",
+        "prev_hash": "f16948a3b19f2c1be85f6c55ebd0b0bb1d85b7973c523962f6a59b1d0649be7d",
+        "seq": 13,
+        "subject": "FND-AI001-svc-ai-sales-research",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "actions": 2,
+          "manual_steps": 1,
+          "plan_hash": "06ebff733775708a22d5e7390740a3ae1d8353befdc0721a7881d1ff0bd8d4d8"
+        },
+        "event": "proposal.created",
+        "hash": "f16948a3b19f2c1be85f6c55ebd0b0bb1d85b7973c523962f6a59b1d0649be7d",
+        "prev_hash": "0deb88d2ad55344f9e92ed2f97b42e72cf5a637a188d150a0df1c015c0ec5b78",
+        "seq": 12,
+        "subject": "FND-AC003-tweiss",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "policy": "POL-AC-003",
+          "risk_score": 40,
+          "severity": "Medium",
+          "title": "Leaver still in 2 group(s)"
+        },
+        "event": "finding.opened",
+        "hash": "0deb88d2ad55344f9e92ed2f97b42e72cf5a637a188d150a0df1c015c0ec5b78",
+        "prev_hash": "632611eca5bf842bd282c963b94415938f5204ae58a9899ec8cf8365cc861478",
+        "seq": 11,
+        "subject": "FND-AC003-tweiss",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "actions": 1,
+          "manual_steps": 2,
+          "plan_hash": "03707d8cab7473f2fbe9e0757c0446b0ffbaf6060333e5a2ff6b856848fac2c4"
+        },
+        "event": "proposal.created",
+        "hash": "632611eca5bf842bd282c963b94415938f5204ae58a9899ec8cf8365cc861478",
+        "prev_hash": "2b893454fcc83b8e5a4b8c942bdf63bd5b0be267d68fa2690d77fee2c89d48e3",
+        "seq": 10,
+        "subject": "FND-AI001-svc-ai-support-summarizer",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "policy": "POL-AI-001",
+          "risk_score": 60,
+          "severity": "High",
+          "title": "AI agent without accountable owner or current review"
+        },
+        "event": "finding.opened",
+        "hash": "2b893454fcc83b8e5a4b8c942bdf63bd5b0be267d68fa2690d77fee2c89d48e3",
+        "prev_hash": "fc3c4e17629ff39769639f34d4a0475a26c5f3b044795b55dfd552978255db3d",
+        "seq": 9,
+        "subject": "FND-AI001-svc-ai-support-summarizer",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "actions": 2,
+          "manual_steps": 1,
+          "plan_hash": "38523d2a5777ef54d95133f82b10dec6d3495d624f76c4f988a895583a082e8d"
+        },
+        "event": "proposal.created",
+        "hash": "fc3c4e17629ff39769639f34d4a0475a26c5f3b044795b55dfd552978255db3d",
+        "prev_hash": "95854d92011747166ad3c06ab25cba1202cff6033e6ad4ec09dc4291472eceac",
+        "seq": 8,
+        "subject": "FND-DP001-doc-comp-bands",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "policy": "POL-DP-001",
+          "risk_score": 70,
+          "severity": "High",
+          "title": "Sensitive document under-classified and over-shared"
+        },
+        "event": "finding.opened",
+        "hash": "95854d92011747166ad3c06ab25cba1202cff6033e6ad4ec09dc4291472eceac",
+        "prev_hash": "d0fb1a7a1b470326b4a2971d5093377e6fe75fd947dd599f0aa3cb2dc914c5a4",
+        "seq": 7,
+        "subject": "FND-DP001-doc-comp-bands",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "actions": 1,
+          "manual_steps": 1,
+          "plan_hash": "15fe64c3e6407579f64bb7afa16c4ddd6fd4bb3ad2ae5500a9e7b4275c1fffdc"
+        },
+        "event": "proposal.created",
+        "hash": "d0fb1a7a1b470326b4a2971d5093377e6fe75fd947dd599f0aa3cb2dc914c5a4",
+        "prev_hash": "20aa8f32467657eca724299e22516b62fef9737cd44cd712b8dec5b847254099",
+        "seq": 6,
+        "subject": "FND-AC002-ybar",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "policy": "POL-AC-002",
+          "risk_score": 70,
+          "severity": "High",
+          "title": "Out-of-department access to Confidential data"
+        },
+        "event": "finding.opened",
+        "hash": "20aa8f32467657eca724299e22516b62fef9737cd44cd712b8dec5b847254099",
+        "prev_hash": "099b0d20d3664106d02164c09d5750e0f452b967dd3d742ece5d2b444aee5be2",
+        "seq": 5,
+        "subject": "FND-AC002-ybar",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "actions": 1,
+          "manual_steps": 2,
+          "plan_hash": "0ab2cbb02b689d573868c8705791219ba708d87c7386a0ea85054c4c38c8e5fd"
+        },
+        "event": "proposal.created",
+        "hash": "099b0d20d3664106d02164c09d5750e0f452b967dd3d742ece5d2b444aee5be2",
+        "prev_hash": "37da0799d06fb76749fcb197be71929e822d7a64f579c9eb90bd4b6037f2fa79",
+        "seq": 4,
+        "subject": "FND-AI002-svc-ai-support-summarizer",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "policy": "POL-AI-002",
+          "risk_score": 95,
+          "severity": "Critical",
+          "title": "AI agent can read Restricted data"
+        },
+        "event": "finding.opened",
+        "hash": "37da0799d06fb76749fcb197be71929e822d7a64f579c9eb90bd4b6037f2fa79",
+        "prev_hash": "3c9cbf8ca17c033c6b754a70a8db08694f2441207ee011f1c334f6cedf860201",
+        "seq": 3,
+        "subject": "FND-AI002-svc-ai-support-summarizer",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "actions": 2,
+          "manual_steps": 2,
+          "plan_hash": "38486e58b138dd1fc5b209ef90c4b05aae4bcc382921cd30ac33cbbe8744003e"
+        },
+        "event": "proposal.created",
+        "hash": "3c9cbf8ca17c033c6b754a70a8db08694f2441207ee011f1c334f6cedf860201",
+        "prev_hash": "88ad29ebe29a31cd11606cc6e32ef93e2890b639474c9ff667f2f535f0cf70df",
+        "seq": 2,
+        "subject": "FND-AC001-dlevi",
+        "ts": "2026-11-11T11:39:19Z"
+      },
+      {
+        "actor": "engine",
+        "data": {
+          "policy": "POL-AC-001",
+          "risk_score": 100,
+          "severity": "Critical",
+          "title": "Stale Finance access after move to Engineering"
+        },
+        "event": "finding.opened",
+        "hash": "88ad29ebe29a31cd11606cc6e32ef93e2890b639474c9ff667f2f535f0cf70df",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "seq": 1,
+        "subject": "FND-AC001-dlevi",
+        "ts": "2026-11-11T11:39:19Z"
+      }
+    ]
+  },
+  "model": {
+    "posture_weights": {
+      "Critical": 15,
+      "High": 8,
+      "Low": 1,
+      "Medium": 4
+    },
+    "severity_bands": {
+      "Critical": 80,
+      "High": 60,
+      "Low": 0,
+      "Medium": 30
+    }
+  },
+  "names": {
+    "ahalevi": "Avi Halevi",
+    "akedem": "Amir Kedem",
+    "dlevi": "Dana Levi",
+    "dsegal": "Dror Segal",
+    "eazulay": "Eden Azulay",
+    "ebenari": "Eli Ben-Ari",
+    "gamar": "Gil Amar",
+    "gavni": "Gal Avni",
+    "hshani": "Hadas Shani",
+    "imizrahi": "Idan Mizrahi",
+    "kperez": "Karen Perez",
+    "lmeir": "Liat Meir",
+    "lorr": "Lena Orr",
+    "mfarah": "Mona Farah",
+    "mgreen": "Maya Green",
+    "nbarak": "Noam Barak",
+    "nlevy": "Nir Levy",
+    "npeled": "Noa Peled",
+    "ocohen": "Omer Cohen",
+    "ohaddad": "Omar Haddad",
+    "rgolan": "Roni Golan",
+    "rkatz": "Rina Katz",
+    "rtal": "Ron Tal",
+    "sbenzvi": "Sagi Ben-Zvi",
+    "sdayan": "Shira Dayan",
+    "svc-ai-invoice-triage": "Invoice Triage Agent",
+    "svc-ai-sales-research": "Sales Research Agent",
+    "svc-ai-support-summarizer": "Support Summarizer Agent",
+    "tshapira": "Tal Shapira",
+    "tweiss": "Tom Weiss",
+    "ybar": "Yossi Bar",
+    "ykatz": "Yael Katz"
+  },
+  "policies": [
+    {
+      "category": "Identity",
+      "id": "POL-AC-001",
+      "params": {
+        "grace_days": 7
+      },
+      "statement": "When an employee changes department, memberships in groups bound to the previous department must be removed within 7 days.",
+      "title": "Access follows the role"
+    },
+    {
+      "category": "Identity",
+      "id": "POL-AC-002",
+      "params": {
+        "classifications": [
+          "Confidential",
+          "Restricted"
+        ]
+      },
+      "statement": "Confidential and Restricted data may only be reached by people in the owning or explicitly allowed departments, or under an approved, unexpired exception.",
+      "title": "Sensitive data stays with its department"
+    },
+    {
+      "category": "Identity",
+      "id": "POL-AC-003",
+      "params": {
+        "baseline_groups": [
+          "GG-All-Staff"
+        ],
+        "grace_days": 1
+      },
+      "statement": "Accounts of people who have left must be removed from every group except the baseline group within 1 day.",
+      "title": "Leavers lose their groups"
+    },
+    {
+      "category": "AI agents",
+      "id": "POL-AI-001",
+      "params": {
+        "review_days": 90
+      },
+      "statement": "Each AI agent must have a named, active human owner, a documented purpose, and an access review within the last 90 days.",
+      "title": "Every AI agent has an accountable owner"
+    },
+    {
+      "category": "AI agents",
+      "id": "POL-AI-002",
+      "params": {
+        "forbidden_read_classes": [
+          "Restricted"
+        ],
+        "forbidden_write_classes": [
+          "Confidential",
+          "Restricted"
+        ]
+      },
+      "statement": "AI agents may not read Restricted data, and may not write to Confidential or Restricted data, without an approved exception.",
+      "title": "AI agents follow least privilege"
+    },
+    {
+      "category": "Data protection",
+      "id": "POL-DP-001",
+      "params": {
+        "broad_groups": [
+          "GG-All-Staff"
+        ],
+        "flag_to_class": {
+          "bank_account_numbers": "Confidential",
+          "credentials": "Restricted",
+          "customer_pii": "Restricted",
+          "financial_statements": "Confidential",
+          "performance_data": "Confidential",
+          "salary_data": "Confidential"
+        }
+      },
+      "statement": "A document that contains sensitive data must carry a label, and live in a location, at least as protective as the data requires.",
+      "title": "Content is classified and stored by what it contains"
+    }
+  ],
+  "posture_history": [
+    {
+      "index": 41,
+      "open": 7,
+      "ts": "2026-11-11T11:39:19Z"
+    }
+  ],
+  "regression": null,
+  "resolved": [],
+  "resources": {
+    "res-cust-pii": {
+      "classification": "Restricted",
+      "name": "Customer Data",
+      "owner_department": "Support",
+      "path": "\\\\fs01\\Support\\Customer-Data"
+    },
+    "res-eng-wiki": {
+      "classification": "Internal",
+      "name": "Engineering Wiki",
+      "owner_department": "Engineering",
+      "path": "\\\\fs01\\Engineering\\Wiki"
+    },
+    "res-fin-invoices": {
+      "classification": "Confidential",
+      "name": "Finance Invoices",
+      "owner_department": "Finance",
+      "path": "\\\\fs01\\Finance\\Invoices"
+    },
+    "res-fin-payroll": {
+      "classification": "Restricted",
+      "name": "Finance Payroll",
+      "owner_department": "Finance",
+      "path": "\\\\fs01\\Finance\\Payroll"
+    },
+    "res-fin-reports": {
+      "classification": "Confidential",
+      "name": "Finance Board Reports",
+      "owner_department": "Finance",
+      "path": "\\\\fs01\\Finance\\Board-Reports"
+    },
+    "res-hr-comp": {
+      "classification": "Confidential",
+      "name": "HR Compensation",
+      "owner_department": "HR",
+      "path": "\\\\fs01\\HR\\Compensation"
+    },
+    "res-hr-general": {
+      "classification": "Internal",
+      "name": "HR General",
+      "owner_department": "HR",
+      "path": "\\\\fs01\\HR\\General"
+    },
+    "res-hr-reviews": {
+      "classification": "Confidential",
+      "name": "HR Performance Reviews",
+      "owner_department": "HR",
+      "path": "\\\\fs01\\HR\\Performance-Reviews"
+    },
+    "res-mkt-assets": {
+      "classification": "Public",
+      "name": "Marketing Brand Assets",
+      "owner_department": "Marketing",
+      "path": "\\\\fs01\\Marketing\\Brand-Assets"
+    },
+    "res-public-site": {
+      "classification": "Public",
+      "name": "Public Website Content",
+      "owner_department": "Marketing",
+      "path": "\\\\fs01\\Web\\Public-Content"
+    },
+    "res-sales-pipeline": {
+      "classification": "Confidential",
+      "name": "Sales Pipeline",
+      "owner_department": "Sales",
+      "path": "\\\\fs01\\Sales\\Pipeline"
+    },
+    "res-sec-logs": {
+      "classification": "Restricted",
+      "name": "Security Incident Logs",
+      "owner_department": "Security",
+      "path": "\\\\fs01\\Security\\Incident-Logs"
+    },
+    "res-shared-general": {
+      "classification": "Internal",
+      "name": "Company Shared Folder",
+      "owner_department": "IT",
+      "path": "\\\\fs01\\Shared\\Company-General"
+    },
+    "res-support-kb": {
+      "classification": "Internal",
+      "name": "Support Knowledge Base",
+      "owner_department": "Support",
+      "path": "\\\\fs01\\Support\\Knowledge-Base"
+    }
+  },
+  "snapshot_date": "2026-11-06",
+  "summary": {
+    "agents_compliant": 1,
+    "agents_total": 3,
+    "awaiting_approval": 6,
+    "by_severity": {
+      "Critical": 2,
+      "High": 3,
+      "Low": 1,
+      "Medium": 1
+    },
+    "cleared": 3,
+    "grants_evaluated": 170,
+    "manual_follow_up": 1,
+    "open": 7,
+    "posture_index": 41,
+    "principals": 31,
+    "ready_to_apply": 0,
+    "remediated": 0
+  },
+  "synthetic": true
+}
