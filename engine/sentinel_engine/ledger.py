@@ -15,6 +15,10 @@ import json
 from .common import canonical, iso, sha256_hex
 
 GENESIS = "0" * 64
+UNREADABLE = "ledger.unreadable"
+# What every entry carries. A line without these (edited by hand, or cut short by a crash) is kept as a
+# placeholder so the rest of the engine can still run and the chain check can say which line it was.
+_SHAPE = {"seq": int, "ts": str, "actor": str, "event": str, "subject": str, "data": dict, "prev_hash": str, "hash": str}
 
 
 def _hash(entry):
@@ -26,11 +30,19 @@ def read_all(ws):
     if not path.exists():
         return []
     entries = []
-    with path.open("r", encoding="utf-8") as handle:
-        for line in handle:
+    with path.open("r", encoding="utf-8", errors="replace") as handle:
+        for number, line in enumerate(handle, start=1):
             line = line.strip()
-            if line:
-                entries.append(json.loads(line))
+            if not line:
+                continue
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                entry = None
+            if not (isinstance(entry, dict) and all(type(entry.get(k)) is t for k, t in _SHAPE.items())) or entry["event"] == UNREADABLE:
+                entry = {"seq": len(entries) + 1, "ts": "", "actor": "unknown", "event": UNREADABLE, "subject": "ledger",
+                         "data": {"line": number}, "prev_hash": "", "hash": ""}
+            entries.append(entry)
     return entries
 
 
@@ -51,6 +63,10 @@ def verify_chain(ws):
     problems = []
     prev = GENESIS
     for index, entry in enumerate(read_all(ws), start=1):
+        if entry["event"] == UNREADABLE:
+            problems.append("Entry %d: line %d is not a ledger entry (it was edited, or a write was cut short)"
+                            % (index, entry["data"]["line"]))
+            break
         if entry.get("seq") != index:
             problems.append("Entry %d: sequence number is %s (an entry was removed or reordered)" % (index, entry.get("seq")))
             break

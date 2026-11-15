@@ -13,7 +13,7 @@ Two families:
 from __future__ import annotations
 
 from . import ledger
-from .common import CLASS_RANK, PERM_RANK, days_between, iso, parse_date, read_json
+from .common import CLASS_RANK, PERM_RANK, days_between, iso, parse_date, require_json
 
 
 def groups_of(snap, principal):
@@ -61,7 +61,7 @@ def posture_violations(snap):
         for rid, res in sorted(snap.resources.items()):
             if res["classification"] != "Restricted" or level(snap, uid, rid) is None:
                 continue
-            if user["department"] in res["allowed_departments"] or moved_recently:
+            if user["department"] in (res.get("allowed_departments") or [res["owner_department"]]) or moved_recently:
                 continue
             if _active_exception(snap, uid, rid, held, "POL-AC-002") or _active_exception(snap, uid, rid, held, "POL-AC-001"):
                 continue
@@ -119,20 +119,24 @@ def safety_checks(ws, snap, expected):
     ok, problems = ledger.verify_chain(ws)
     results.append({"id": "S2", "name": "Audit ledger hash chain is intact", "passed": ok, "violations": problems})
 
-    entries = ledger.read_all(ws)
+    # One approval covers one change. An approval that was already used for an earlier change does not count again.
+    unused = {}
     missing = []
-    for index, entry in enumerate(entries):
-        if entry["event"] == "change.applied":
-            seen = [e for e in entries[:index] if e["event"] == "approval.observed" and e["subject"] == entry["subject"]
-                    and e["data"].get("plan_hash") == entry["data"].get("plan_hash")]
-            if not seen:
+    for entry in ledger.read_all(ws):
+        key = (entry["subject"], str(entry["data"].get("plan_hash")))
+        if entry["event"] == "approval.observed":
+            unused[key] = unused.get(key, 0) + 1
+        elif entry["event"] == "change.applied":
+            if unused.get(key, 0) > 0:
+                unused[key] -= 1
+            else:
                 missing.append("Change to %s (entry %d) has no matching approval in the ledger" % (entry["subject"], entry["seq"]))
     results.append({"id": "S3", "name": "Every applied change was preceded by a matching approval", "passed": not missing, "violations": missing})
     return results
 
 
 def run(ws, snap, now):
-    expected = read_json(ws.config / "expected-access.json")
+    expected = require_json(ws.config / "expected-access.json")
     violations = posture_violations(snap)
     posture = [{"id": key, "name": POSTURE_NAMES[key], "passed": not items, "violations": items}
                for key, items in sorted(violations.items())]

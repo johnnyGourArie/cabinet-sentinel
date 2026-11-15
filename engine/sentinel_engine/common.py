@@ -34,12 +34,33 @@ def short_id(prefix: str, obj, length: int = 6) -> str:
     return "%s-%s" % (prefix, sha256_hex(canonical(obj))[:length])
 
 
+class DataError(ValueError):
+    """A file the engine was asked to read exists but cannot be used. The message names the file."""
+
+
 def read_json(path, default=None):
+    """The parsed file, or `default` when it does not exist. A file that is not JSON raises DataError."""
     path = Path(path)
     if not path.exists():
         return default
-    with path.open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except ValueError as exc:  # covers a JSON syntax error and bytes that are not UTF-8
+        raise DataError("%s is not valid JSON (%s)" % (path, exc)) from exc
+
+
+def require_json(path):
+    """Like read_json, for files the engine cannot work without. A missing file raises FileNotFoundError."""
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(str(path))
+    return read_json(path)
+
+
+def read_text(path) -> str:
+    """Text written outside the engine (agent reports). Bytes that are not UTF-8 never raise; they become U+FFFD."""
+    return Path(path).read_bytes().decode("utf-8", errors="replace")
 
 
 def write_json(path, obj) -> None:

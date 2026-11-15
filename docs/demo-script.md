@@ -45,7 +45,6 @@ Read it over the silent video, or use it as the narration for a live take. Each 
 | 2:40 | Overview: 56 of 100, "+15 from 1 verified fix" | The posture index rises from 41 to 56, and seven open findings became six. |
 | 2:49 | A flip to the dark theme and back | It comes in light and dark, in Cabinet's warm palette. |
 | 2:57 | Audit trail: ledger intact, the hash chain | Every step lands in a ledger where each entry carries the hash of the one before: opened, planned, approved, applied, verified. Change one line, and the chain breaks at that line. |
-| 3:11 | How it works, then "Honest limits of this prototype" | What it doesn't do yet: approvers pick their name instead of signing in, the directory is synthetic, and no agent has run live. |
 | 3:21 | Cabinet's Team page | This is the team in Cabinet: a lead and three analysts. They explain. They never change a permission. |
 | 3:27 | End card | The goal is not just to deploy AI agents. It is to make sure enterprises can understand, control and trust them. |
 

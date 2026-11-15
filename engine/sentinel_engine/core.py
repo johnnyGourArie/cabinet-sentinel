@@ -8,15 +8,36 @@ Division of labour (this is the point of the design):
 from __future__ import annotations
 
 from . import approvals, ledger, policies, regression, remediation, reports
-from .common import (PERM_RANK, canonical, iso, max_class, parse_date, read_json,
-                     sha256_hex, write_json)
+from .common import (PERM_RANK, DataError, canonical, iso, max_class, parse_date, read_json,
+                     read_text, require_json, sha256_hex, write_json)
 from .snapshot import Snapshot
+
+REPORT_CHARS = 8000  # how much of an agent-written report the dashboard is given
+_PROPOSAL_KEYS = ("finding_id", "policy", "title", "actions", "manual_steps", "expected",
+                  "approval_requirement", "resolves", "plan_hash", "status")
 
 
 def load_config(ws):
-    return (read_json(ws.config / "risk-model.json"),
-            read_json(ws.config / "approvers.json"),
-            read_json(ws.config / "expected-access.json"))
+    return (require_json(ws.config / "risk-model.json"),
+            require_json(ws.config / "approvers.json"),
+            require_json(ws.config / "expected-access.json"))
+
+
+def _read_proposal(path):
+    """(proposal, problem). The proposal is None when there is no file, or when the file cannot be used.
+
+    Proposals are written by the engine, but they sit on disk where anything can edit them. A file that
+    is no longer a complete proposal is never acted on. The next scan rebuilds it.
+    """
+    try:
+        data = read_json(path)
+    except DataError:
+        return None, "The proposal file is not valid JSON. Run a scan to rebuild it."
+    if data is None:
+        return None, None
+    if not isinstance(data, dict) or any(key not in data for key in _PROPOSAL_KEYS):
+        return None, "The proposal file is damaged. Run a scan to rebuild it."
+    return data, None
 
 
 # ---------------------------------------------------------------------- audit
@@ -65,21 +86,26 @@ def audit(ws, now, actor="engine"):
             ledger.append(ws, now, actor, "finding.opened", f["id"],
                           {"severity": f["severity"], "risk_score": f["risk_score"], "policy": f["policy"], "title": f["title"]})
         path = ws.proposals / (f["id"] + ".json")
-        existing = read_json(path)
+        existing, damaged = _read_proposal(path)
         proposal = dict(plan, finding_snapshot=f)
         if existing is None:
             proposal["created_at"] = iso(now)
             write_json(path, proposal)
-            ledger.append(ws, now, actor, "proposal.created", f["id"],
-                          {"plan_hash": plan["plan_hash"], "actions": len(plan["actions"]), "manual_steps": len(plan["manual_steps"])})
+            if damaged:
+                ledger.append(ws, now, actor, "proposal.updated", f["id"],
+                              {"old_plan_hash": None, "plan_hash": plan["plan_hash"],
+                               "note": "The proposal file on disk could not be used and was rebuilt"})
+            else:
+                ledger.append(ws, now, actor, "proposal.created", f["id"],
+                              {"plan_hash": plan["plan_hash"], "actions": len(plan["actions"]), "manual_steps": len(plan["manual_steps"])})
         elif existing["plan_hash"] != plan["plan_hash"]:
             proposal["created_at"], proposal["updated_at"] = existing.get("created_at", iso(now)), iso(now)
             write_json(path, proposal)
             ledger.append(ws, now, actor, "proposal.updated", f["id"],
                           {"old_plan_hash": existing["plan_hash"], "plan_hash": plan["plan_hash"]})
         else:
-            refreshed = dict(existing, eligible_approvers=plan["eligible_approvers"], excluded_approvers=plan["excluded_approvers"],
-                             finding_snapshot=f)
+            refreshed = dict(existing, status=plan["status"], eligible_approvers=plan["eligible_approvers"],
+                             excluded_approvers=plan["excluded_approvers"], finding_snapshot=f)
             if refreshed != existing:
                 write_json(path, refreshed)
     applied = {e["subject"] for e in ledger.read_all(ws) if e["event"] == "change.applied"}
@@ -103,6 +129,27 @@ def _history(entries, fid):
     return [e for e in entries if e["subject"] == fid]
 
 
+def _current_cycle(history):
+    """One finding's ledger entries since it was last opened.
+
+    A finding that was fixed and later comes back starts again from "opened". What happened the first
+    time (a change applied, a verification failed) belongs to that earlier round, not to this one.
+    """
+    start = 0
+    for index, entry in enumerate(history):
+        if entry["event"] == "finding.opened":
+            start = index
+    return history[start:]
+
+
+def _refuse(ws, now, actor, fid, history, problems, plan_hash):
+    """Record a refusal once (not on every run while nothing changed) and return the result row."""
+    last = history[-1] if history else None
+    if not (last and last["event"] == "apply.refused" and last["data"].get("problems") == problems):
+        ledger.append(ws, now, actor, "apply.refused", fid, {"problems": problems, "plan_hash": plan_hash})
+    return {"finding": fid, "status": "refused", "problems": problems}
+
+
 def apply_approved(ws, now, only=None, actor="engine"):
     """Apply every approved plan that passes all checks, then verify each one."""
     ws.ensure()
@@ -112,22 +159,33 @@ def apply_approved(ws, now, only=None, actor="engine"):
         fid = path.stem
         if only and fid != only:
             continue
-        proposal = read_json(path)
         entries = ledger.read_all(ws)
         history = _history(entries, fid)
-        if any(e["event"] == "change.applied" and e["data"].get("plan_hash") == proposal["plan_hash"] for e in history):
+        is_open = fid in ledger.open_finding_ids(ws)
+        proposal, damaged = _read_proposal(path)
+        if proposal is None:
+            # A leftover file for a finding that is closed needs nobody's attention. For an open one, say so.
+            results.append(_refuse(ws, now, actor, fid, history, [damaged], None) if is_open
+                           else {"finding": fid, "status": "closed"})
+            continue
+        if any(e["event"] == "change.applied" and e["data"].get("plan_hash") == proposal["plan_hash"]
+               for e in _current_cycle(history)):
             results.append({"finding": fid, "status": "already_applied"})
             continue
-        if proposal["status"] == "manual_only":
+        if not is_open:
+            results.append({"finding": fid, "status": "closed"})
+            continue
+        if not proposal["actions"]:
             results.append({"finding": fid, "status": "manual_only"})
             continue
         approval = approvals.load(ws, fid)
-        if approval is None:
+        if approval is None or approvals.spent(approval, history):
+            # No decision, or only the decision that was already used the last time this finding was fixed.
             results.append({"finding": fid, "status": "awaiting_approval"})
             continue
 
         if approval.get("decision") == "reject":
-            sha = sha256_hex(canonical(approval))
+            sha = approvals.fingerprint(approval)
             last = history[-1] if history else None
             if not (last and last["event"] == "approval.rejected" and last["data"].get("approval_sha256") == sha):
                 ledger.append(ws, now, "human:" + str(approval.get("approver")), "approval.rejected", fid,
@@ -140,18 +198,19 @@ def apply_approved(ws, now, only=None, actor="engine"):
         finding = next((f for f in ctx.findings if f["id"] == fid), None)
         fresh = remediation.build_plan(snap, finding, cfg) if finding else None
         problems = approvals.validate(approval, proposal, fresh, cfg, now)
+        chain_ok, chain_problems = ledger.verify_chain(ws)
+        if not chain_ok:
+            # The ledger is the proof that the process was followed. Nothing is changed on top of a broken one.
+            problems.append("The audit ledger does not verify, so nothing is applied until that is resolved. " + chain_problems[0])
         if not problems:
             problems = remediation.check_preconditions(snap, proposal["actions"])
         if problems:
-            last = history[-1] if history else None
-            if not (last and last["event"] == "apply.refused" and last["data"].get("problems") == problems):
-                ledger.append(ws, now, actor, "apply.refused", fid, {"problems": problems, "plan_hash": proposal["plan_hash"]})
-            results.append({"finding": fid, "status": "refused", "problems": problems})
+            results.append(_refuse(ws, now, actor, fid, history, problems, proposal["plan_hash"]))
             continue
 
         before_ids = {f["id"] for f in ctx.findings}
         before_posture = regression.flat_posture(regression.run(ws, snap, now))
-        approval_sha = sha256_hex(canonical(approval))
+        approval_sha = approvals.fingerprint(approval)
         ledger.append(ws, now, "human:" + approval["approver"], "approval.observed", fid,
                       {"approval": approval, "approval_sha256": approval_sha, "plan_hash": proposal["plan_hash"]})
         changes = remediation.apply_actions(snap, proposal["actions"])
@@ -208,13 +267,18 @@ def verify(ws, now, fid, proposal, before_ids, before_posture, cfg, model):
 
 # ------------------------------------------------------------------- board
 def _stage(plan, proposal, approval, cfg, now, history):
-    outcomes = [e["event"] for e in history if e["event"] in ("change.applied", "verification.passed", "verification.failed")]
+    outcomes = [e["event"] for e in _current_cycle(history)
+                if e["event"] in ("change.applied", "verification.passed", "verification.failed")]
     if outcomes and outcomes[-1] == "verification.failed":
         return "verification_failed", ["The last change did not pass verification. See the audit ledger."]
     if plan["status"] == "manual_only":
         return "manual_follow_up", []
     if approval is None:
         return "awaiting_approval", []
+    used = approvals.spent(approval, history)
+    if used:
+        return "awaiting_approval", ["This finding was fixed on %s and has come back. The earlier approval was used for that fix, "
+                                     "so a new decision is needed." % used["ts"][:10]]
     if approval.get("decision") == "reject":
         return "rejected", ["Rejected by %s: %s" % (approval.get("approver"), approval.get("comment", ""))]
     problems = approvals.validate(approval, proposal or plan, plan, cfg, now)
@@ -227,9 +291,23 @@ def _report_check(ws, path):
     if not path.exists():
         return None
     problems = reports.check_report(ws, path)
-    meta, body = reports.parse_frontmatter(path.read_text(encoding="utf-8"))
+    meta, body = reports.parse_frontmatter(read_text(path))
     return {"ok": not problems, "problems": problems, "cited": len(set(reports.EV_RE.findall(body))),
             "generated_by": meta.get("generated_by"), "type": meta.get("type")}
+
+
+def _posture_history(entries, model, keep=30):
+    """The posture index after each scan, oldest first. A scan entry that was edited by hand is left out."""
+    weights, out = model["posture_weights"], []
+    for entry in entries:
+        if entry["event"] != "scan.completed":
+            continue
+        try:
+            index = max(0, 100 - sum(weights[sev] * n for sev, n in entry["data"]["by_severity"].items()))
+            out.append({"ts": entry["ts"], "open": int(entry["data"]["findings"]), "index": index})
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return out[-keep:]
 
 
 def build_board(ws, now):
@@ -244,23 +322,32 @@ def build_board(ws, now):
     people = {p["id"]: p for p in cfg["people"]}
 
     def text_of(path):
-        return path.read_text(encoding="utf-8")[:8000] if path.exists() else None
+        if not path.exists():
+            return None
+        text = read_text(path)
+        if len(text) > REPORT_CHARS:
+            text = text[:REPORT_CHARS].rstrip() + "\n\n(Shortened here. The full report is in %s.)" % ws.rel(path)
+        return text
 
     rows = []
     for f in findings:
         fid = f["id"]
         plan = plans[fid]
-        proposal = read_json(ws.proposals / (fid + ".json"))
+        proposal, _ = _read_proposal(ws.proposals / (fid + ".json"))
         approval = approvals.load(ws, fid)
         history = _history(entries, fid)
         stage, notes = _stage(plan, proposal, approval, cfg, now, history)
+        used = approvals.spent(approval, history) if approval else None
         row = {k: v for k, v in f.items() if k != "plan_inputs"}
         row.update({
             "stage": stage, "stage_notes": notes,
             "plan": {k: plan[k] for k in ("actions", "manual_steps", "expected", "approval_requirement", "plan_hash", "status")},
             "eligible_approvers": [{"id": i, "name": people[i]["name"], "title": people[i]["title"], "role": people[i]["role"]} for i in plan["eligible_approvers"]],
             "excluded_approvers": [{"id": e["id"], "name": people[e["id"]]["name"], "reason": e["reason"]} for e in plan["excluded_approvers"]],
-            "approval": approval,
+            "approval": None if used else approval,
+            # The decision file from the last time this finding was fixed, so the dashboard does not show it as pending.
+            "spent_approval": ({"approver": approval.get("approver"), "decided_at": approval.get("decided_at"), "used_at": used["ts"]}
+                               if used else None),
             "analysis": text_of(ws.analysis / (fid + ".md")), "investigation": text_of(ws.incidents / (fid + ".md")),
             "analysis_check": _report_check(ws, ws.analysis / (fid + ".md")),
             "investigation_check": _report_check(ws, ws.incidents / (fid + ".md")),
@@ -285,12 +372,15 @@ def build_board(ws, now):
         verified = [e for e in history if e["event"] == "verification.passed"]
         applied = [e for e in history if e["event"] == "change.applied"]
         if verified and applied:
-            snapshot = read_json(path)["finding_snapshot"]
-            resolved.append({"id": fid, "title": snapshot["title"], "severity": snapshot["severity"], "risk_score": snapshot["risk_score"],
-                             "subject": snapshot["subject"], "approved_by": applied[-1]["data"]["approved_by"],
-                             "applied_at": applied[-1]["ts"], "verified_at": verified[-1]["ts"],
-                             "changes": [c["action"] for c in applied[-1]["data"]["changes"]],
-                             "verification": verified[-1]["data"]["checks"]})
+            try:
+                snapshot = read_json(path)["finding_snapshot"]
+                resolved.append({"id": fid, "title": snapshot["title"], "severity": snapshot["severity"], "risk_score": snapshot["risk_score"],
+                                 "subject": snapshot["subject"], "approved_by": applied[-1]["data"]["approved_by"],
+                                 "applied_at": applied[-1]["ts"], "verified_at": verified[-1]["ts"],
+                                 "changes": [c["action"] for c in applied[-1]["data"]["changes"]],
+                                 "verification": verified[-1]["data"]["checks"]})
+            except (DataError, KeyError, TypeError):
+                continue  # a proposal or ledger entry that was edited by hand; the chain check reports it
 
     agent_rows = []
     for aid, agent in sorted(snap.agents.items()):
@@ -331,9 +421,7 @@ def build_board(ws, now):
         "documents": {did: {"name": d["name"], "label": d["label"], "resource": d["resource"]} for did, d in snap.documents.items()},
         "model": {"posture_weights": model["posture_weights"], "severity_bands": model["severity_bands"]},
         "approval_ttl_days": cfg["approval_ttl_days"],
-        "posture_history": [{"ts": e["ts"], "open": e["data"]["findings"],
-                             "index": max(0, 100 - sum(model["posture_weights"][sev] * n for sev, n in e["data"]["by_severity"].items()))}
-                            for e in entries if e["event"] == "scan.completed"][-30:],
+        "posture_history": _posture_history(entries, model),
         "approvers": cfg["people"],
         "evidence": {eid: rec for eid, rec in ctx.evidence.items()},
     }

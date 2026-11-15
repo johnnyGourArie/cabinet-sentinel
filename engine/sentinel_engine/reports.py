@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from .common import iso, read_json
+from .common import read_json, require_json
 
 EV_RE = re.compile(r"\bEV-[0-9a-f]{6,}\b")
 FND_RE = re.compile(r"\bFND-[A-Z]{2}\d{3}-[A-Za-z0-9-]*[A-Za-z0-9]")
@@ -35,15 +35,19 @@ def parse_frontmatter(text):
 
 def check_report(ws, path):
     """Return a list of problems. Empty means the report passes."""
-    text = path.read_text(encoding="utf-8")
+    raw = path.read_bytes()
+    try:
+        text, readable = raw.decode("utf-8"), True
+    except UnicodeDecodeError:
+        text, readable = raw.decode("utf-8", errors="replace"), False
     meta, body = parse_frontmatter(text)
     archive = read_json(ws.state / "archive.json", {"evidence": {}, "findings": {}})
     # Every incident any scan has ever produced, so an old note stays valid after its incident is resolved.
     incidents = {iid: {"findings": rec["findings"]} for iid, rec in archive.get("incidents", {}).items()}
     for inc in read_json(ws.state / "incidents.json", []):
         incidents.setdefault(inc["id"], {"findings": inc["findings"]})
-    policies = {p["id"] for p in read_json(ws.company / "policies" / "policies.json")["policies"]}
-    problems = []
+    policies = {p["id"] for p in require_json(ws.company / "policies" / "policies.json")["policies"]}
+    problems = [] if readable else ["The file is not valid UTF-8 text. Save it again as plain text"]
 
     for key in ("type", "generated_by"):
         if not meta.get(key):
@@ -108,7 +112,7 @@ def timeline(ws, finding_id):
 
 
 def posture_report(ws, now):
-    board = read_json(ws.state / "board.json")
+    board = require_json(ws.state / "board.json")
     s = board["summary"]
     lines = ["---", "type: posture", "generated_by: engine", "date: %s" % board["snapshot_date"], "---", "",
              "# Access posture, %s" % board["snapshot_date"], "",

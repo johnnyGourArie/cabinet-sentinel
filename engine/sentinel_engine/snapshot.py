@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections import deque
 
-from .common import PERM_RANK, parse_date, read_json, write_json
+from .common import PERM_RANK, parse_date, require_json, write_json
 
 DIRECT_ACL = "<direct-acl>"
 
@@ -20,16 +20,16 @@ class Snapshot:
     def __init__(self, ws):
         self.ws = ws
         company = ws.company
-        self.meta = read_json(company / "meta.json")
+        self.meta = require_json(company / "meta.json")
         self.date = parse_date(self.meta["snapshot_date"])
-        self.users = {u["id"]: u for u in read_json(company / "directory" / "users.json")}
-        self.groups = {g["name"]: g for g in read_json(company / "directory" / "groups.json")}
-        self.agents = {a["id"]: a for a in read_json(company / "directory" / "agents.json")}
-        self.exceptions = read_json(company / "directory" / "exceptions.json")
-        self.resources = {r["id"]: r for r in read_json(company / "resources" / "resources.json")}
-        self.documents = {d["id"]: d for d in read_json(company / "resources" / "documents.json")}
-        self.events = read_json(company / "logs" / "access-events.json")
-        policies = read_json(company / "policies" / "policies.json")["policies"]
+        self.users = {u["id"]: u for u in require_json(company / "directory" / "users.json")}
+        self.groups = {g["name"]: g for g in require_json(company / "directory" / "groups.json")}
+        self.agents = {a["id"]: a for a in require_json(company / "directory" / "agents.json")}
+        self.exceptions = require_json(company / "directory" / "exceptions.json")
+        self.resources = {r["id"]: r for r in require_json(company / "resources" / "resources.json")}
+        self.documents = {d["id"]: d for d in require_json(company / "resources" / "documents.json")}
+        self.events = require_json(company / "logs" / "access-events.json")
+        policies = require_json(company / "policies" / "policies.json")["policies"]
         self.policies = {p["id"]: p for p in policies}
         self._build_indexes()
 

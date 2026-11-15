@@ -294,7 +294,8 @@ def check_restricted(ctx):
         for grant, res, found in bad:
             for entry in grant["entries"]:
                 evidence.append(ctx.ev(fid, "access_path",
-                                       "Access path: " + _path_text(snap, entry, res["id"]) + ", %s data owned by %s (allowed: %s)." % (res["classification"], res["owner_department"], ", ".join(res["allowed_departments"])),
+                                       "Access path: " + _path_text(snap, entry, res["id"]) + ", %s data owned by %s (allowed: %s)." % (
+                                           res["classification"], res["owner_department"], ", ".join(res.get("allowed_departments") or [res["owner_department"]])),
                                        "company/resources/resources.json#" + res["id"], {"path": entry["path"]}))
             if found and found[1] == "expired":
                 exc = found[0]

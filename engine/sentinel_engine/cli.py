@@ -7,11 +7,16 @@ import sys
 from pathlib import Path
 
 from . import approvals, core, ledger, regression, reports, synthetic
-from .common import iso, read_json, utc_now, parse_timestamp, write_json
+from .common import DataError, iso, parse_timestamp, read_json, require_json, utc_now, write_json
+from .lock import Busy, engine_lock
 from .snapshot import Snapshot
 from .workspace import Workspace
 
 SEV_MARK = {"Critical": "CRIT", "High": "HIGH", "Medium": "MED ", "Low": "LOW "}
+# Commands that write to the cabinet. Each one runs alone (see lock.py). The others only read.
+WRITES = {"init-demo", "audit", "apply", "regression", "report", "board", "demo"}
+QUIET = {"awaiting_approval": "waiting for a decision", "manual_only": "need a person", "already_applied": "already applied",
+         "rejected": "rejected", "closed": "closed"}
 
 
 def _now(args):
@@ -54,7 +59,7 @@ def cmd_audit(ws, args):
 
 
 def cmd_show(ws, args):
-    board = read_json(ws.state / "board.json")
+    board = require_json(ws.state / "board.json")
     row = next((f for f in board["findings"] if f["id"] == args.finding), None)
     if row is None:
         print("No open finding %s. Open findings: %s" % (args.finding, ", ".join(f["id"] for f in board["findings"])))
@@ -93,12 +98,15 @@ def cmd_apply(ws, args):
     now = _now(args)
     results = core.apply_approved(ws, now, only=args.finding, actor=args.actor)
     code = 0
+    printed = False
     for r in results:
         status = r["status"]
-        if status in ("awaiting_approval", "manual_only", "already_applied", "rejected"):
+        if status in QUIET:
             if args.verbose or args.finding or status == "rejected":
                 print("%-38s %s" % (r["finding"], status.replace("_", " ")))
+                printed = True
             continue
+        printed = True
         if status == "refused":
             print("%-38s REFUSED" % r["finding"])
             for p in r["problems"]:
@@ -116,6 +124,10 @@ def cmd_apply(ws, args):
             code = max(code, 2)
     if not results:
         print("Nothing to do. Run audit first.")
+    elif not printed:
+        # Say so in one line, so a quiet run is not mistaken for a run that did not happen.
+        counts = [(label, sum(1 for r in results if r["status"] == status)) for status, label in QUIET.items()]
+        print("Nothing to apply: " + ", ".join("%d %s" % (n, label) for label, n in counts if n) + ".")
     return code
 
 
@@ -225,6 +237,15 @@ def cmd_demo(ws, args):
     return 0
 
 
+def _timestamp(text):
+    """Check --now when the command line is read, so a typo is a usage message and not a traceback."""
+    try:
+        parse_timestamp(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError("%r is not a timestamp such as 2026-11-06T00:00:00Z" % text)
+    return text
+
+
 def _common_options(parser, before_subcommand):
     """--root, --now, --actor and --json work on either side of the subcommand.
 
@@ -234,7 +255,7 @@ def _common_options(parser, before_subcommand):
     """
     suppress = {} if before_subcommand else {"default": argparse.SUPPRESS}
     parser.add_argument("--root", help="Cabinet root directory (default: the folder above engine/)", **suppress)
-    parser.add_argument("--now", help="Override the clock, ISO 8601, for reproducible runs", **suppress)
+    parser.add_argument("--now", type=_timestamp, help="Override the clock, ISO 8601, for reproducible runs", **suppress)
     parser.add_argument("--actor", help="Name recorded in the audit ledger",
                         **({"default": "engine"} if before_subcommand else suppress))
     parser.add_argument("--json", action="store_true", help="Machine-readable output where supported", **suppress)
@@ -272,7 +293,16 @@ def main(argv=None):
     root = Path(args.root) if args.root else Path(__file__).resolve().parent.parent.parent
     ws = Workspace(root)
     try:
+        if args.command in WRITES:
+            with engine_lock(ws):
+                return args.fn(ws, args)
         return args.fn(ws, args)
     except FileNotFoundError as exc:
         print("Missing file: %s\nHave you run 'init-demo' and 'audit' yet?" % exc, file=sys.stderr)
+        return 1
+    except DataError as exc:
+        print("Unreadable file: %s" % exc, file=sys.stderr)
+        return 1
+    except Busy as exc:
+        print(str(exc), file=sys.stderr)
         return 1

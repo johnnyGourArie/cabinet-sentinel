@@ -11,9 +11,12 @@ The suite checks four different things, deliberately:
 import contextlib
 import io
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -21,13 +24,14 @@ ENGINE = Path(__file__).resolve().parent.parent
 REPO = ENGINE.parent
 sys.path.insert(0, str(ENGINE))
 
-from sentinel_engine import approvals, core, ledger, regression, remediation, reports, synthetic  # noqa: E402
+from sentinel_engine import approvals, core, ledger, lock, regression, remediation, reports, synthetic  # noqa: E402
 from sentinel_engine.cli import build_parser, main as cli_main  # noqa: E402
 from sentinel_engine.common import iso, parse_timestamp, read_json, write_json  # noqa: E402
 from sentinel_engine.snapshot import Snapshot  # noqa: E402
 from sentinel_engine.workspace import Workspace  # noqa: E402
 
 NOW = parse_timestamp("2026-11-07T04:30:00Z")
+LATER = parse_timestamp("2026-11-09T04:30:00Z")
 
 EXPECTED = {
     "FND-AC001-dlevi": ("Critical", 100),
@@ -51,10 +55,10 @@ def make_workspace(audit=True):
     return ws
 
 
-def approve(ws, fid, approver="npeled", **override):
+def approve(ws, fid, approver="npeled", when=NOW, **override):
     plan = read_json(ws.proposals / (fid + ".json"))
     record = {"finding_id": fid, "plan_hash": plan["plan_hash"], "decision": "approve", "approver": approver,
-              "approver_role": "test", "comment": "test", "decided_at": iso(NOW)}
+              "approver_role": "test", "comment": "test", "decided_at": iso(when)}
     record.update(override)
     write_json(approvals.path_for(ws, fid), record)
     return record
@@ -66,8 +70,12 @@ def edit(path, fn):
     write_json(path, data)
 
 
-def apply(ws, fid=None):
-    return core.apply_approved(ws, NOW, only=fid)
+def apply(ws, fid=None, now=NOW):
+    return core.apply_approved(ws, now, only=fid)
+
+
+def board_row(ws, fid):
+    return next(f for f in read_json(ws.state / "board.json")["findings"] if f["id"] == fid)
 
 
 def result_for(results, fid):
@@ -405,6 +413,138 @@ class ApplyTests(Base):
         self.assertEqual(set(self.findings()), {"FND-AI001-svc-ai-sales-research", "FND-AI001-svc-ai-support-summarizer"})
 
 
+class UntrustedFileTests(Base):
+    """Approvals and proposals sit on disk where anything can write them. A bad one is refused. It never stops the engine."""
+    FID = "FND-AC001-dlevi"
+
+    def groups(self):
+        return {g["name"]: g["members"] for g in read_json(self.ws.company / "directory" / "groups.json")}
+
+    def test_a_malformed_approval_is_refused_and_the_board_still_builds(self):
+        bodies = {"not json": b"{oops", "an array": b"[]", "a string": b'"approve"', "not utf-8": b"\xff\xfe{}"}
+        for label, body in bodies.items():
+            before = self.groups()
+            approvals.path_for(self.ws, self.FID).write_bytes(body)
+            result = result_for(apply(self.ws), self.FID)
+            self.assertEqual(result["status"], "refused", label)
+            self.assertIn("cannot be used", result["problems"][0], label)
+            self.assertEqual(self.groups(), before, label)
+            core.build_board(self.ws, NOW)
+            self.assertEqual(board_row(self.ws, self.FID)["stage"], "approval_invalid", label)
+
+    def test_wrong_kinds_of_value_in_an_approval_are_refused(self):
+        for label, override in {"approver is a list": {"approver": ["npeled"]}, "approver is an object": {"approver": {"id": "npeled"}},
+                                "time is a number": {"decided_at": 20261107}, "hash is an object": {"plan_hash": {"x": 1}},
+                                "time is a bare date": {"decided_at": "20261107"}, "time has no zone": {"decided_at": "2026-11-07T04:30:00"},
+                                "time is out of range": {"decided_at": "0001-01-01T00:00:00+23:59"}}.items():
+            before = self.groups()
+            approve(self.ws, self.FID, **override)
+            self.assertEqual(result_for(apply(self.ws), self.FID)["status"], "refused", label)
+            self.assertEqual(self.groups(), before, label)
+            core.build_board(self.ws, NOW)
+            self.assertEqual(board_row(self.ws, self.FID)["stage"], "approval_invalid", label)
+
+    def test_a_damaged_proposal_is_refused_and_the_next_scan_rebuilds_it(self):
+        good = read_json(self.ws.proposals / (self.FID + ".json"))
+        for label, damage in {"lost its keys": lambda p: write_json(p, {"finding_id": self.FID}),
+                              "not json": lambda p: p.write_text("not json"), "an array": lambda p: p.write_text("[1, 2]")}.items():
+            approve(self.ws, self.FID)
+            damage(self.ws.proposals / (self.FID + ".json"))
+            before = self.groups()
+            result = result_for(apply(self.ws), self.FID)
+            self.assertEqual(result["status"], "refused", label)
+            self.assertIn("proposal file", result["problems"][0], label)
+            self.assertEqual(self.groups(), before, label)
+            core.build_board(self.ws, NOW)  # must not raise
+            core.audit(self.ws, NOW)
+            rebuilt = read_json(self.ws.proposals / (self.FID + ".json"))
+            self.assertEqual(rebuilt["plan_hash"], good["plan_hash"], label)
+        self.assertTrue(ledger.verify_chain(self.ws)[0])
+
+    def test_the_status_field_of_a_proposal_is_not_trusted(self):
+        """`status` is outside the plan hash. Whether a plan can run is decided by its actions, and a scan puts the field right."""
+        edit(self.ws.proposals / "FND-AI001-svc-ai-sales-research.json", lambda p: p.update(status="executable"))
+        approve(self.ws, "FND-AI001-svc-ai-sales-research")
+        self.assertEqual(result_for(apply(self.ws), "FND-AI001-svc-ai-sales-research")["status"], "manual_only")
+        edit(self.ws.proposals / (self.FID + ".json"), lambda p: p.update(status="manual_only"))
+        core.audit(self.ws, NOW)
+        self.assertEqual(read_json(self.ws.proposals / (self.FID + ".json"))["status"], "executable")
+
+    def test_nothing_is_applied_while_the_ledger_is_broken(self):
+        approve(self.ws, self.FID)
+        with self.ws.ledger_path.open("a", encoding="utf-8") as handle:
+            handle.write('{"seq": 99, "cut short\n')
+        before = self.groups()
+        result = result_for(apply(self.ws), self.FID)
+        self.assertEqual(result["status"], "refused")
+        self.assertIn("ledger does not verify", " ".join(result["problems"]))
+        self.assertEqual(self.groups(), before)
+
+
+class ReturningFindingTests(Base):
+    """A finding that was fixed and later comes back is a new round: it needs its own decision and can be fixed again."""
+    FID = "FND-AC001-dlevi"
+
+    def groups(self):
+        return {g["name"]: g["members"] for g in read_json(self.ws.company / "directory" / "groups.json")}
+
+    def fix_then_bring_back(self):
+        approve(self.ws, self.FID)
+        self.assertEqual(result_for(apply(self.ws), self.FID)["status"], "applied_verified")
+        edit(self.ws.company / "directory" / "groups.json",
+             lambda gs: [g["members"].append("dlevi") for g in gs if g["name"] in ("GG-Finance-Payroll", "GG-Finance-Reports")])
+        core.audit(self.ws, LATER)
+
+    def test_the_used_approval_does_not_decide_the_new_round(self):
+        self.fix_then_bring_back()
+        row = board_row(self.ws, self.FID)
+        self.assertEqual(row["stage"], "awaiting_approval")
+        self.assertIn("has come back", row["stage_notes"][0])
+        self.assertIsNone(row["approval"])
+        self.assertEqual(row["spent_approval"]["approver"], "npeled")
+        before = self.groups()
+        self.assertEqual(result_for(apply(self.ws, now=LATER), self.FID)["status"], "awaiting_approval")
+        self.assertEqual(self.groups(), before, "the old approval must not apply the change a second time")
+
+    def test_a_new_approval_fixes_it_again(self):
+        self.fix_then_bring_back()
+        approve(self.ws, self.FID, when=LATER, comment="again")
+        self.assertEqual(board_row(self.ws, self.FID)["stage"], "awaiting_approval")  # the board is rebuilt by the engine, not by the file
+        core.build_board(self.ws, LATER)
+        self.assertEqual(board_row(self.ws, self.FID)["stage"], "approved")
+        result = result_for(apply(self.ws, now=LATER), self.FID)
+        self.assertEqual(result["status"], "applied_verified", result)
+        self.assertNotIn("dlevi", self.groups()["GG-Finance-Payroll"])
+        self.assertNotIn(self.FID, self.findings())
+        self.assertEqual(result_for(apply(self.ws, now=LATER), self.FID)["status"], "already_applied")
+        self.assertTrue(ledger.verify_chain(self.ws)[0])
+        checks = regression.run(self.ws, Snapshot(self.ws), LATER)
+        self.assertTrue(checks["safety_ok"], checks["safety"])
+        events = [e["event"] for e in ledger.read_all(self.ws) if e["subject"] == self.FID]
+        self.assertEqual(events.count("approval.observed"), 2)
+        self.assertEqual(events.count("change.applied"), 2)
+
+    def test_an_earlier_failed_verification_does_not_stick_to_the_new_round(self):
+        self.fix_then_bring_back()
+        entries = ledger.read_all(self.ws)
+        history = [e for e in entries if e["subject"] == self.FID]
+        history.insert(3, dict(history[3], event="verification.failed"))  # as if round one had ended badly
+        cycle = core._current_cycle(history)
+        self.assertEqual(cycle[0]["event"], "finding.opened")
+        self.assertNotIn("verification.failed", [e["event"] for e in cycle])
+
+    def test_an_approval_for_a_finding_that_went_away_is_left_alone(self):
+        """Someone fixed it by hand before the engine ran. The decision on file is not an error and is not reported on every run."""
+        approve(self.ws, self.FID)
+        edit(self.ws.company / "directory" / "groups.json",
+             lambda gs: [g.update(members=[m for m in g["members"] if m != "dlevi"]) for g in gs
+                         if g["name"] in ("GG-Finance-Payroll", "GG-Finance-Reports")])
+        core.audit(self.ws, NOW)
+        count = len(ledger.read_all(self.ws))
+        self.assertEqual(result_for(apply(self.ws), self.FID)["status"], "closed")
+        self.assertEqual(len(ledger.read_all(self.ws)), count)
+
+
 # ------------------------------------------------------------------ integrity
 class LedgerTests(Base):
     def lines(self):
@@ -436,6 +576,45 @@ class LedgerTests(Base):
         lines[1], lines[2] = lines[2], lines[1]
         self.ws.ledger_path.write_text("\n".join(lines) + "\n")
         self.assertFalse(ledger.verify_chain(self.ws)[0])
+
+    def test_a_line_that_is_not_an_entry_is_reported_and_never_stops_the_engine(self):
+        """A crash in the middle of a write, or an edit by hand, leaves a line that is not JSON or not an entry."""
+        good = self.ws.ledger_path.read_text()
+        count = len(good.splitlines())
+        for label, extra in {"cut short": '{"seq": 99, "ts": "2026', "not an object": "42", "an entry with no hash": '{"seq": 16, "event": "x"}',
+                             "pretends to be a placeholder": json.dumps({"seq": count + 1, "ts": "", "actor": "x", "event": "ledger.unreadable",
+                                                                         "subject": "ledger", "data": {}, "prev_hash": "", "hash": ""})}.items():
+            self.ws.ledger_path.write_text(good + extra + "\n")
+            ok, problems = ledger.verify_chain(self.ws)
+            self.assertFalse(ok, label)
+            self.assertIn("Entry %d" % (count + 1), problems[0], label)
+            self.assertIn("not a ledger entry", problems[0], label)
+            board = core.build_board(self.ws, NOW)  # the dashboard data must still build, and say the chain is broken
+            self.assertFalse(board["ledger"]["ok"], label)
+            self.assertEqual(board["ledger"]["tail"][0]["event"], "ledger.unreadable", label)
+            self.assertFalse(next(s for s in regression.run(self.ws, Snapshot(self.ws), NOW)["safety"] if s["id"] == "S2")["passed"], label)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = cli_main(["--root", str(self.ws.root), "verify-ledger"])
+        self.assertEqual(code, 2)
+        self.assertIn("LEDGER BROKEN", out.getvalue())
+
+    def test_bytes_that_are_not_text_are_reported_too(self):
+        with self.ws.ledger_path.open("ab") as handle:
+            handle.write(b"\xff\xfe\x00garbage\n")
+        ok, problems = ledger.verify_chain(self.ws)
+        self.assertFalse(ok)
+        self.assertIn("not a ledger entry", problems[0])
+
+    def test_a_scan_entry_edited_by_hand_does_not_break_the_board(self):
+        lines = self.lines()
+        entry = json.loads(lines[-1])
+        self.assertEqual(entry["event"], "scan.completed")
+        entry["data"] = {"by_severity": "none", "findings": "many"}
+        lines[-1] = json.dumps(entry, sort_keys=True)
+        self.ws.ledger_path.write_text("\n".join(lines) + "\n")
+        board = core.build_board(self.ws, NOW)
+        self.assertEqual(board["posture_history"], [])
+        self.assertFalse(board["ledger"]["ok"])
 
     def test_the_cli_reports_a_broken_chain_with_a_failing_exit_code(self):
         lines = self.lines()
@@ -469,6 +648,92 @@ class RegressionTests(Base):
         ledger.append(self.ws, NOW, "intruder", "change.applied", "FND-AC001-dlevi", {"plan_hash": "abc", "changes": []})
         result = regression.run(self.ws, Snapshot(self.ws), NOW)
         self.assertFalse(next(s for s in result["safety"] if s["id"] == "S3")["passed"])
+
+    def test_one_approval_cannot_cover_two_changes(self):
+        s3 = lambda: next(s for s in regression.run(self.ws, Snapshot(self.ws), NOW)["safety"] if s["id"] == "S3")
+        ledger.append(self.ws, NOW, "human:npeled", "approval.observed", "FND-AC001-dlevi", {"plan_hash": "abc"})
+        ledger.append(self.ws, NOW, "engine", "change.applied", "FND-AC001-dlevi", {"plan_hash": "abc", "changes": []})
+        self.assertTrue(s3()["passed"])
+        ledger.append(self.ws, NOW, "engine", "change.applied", "FND-AC001-dlevi", {"plan_hash": "abc", "changes": []})
+        self.assertFalse(s3()["passed"])
+        self.assertEqual(len(s3()["violations"]), 1)
+
+    def test_a_resource_without_an_allowed_list_falls_back_to_its_owner(self):
+        """A real export may leave `allowed_departments` out. The engine and the independent checks both read it as "the owner only"."""
+        edit(self.ws.company / "resources" / "resources.json", lambda rs: [r.pop("allowed_departments") for r in rs if r["id"] == "res-fin-payroll"])
+        core.audit(self.ws, NOW)
+        self.assertIn("FND-AC001-dlevi", self.findings())
+        self.assertIn("P1:dlevi:res-fin-payroll", regression.flat_posture(regression.run(self.ws, Snapshot(self.ws), NOW)))
+
+
+class LockTests(Base):
+    """Two engine runs at once could both write ledger entry N. Commands that write take a lock (security assessment, F7)."""
+
+    def test_a_second_run_waits_and_then_says_why_it_gave_up(self):
+        with lock.engine_lock(self.ws) as path:
+            self.assertTrue(path.exists())
+            with self.assertRaises(lock.Busy) as caught:
+                with lock.engine_lock(self.ws, wait=0):
+                    self.fail("two runs held the lock at once")
+            self.assertIn("Another engine run", str(caught.exception))
+        self.assertFalse(path.exists(), "the lock is released when the run ends")
+
+    def test_the_lock_is_released_when_a_run_fails(self):
+        with self.assertRaises(RuntimeError):
+            with lock.engine_lock(self.ws):
+                raise RuntimeError("boom")
+        with lock.engine_lock(self.ws, wait=0):
+            pass
+
+    def test_a_lock_left_behind_by_a_dead_run_is_taken_over(self):
+        path = self.ws.sentinel / lock.NAME
+        path.write_text("not-a-pid\n")
+        old = time.time() - lock.STALE_SECONDS - 5
+        os.utime(str(path), (old, old))
+        with lock.engine_lock(self.ws, wait=0):
+            pass
+        if os.name == "posix":
+            gone = subprocess.Popen([sys.executable, "-c", "pass"])
+            gone.wait()
+            path.write_text("%d\n" % gone.pid)
+            recent = time.time() - 5
+            os.utime(str(path), (recent, recent))
+            with lock.engine_lock(self.ws, wait=0):
+                pass
+
+    def test_a_live_lock_is_not_stolen(self):
+        path = self.ws.sentinel / lock.NAME
+        path.write_text("%d\n" % os.getpid())
+        recent = time.time() - 5
+        os.utime(str(path), (recent, recent))
+        with self.assertRaises(lock.Busy):
+            with lock.engine_lock(self.ws, wait=0):
+                pass
+        path.unlink()
+
+    def test_the_cli_takes_the_lock_for_commands_that_write_and_not_for_ones_that_read(self):
+        original = lock.WAIT_SECONDS
+        lock.WAIT_SECONDS = 0
+        self.addCleanup(setattr, lock, "WAIT_SECONDS", original)
+        with lock.engine_lock(self.ws):
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                self.assertEqual(cli_main(["--root", str(self.ws.root), "audit"]), 1)
+                self.assertEqual(cli_main(["--root", str(self.ws.root), "verify-ledger"]), 0)
+                self.assertEqual(cli_main(["--root", str(self.ws.root), "show", "FND-AC001-dlevi"]), 0)
+            self.assertIn("Another engine run is in progress", err.getvalue())
+
+    def test_scans_started_at_the_same_moment_keep_the_ledger_intact(self):
+        before = len(ledger.read_all(self.ws))
+        runs = [subprocess.Popen([sys.executable, str(ENGINE / "sentinel.py"), "--root", str(self.ws.root), "audit"],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) for _ in range(6)]
+        for run in runs:
+            _, err = run.communicate(timeout=120)
+            self.assertEqual(run.returncode, 0, err.decode("utf-8", "replace"))
+        entries = ledger.read_all(self.ws)
+        self.assertEqual(ledger.verify_chain(self.ws), (True, []))
+        self.assertEqual(len(entries) - before, 6)
+        self.assertEqual([e["seq"] for e in entries], list(range(1, len(entries) + 1)))
 
 
 class ReportGuardTests(Base):
@@ -517,6 +782,22 @@ class ReportGuardTests(Base):
         apply(self.ws)
         self.assertNotIn("FND-AC001-dlevi", self.findings())
         self.assertEqual(reports.check_report(self.ws, path), [])
+
+    def test_a_report_that_is_not_text_fails_the_check_and_does_not_stop_the_board(self):
+        path = self.ws.analysis / "FND-AC001-dlevi.md"
+        path.write_bytes(self.good().encode("utf-8") + b"\xff\xfe")
+        self.assertTrue(any("not valid UTF-8" in p for p in reports.check_report(self.ws, path)))
+        core.build_board(self.ws, NOW)
+        self.assertFalse(board_row(self.ws, "FND-AC001-dlevi")["analysis_check"]["ok"])
+
+    def test_a_very_long_report_is_shortened_for_the_dashboard_and_says_so(self):
+        path = self.ws.analysis / "FND-AC001-dlevi.md"
+        path.write_text(self.good("word " * 4000), encoding="utf-8")
+        core.build_board(self.ws, NOW)
+        row = board_row(self.ws, "FND-AC001-dlevi")
+        self.assertTrue(row["analysis_check"]["ok"])
+        self.assertLess(len(row["analysis"]), core.REPORT_CHARS + 200)
+        self.assertIn("The full report is in sentinel/analysis/FND-AC001-dlevi.md", row["analysis"])
 
     def test_every_shipped_reference_report_passes_the_guard(self):
         """The sample reports are hand-written. This stops them rotting when the synthetic data changes."""
@@ -639,6 +920,47 @@ class CliTests(Base):
         code, out = self.run_cli("check-report", str(self.ws.analysis / "does-not-exist.md"))
         self.assertEqual(code, 1)
         self.assertIn("No such file or folder", out)
+
+    def run_quietly(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cli_main(["--root", str(self.ws.root), "--now", iso(NOW)] + list(args))
+        return code, out.getvalue(), err.getvalue()
+
+    def test_a_missing_or_unreadable_file_gives_a_plain_message_not_a_traceback(self):
+        fresh = make_workspace(audit=False)
+        self.addCleanup(shutil.rmtree, str(fresh.root), True)
+        for command in (["show", "FND-AC001-dlevi"], ["report"]):
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = cli_main(["--root", str(fresh.root)] + command)
+            self.assertEqual(code, 1, command)
+            self.assertIn("Missing file", err.getvalue(), command)
+            self.assertIn("board.json", err.getvalue(), command)
+        (self.ws.config / "approvers.json").write_text("{ this is not json")
+        for command in (["audit"], ["apply"], ["board"]):
+            code, _, err = self.run_quietly(*command)
+            self.assertEqual(code, 1, command)
+            self.assertIn("Unreadable file", err, command)
+            self.assertIn("approvers.json", err, command)
+        empty = Path(tempfile.mkdtemp(prefix="sentinel-empty-"))
+        self.addCleanup(shutil.rmtree, str(empty), True)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cli_main(["--root", str(empty), "audit"])
+        self.assertEqual(code, 1)
+        self.assertIn("Missing file", err.getvalue())
+
+    def test_a_run_with_nothing_to_apply_says_so_in_one_line(self):
+        code, out, _ = self.run_quietly("apply")
+        self.assertEqual(code, 0)
+        self.assertEqual(out.strip(), "Nothing to apply: 6 waiting for a decision, 1 need a person.")
+        approve(self.ws, "FND-AC001-dlevi")
+        code, out, _ = self.run_quietly("apply")
+        self.assertIn("APPLIED VERIFIED", out)
+        self.assertNotIn("Nothing to apply", out)
+        code, out, _ = self.run_quietly("apply")
+        self.assertEqual(out.strip(), "Nothing to apply: 5 waiting for a decision, 1 need a person, 1 already applied.")
 
     def test_scripted_demo_runs_end_to_end(self):
         code, out = self.run_cli("demo")
