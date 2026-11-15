@@ -51,7 +51,7 @@ Four AI agents do the work that needs reading and judgement: explaining a findin
 
 ## Why these choices
 
-- **Why not let the model decide.** A model can explain and summarise well, but it cannot be tested for the one thing a security control must do: give the same answer every time for the same facts. The engine can, and has 85 tests that say so.
+- **Why not let the model decide.** A model can explain and summarise well, but it cannot be tested for the one thing a security control must do: give the same answer every time for the same facts. The engine can, and has 126 tests that say so.
 - **Why an additive score.** A reviewer should be able to ask "why 94?" and be shown the arithmetic. Every number is a named factor in `config/risk-model.json`.
 - **Why bind approval to a plan hash.** What a person approved is exactly what runs. If anything underneath changes, the old approval stops working.
 - **Why independent regression checks.** If the engine and its tests share one mistaken idea, the tests agree with it. The posture checks answer the same questions with a deliberately naive method (repeat until no new group appears) instead of the engine's breadth first walk, and they do not reuse its reachability code. If the two ever disagree, one of them has a bug.

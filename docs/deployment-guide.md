@@ -116,7 +116,7 @@ Cabinet queues every task an agent proposes for one-click approval. In a nightly
 | A report is marked "This report failed the citation check. Do not rely on it." | The agent cited evidence that does not exist or belongs to another finding | Ask the analyst to redo it. Do not delete the file |
 | "Approval by ... is waiting for the engine" | The decision is saved and `apply` has not run yet | Ask the Sentinel Lead to apply, or run `make apply` |
 
-There is no rollback command and no lock against two applies running at once. Both are listed in the security assessment.
+There is no rollback command yet; it is listed in the security assessment. Two engine runs cannot write at the same moment: the second waits for the first.
 
 ## 10. Measuring the pilot
 

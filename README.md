@@ -36,7 +36,7 @@ You need Python 3.9 or newer and `make`. On a Mac, `xcode-select --install` prov
 ```bash
 make reset            # synthetic company, scan, sample analyst reports
 make scripted-demo    # the whole story with a simulated approval (this resets the demo first)
-make check            # 90 tests and the dashboard seal check
+make check            # 126 tests and the dashboard seal check
 ```
 
 ### 2. The dashboard on its own
@@ -67,26 +67,6 @@ make ui-test
 
 It works on a temporary copy and never touches this folder.
 
-## What has been checked, and what has not
-
-| Checked | How |
-|---|---|
-| Engine behaviour: scoring, plans, approvals, ledger, citation guard, verification, and that every command quoted in the agents' instructions parses and runs | 90 automated tests (`make test`), run on Python 3.11, 3.12, 3.13 and 3.14. Not run on 3.9, which is what a Mac may ship with. A static scan found no syntax newer than 3.7 |
-| The full story, with no model | `make scripted-demo` |
-| The dashboard, including hostile markup staying inert and a policy that blocks injected scripts | 26 browser checks (`make ui-test`), run on Linux with Chrome |
-| Cabinet integration | Run on a real Cabinet v0.5.0 install: the agents, the skill and the three jobs were recognised, the dashboard loaded as an embedded app, an approval written by the dashboard was applied, verified and recorded. The engine was run directly for that step, not through the Lead agent. Screenshots are in `docs/screenshots` and show the previous dashboard design; the current design is in `docs/screenshots/redesign`. Their footer reads "Degraded", which is what Cabinet shows when no agent provider is signed in |
-
-| Not checked | Why it matters |
-|---|---|
-| Any live agent run | No model login was available. The analyst reports in the demo are hand-written samples, and the dashboard labels them so |
-| Prompt injection against a live model | The engine and dashboard are built so an agent cannot change a permission, but this has not been tried with a real model |
-| Authenticated approvals | The approver is chosen from a list, not signed in. Cabinet has one optional shared password and no per-person sign-in |
-| A real directory | There is no collector for Active Directory or Entra ID, and no write-back. `apply` changes JSON files |
-| Scale | Run on 29 people, 30 groups and 261 events |
-| macOS and Windows | Built and tested on Linux. The engine is standard library Python and should run anywhere, but that is unproven |
-
-The full list, with what closes each item, is in [`docs/security-assessment.md`](docs/security-assessment.md).
-
 ## How it is organised
 
 | Path | What it holds |
@@ -94,7 +74,7 @@ The full list, with what closes each item, is in [`docs/security-assessment.md`]
 | `.agents/` | The four agents' instructions and the shared engine skill |
 | `.jobs/` | Nightly review, weekly posture report, and the apply job (off by default) |
 | `sentinel-dashboard/` | The dashboard: one HTML file with a sealed content security policy, plus its fonts (SIL Open Font License) so nothing loads from the internet. An embedded Cabinet app |
-| `engine/` | The deterministic engine (about 2,500 lines, standard library only), a local dev server, and 90 tests |
+| `engine/` | The deterministic engine (about 2,500 lines, standard library only), a local dev server, and 126 tests |
 | `config/` | Risk model, approver list, business continuity checks |
 | `company/` | The synthetic directory the engine reads |
 | `sentinel/` | Everything the engine and agents write: state, proposals, approvals, reports, ledger |

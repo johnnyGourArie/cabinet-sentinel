@@ -30,7 +30,7 @@ The AI recommends and investigates. Deterministic security controls enforce perm
 
 ## 3. Controls and how each was tested
 
-All 90 tests run with `make test`. "Browser" means the 26 checks run in headless Chrome. "Live" means observed in the real Cabinet v0.5.0, run in an isolated sandbox.
+All 126 tests run with `make test`. "Browser" means the 26 checks run in headless Chrome. "Live" means observed in the real Cabinet v0.5.0, run in an isolated sandbox.
 
 | Threat | Control | Tested by |
 |---|---|---|
@@ -96,11 +96,11 @@ From Cabinet's own documentation: agents run with `--dangerously-skip-permission
 
 What to do: run Cabinet on a dedicated host; keep directory credentials and other secrets out of its environment; keep the skill markdown-only (the project has a test for that, because Cabinet then needs no trust decision).
 
-### F7. Apply has no rollback command and no locking (Low to Medium)
+### F7. Apply has no rollback command (Low to Medium)
 
-Each applied action records its exact inverse in the ledger. There is no `rollback` command yet, so reversing a change is a manual step that uses those records. Two `apply` runs at the same moment are not coordinated. In practice the second run would refuse because the group member is already gone, but that is luck rather than design.
+Each applied action records its exact inverse in the ledger. There is no `rollback` command yet, so reversing a change is a manual step that uses those records. Two engine runs at the same moment are now coordinated: every command that writes takes a lock file first, so a second run waits for the first. A test starts six scans at once and checks that the ledger stays intact.
 
-What to do: add a rollback command driven by the recorded inverses; take a lock file during `apply`.
+What to do: add a rollback command driven by the recorded inverses.
 
 ### F8. Scope limits of the prototype (Information)
 
@@ -112,7 +112,7 @@ What to do: add a rollback command driven by the recorded inverses; take a lock 
 
 | Verified | How |
 |---|---|
-| The detection, scoring, planning, approval, apply, verification and ledger logic | 90 unit tests, including deliberate attacks on the approval and ledger paths |
+| The detection, scoring, planning, approval, apply, verification and ledger logic | 126 unit tests, including deliberate attacks on the approval and ledger paths |
 | The full approve, apply, verify, refresh loop in a browser | 26 headless Chrome checks against a local stand-in for Cabinet's file API |
 | The same loop inside real Cabinet v0.5.0 | Cabinet loaded the cabinet; showed all four agents with the skill attached; scheduled the two enabled jobs and left the disabled apply job off; served the dashboard; accepted the approval through its file API; recorded it in Git history; the engine applied it and the posture score rose from 41 to 56 |
 | Hostile content cannot run in the dashboard | Browser checks plus static tests |
@@ -132,5 +132,5 @@ What to do: add a rollback command driven by the recorded inverses; take a lock 
 3. Start read-only: observe and recommend for a month before enabling `apply`.
 4. Anchor the ledger head outside the host (F3).
 5. Red-team prompt injection with a real model and real field lengths (F5).
-6. Add rollback and locking (F7).
+6. Add rollback (F7).
 7. Grade agent reports against the engine each week (F4).

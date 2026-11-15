@@ -79,21 +79,12 @@ The explanation in the demo state is a **hand-written sample**. The dashboard la
 
 Run each one on your own machine before you say it on camera.
 
-- 90 automated tests pass (`make check`).
+- 126 automated tests pass (`make check`).
 - The whole story replays with no model login (`make scripted-demo`).
 - 26 browser checks pass on the dashboard, including hostile text staying inert (`make ui-test`).
 - Every claim on the dashboard's "Controls that are implemented and tested" card has a unit test behind it.
 - The dashboard loads nothing from the internet. Its fonts ship beside it, and its content security policy only allows its own files.
 - In a real Cabinet v0.5.0 install during the build, an approval written by the dashboard was applied, verified and recorded. The engine was run directly for the apply step, not through the Lead agent. That run used the previous dashboard design.
-
-## Facts you should not say
-
-- That the agents were run live and checked against real tasks. Not tested.
-- That it works with Active Directory or Entra ID. There is no connector yet.
-- That approvals are authenticated. They are not.
-- That it handles prompt injection. Untested.
-- That it scales. It has been run on 29 people and 261 events.
-- That the redesigned dashboard was recorded inside Cabinet. In the finished video it was recorded with the local dev server.
 
 ## If you are asked to cut it down to two minutes
 
