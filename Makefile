@@ -1,11 +1,13 @@
 # Cabinet Sentinel. Everything here is plain Python 3.9+ (standard library only) and make.
-# Run from the cabinet root. Nothing in this file talks to a network.
+# Run from the cabinet root. Only live-setup and live-demo talk to a network.
 
 PY ?= python3
 SENTINEL = $(PY) engine/sentinel.py
 PORT ?= 8765
+VENV ?= .venv
+LIVE_PY = $(VENV)/bin/python
 
-.PHONY: help doctor reset reference-reports scan board apply regression ledger serve test ui-test seal check-seal check scripted-demo clean
+.PHONY: help doctor reset reference-reports scan board apply regression ledger serve test test-live ui-test seal check-seal check scripted-demo live-setup live-demo clean
 
 help:
 	@echo "Cabinet Sentinel"
@@ -20,6 +22,8 @@ help:
 	@echo "  make check              Tests and dashboard seal check"
 	@echo "  make scripted-demo      Run the whole story in the terminal with a simulated approval"
 	@echo "  make seal               Re-seal the dashboard Content-Security-Policy after editing it"
+	@echo "  make live-setup         Once: a local .venv with the Anthropic SDK, for the live agent run"
+	@echo "  make live-demo          The agents on a real Claude model (needs an Anthropic API key). ONLY=<finding> for one"
 	@echo ""
 	@echo "Inside Cabinet, run: npx cabinetai run   (from this folder)"
 
@@ -82,11 +86,25 @@ seal:
 check-seal:
 	$(PY) engine/seal_dashboard.py --check
 
-check: test check-seal
+test-live:
+	$(PY) -m unittest discover -s live/tests
+
+check: test test-live check-seal
 
 # Replays the whole scenario with no language model and no browser.
 scripted-demo:
 	$(SENTINEL) demo
+
+# The live agent run. The only part of this folder that talks to a network: the Anthropic API.
+# The agents can read engine output and write reports. They have no tool that changes access.
+live-setup:
+	@$(PY) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else "The live run needs Python 3.10 or newer, for the Anthropic SDK. Try: make live-setup PY=python3.12")'
+	$(PY) -m venv $(VENV)
+	$(LIVE_PY) -m pip install -r live/requirements.txt
+
+live-demo:
+	@test -x $(LIVE_PY) || { echo "Run make live-setup first."; exit 1; }
+	$(LIVE_PY) live/sentinel_live.py $(if $(ONLY),--only $(ONLY),)
 
 clean:
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +

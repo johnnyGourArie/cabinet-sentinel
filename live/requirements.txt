@@ -1,0 +1,2 @@
+# Only for the live agent run (live/sentinel_live.py). The engine itself needs nothing beyond Python.
+anthropic>=2,<3
